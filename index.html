@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>膳价集 · 极速记价台</title>
+
+<!-- iOS Home Screen App (PWA) 专属配置 -->
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="膳价集" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<meta name="theme-color" id="meta-theme-color" content="#0B0B0F" />
+<link rel="manifest" href="manifest.json" />
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAABFnElEQVR42u19d5xdVbX/WnvvU26dlmQykzLJpIckhAQCoYMgIF1BiqCgqNgAwWd5ithRn+/9rIAdfaKIoIjSqxACpEBCeu/J9HLraXuv3x/n1pk7k5nJzGTwzeF+dGZy7znnnv3dq3xXw1CoDEaP0aPUwUYfwegxCo7RYxQco8coOEaPUXCMHqPgGD1GwTF6jIJj9BgFx+gxCo7/Q88CkTMcfQ6j4Oj2IBhajhdL2AxH8TEKjoJDCBaPWwtmjfvg5QsSSZvz0ccCACCG4RqIgIiIgIBSKUUwcvYmAXCGnTFrxpTK3333ojnTxhxqij+7bHs0GvKkGmkyhDNEBEVARERDv3BDF5VFAGQIAJ6nbEcqqQBIaEIINhzfrM92huPKaZMrHvrh5XW1UddTB5sS77/tbzv2tusaVyPmPv3DtjwAAsZ0jesaZwhqKFEyJOBAAMbR8yhluaCgLGrUT4yceXxtOKCdOH9szZiQ60kcGeIDEVxPTqmrrp0w9lBjXEpVWx1pbGzbtatB0/gIwgYCEb248lDa8pa/3bhpV/vBphQR6To3de7LkncAOLgPi5QTDunHzx37kctnz51aPn5M8GBzioBeW9t4qCWlCU4wMh48ASLajhcMh296/3Hjx4Tv/+uaTVsOhIL6SNN/iHj2CTUBU4yvCqZtua8h/uDTO554dV9DU1LTRdDkUg0yQgYTHL6dH0/YoZB+1bn1n3j/3Oqq4OZdHU++unf5201bdnck057rSAA18mwvBLCvuvC4pcdNuO1bz2T/QiPtLjVdYwymT4zOn1F14WmTlxwzVtPYI8/tuvcvG3fu6zRNTdeZlDTiwCE4pm3peur698z49DXHBE3x9PL9Dzy5fe2WFukp5CxgCMGRMWSIBCPLJvX1SzLlSqWCAU1wRiNJauTuU0qlCCzb81wJgBOqQ1eeW3/JGVOm1Ib//MzOH/1xXUNzsrzMdD01gsAhOHbG7AnV4R/+x8lnLK752wu777x3VVNLgmsiYAhNMCmV5UjH9ka06+YzHAQjUGbkxbNgAUPoGlMKLMezLY9xdtPlc75ww4KkJb/4o9efeGV3JBwYFCNkEMAhOOuMWe8+edIPbj8pmfZu/a/lK95uNEwRMAQApG3PtlwzoE8YG5xbX1FdFZwxOep6Ckcs1zSixJp/R0SCs7ZOe9vezn2Nye17OztiFnIWCWqco+upRMKtrDC//akTLj2z7mcPbfzeb9foGmcMjxAgRwoOwVlnLH3Z2dN+8dXTHn1x963fX245XiSkM8Rk2nMdr642ctHpddMmRUnRwZbUgabU5l3tQrCR4ghgH1TOCJBonlRjygPzp1eURYyqMqOxLf3sawdWbmhSiqIRHRFtR1pp54OXzP6v2056+Lmdn/ruslBAY4hH4o0fETgEx86YdenZ9b/52hlf+vGKXzy8PhQyNcE8qRIJa9rkiluvnc8QX1p9cOX6pkMtKcfxAJCJYdLoeRGA/YNEX3GS9bhwGL4IglIESiHn5RH92BlVZyyumT45+uDTOx7/127d0IKmUESxmDVrauXjPzn/2TcOfOLbr4QCGuLA5cfAweFrk8veNfXXd53xxR+v+OXDG6IRExETaRcRPnHF3Bl1Za+sPvSPl/dYlmcYQtM4YwAEioZJcA+b4hoWKUiIyBAUgZQqlfYAaNHccVeeMxUAfvv3LVt3t0ejAUTojNmzppQ//pMLnntj/ye/sywYEAO+Q67r5oAt0HNPnnT/18/8z5+uzCEjnrTra8N3XLcwabnf/c1bb29pNQwRMAVjSAT+698GE8MMESKfOAdENA1h6mJvQ+K51/ZxjtdfNBMAN2xv1TUeMMSB5uTTy/d/5aZFUydE//HibsMQwwcOhmg7smZs8PffPOu5FQe+fu+KaDSAiPGkM21S9I7rFz72r90PPrklYBqmIYYHEJCJ4MBRNHOH8wb8p2poPGBqG7e3vb6++ab3zgkHtTWbmg2dB0xxoCG+/UD8G584fuu+2NotrYEB4WMg4EAEx5W//OoZAUNc88XnDUPjjMWSzrSJ0Q9dMus7v35r4872srLAoBN2IxMTR/GWCEARBUzhuPIfL+08/fiJUydG3trYpBvCNLX1W1sZZ9/4xPGPvri7tdPStH47Af2OTXOO8YRz9QUzzlxcc+t/LbdtKQRLWe7U2sgdH1zwoz+siyWdaET3PDU8azBQHwX79Rr+O+z7IRVxjtFI4L4/r6ufGP3AhbNiMQsAQkHtxw+s27Sr/bu3nii9gcQC+g0Oz6NwSL/l6mMeeWHXircbw2FNSsURbnrvnD8/taOlwwqaYhAZ3EHZl0e+2EdyhmEQJESgiIIB/ed/2Xji/HGzplam0q6m8WTa/f7v3j7r+NpTF9WmUi7rZ54b66/YSKWcK8+dFgyIu+5bbZqCISYS1k3vndvQnHxp5d6yqOENMTIGsKJDw48MBCVDig8hWGfC+fnDGz9/w7EA4HoqGjWeWrbn4ed2ffa6+QNIAWH9eRwZsfHJ9899evn+xua4aYi05dZPqpg1pewXj2wKR4JDp036vvmGFBNHeLkhFSFSUTRibNjeumpj81XnTU8mbcYQAf/w+NZTF44/bVFtOu32K0m2H+BgDC3bPX7u2OqqwANPbhdCAwDbkbd9YP5Lqw5ZtjdEybl9fKADxwT2/BoalAwdRDxPBQL6I8/teu9ZUyaMj1iWFwrpqzc1r93aevnZU6SU/bpu/9SKUnDT5bM37+p4e2tLwBRpS06qiTCEJ5ftCYX0oTA1+g6LgYOgvx8ZJJQMEUQ0jTW1Jl9cdfD0RTWW5ekaptPe317YddlZUybWRFO21/eoFuv7IrlSlUWM2fXlT7y61/OUpqFtOxefPvml1YdS/ZRXgyIw+rQGAxUD/UDMkaF20PGhJBmm9sjzu5fMGxcMaK5HXOMvrDxAio6ZVuF5qu8L1XdwoO3I+omRmqrga2sbgTHXo1BAnz6p7I31zbqhKUXDJjD6gYlhMTp6v9Zh73Zw8UEAhsYbmhPxpDNvemUq7QYNsWNfvKE1vXR+NUmFgw4OhkBSnbm49mBzasuezqDBHUeOHxtSChpbUrrGaRiRcfilOjrk18Bve5DlBwKR2n0wMauuTHqKc/Q87+W3Dp26cLxu9INo6IfNQUThoEZEybTLObNtb+7U8kMtSddxGRs0WODAtmB/RAXiAF9HKEV6FyGDaIIoBcD4+h1ts6ZWABBnqBQl025ZWKf+5O72dVWlIk0XJ84bt/ztRukp38KoHhM40JQCxEGhyQcoMPqAiX6vcR/O0yeUDAgig2OWctbSbmmChYK64ynG+WtrmyrK9NlTyy1b9tEmZX0WG8AY1owJNrSmlFJ+LvGMyeWbdrYjG4TMnYEIjN41PQ4tNdmn8/cKkaHDBxEZBtt9MGHobGxl0PEUIh5qTgYNURExpKQ+XqJ/FW+upzTBin7V2JDKjB5hcZSIyN6vWHqTYNZQLPXVSor5TDIrHQk+QAgkAqUIsy6uIvJkP2Isor9PofCOu/w6uMjoLyz6jomBkad9Uda9LWrPEOnpzEf4eLt81v+1XztHwNE7BktgIB7JpfIHZwiIRFTSLe9yS91XFDFTueOXKFLJhDccVnwc4XE0wTHUyOCMUd9S9BGBiNpjaVKkadw0NU1wlalDxV5uMruoBACOI9OWC0SaLgxdCMEBQHVPannn4EOMNLGBPWcDc84Kt3Vv0oCAMRZLWIYmDENIWVQJ0f2DBCAVfeaGMyNh8+U3tq3fcrCtPWEYWihokCJFhD14ZP6icmSxRPq69514/lnznv3XxrWb9u/c09zemQQioQlD14TgRUHRUiqmdxPkqOBDvFOQoZSKx1NCE8GAzhgqRT1WmBBwxmJJ67J3L1i3+eDWnU1VFUFPKsDSMomIGGNJy5lWN/aW2y6MHWjdubflyRc3PPTP1Ws37jdNLWDqXeBVoNEJCAiBAC4999jLrzjpyguOS6TsXfta1m7c/8Zbu99cv3f77ubWtoRuaIauHYkI+T8Bjn4igxAxmbQ+9aEzp0we89uHlm/cdki6Mhg0dF34ggQxm71PGQHT3pG84Kxj/nzPRzZvb/jYF/+4fNWOivJQRsWUgggRGYa48wd/X7poyoI5E2fVVy88ZtLN1532l8dXf/eeZ/YcaCuPBKVSAJCDCKKPC0AE23HHj40umF0bb2h3HKlpfM608QvnTPzQ+07qiKX3Hmzbs7/1e/c+s2Lt3oCpFcmAHkRISYNm+IUHG+Eyw0+2llJNrCn/7G3veeGPtzxy30c/cPmScEjv6EgkkjYiMGSMMYaIiEJgPJGeN7v2V9/7QDrt1E8e8/j9n/z4B05r70xKKTljUGyF+MtARIYmYvH0j3/zoiZYMmW3tsU5w4994LQX/3zb+WfMbY8l/TSqIguCAAAYA8tyFx0zcVJtuedJwVEplU7bLW2J9s5kOKjPn1U7bkykoTkmeM88Xh+sruF30cXIRkbO3CPHcb3WOEO86Ox5F509b9vupn88t+6RJ9es2bDfdSUy9Dex58lxY8L3/+D6sZWhWNJCRMH5z7591cJjJnzh7r8nUlYkZHpSARHmK2OBgKRUkZD52LNrVq45Y+G8SamUrZRqaY2PrQw/dM9N13zm148/v74sGvStVMTM5iYgAEYkzzp5pi5EXFooGAJKItPgrqdu/dqfV63bt27zASmVaepEPgGFh7VSR4L8OPreCh62Ho185QKcM0WqI5YCgMk1Ff/xsXM+evUpr725s6klzjkjAIZgO96s+upjZtbEkhZnDACklB2dqZs/cNq8mbU3f/lPG7YcrCgLUaZaGgsvwjnriMV/9eCyn9/9AaWIcxCcpdJ2MKD/+GtXrt98sLElruui0ANCANf1IuHAqSdMs2zXV3CekrrgDPGjX/jfR55YyZgRCOia4BkgUoZXpZFbrT3s4EAcEDKy6FBERAqIfPFu2W4yZUXC5gUXLASGmYWmTKuejpY4QyDK5CwyhObW+OIFk576/afu/ME/H3lyjWDMX6TCQyll6MYTL27Yvb9lbFXEdT1EFByTSXvKpMorLzzu+/c9GzA0mbdFARHTlrNk4ZTZ06rTlo0InvR0TQDAh26//5EnVkbCEQR0POl5JBWFgkZO9nTFRzf7oyfhAcNUYzdc4BgQMijrFiBAtlwuVyNFEDT1lWv3rN24TwiR28r+cz/v9DljKiOelLnzCY6gqGZM5N2nzXr0mbWKiPmqAYusD8PgBxvbXl2149pLjm+3HO436kByHe/YORM4Z7LQSyJiiFLKc0+dFQ7qbe1JAAiYuuN6199+/+PPrw0FQ4oonbanTxn302++/3v3Pvv8sk1lZWFf9vh99HrXL0fXeREjWWZk9xZBpn1e5gUAUqpAIPDXp9764a+fBeAF3YIIAJ574LO11eWO4zKeMSw4Z7975PX7H379zfX7DUMTnFEp7hIBAWj56h3XXLyYCsxV//pEBJmy5MynXSmDAeOcU2c5judJWRYNtrYlrvvsb//1+pZQMEhESqmAqf3sG1eec/rsRcdM/Op/P37PH14JhUzBmVKESAPDx/BopRHDkPbKaGW3dmG5LZFSwYAuOAuHglKR/0hJKb+bBZEqopSI7vvDK2s37SmLRjOPFyFnkxIgAREjBELk23Y1ESlSinzvRpFmaq+s2E6kshQL+n5KKuEunj9p/szaeNIaWxnevKPx2lt+8/bmfeFwSEnFGEslrZ9985qzT57ZcKjdMLQf3fXeuTPGf/67j6UdJxg0pFSl8dEH8mMY8CFGhNjAXjjBnAzP7d7MbiYiKaUnlec3N82qFaWUIkWkCklJRSoaMRnXCMhxJAB2I7Xyx8ZtDdt2N0+bPCZluYAUjQT/9Lc3fv3QcsZ4Imnn2A7O0PWsC86aGw7pacv9+zNvf/RLf2jrSHChJ5K2YMyT6U998OyPXnNyS1tC07iUqq0jefMHTp45dezH/vPBPQfay6NBryQ++ua8vLMlx4CRUZLHLLY5CEhBJtLou4c5SYFQpIIyGJNK+ZGOSTXlAVMnKlqGDPYUAZBlO7d87aEbr1y65Ng6peiBR1fe+8ArUyZW+ZYmZnuaKSLOqt5z5lyl1BMvrb/zB/8oiwSqx5RJpThjluMunDPxG7e/JxZPMwQgQgDOsKU1cfqS+ifvv/kjX/jT8lU7y6IhlbE/oHd8DD+tPuICb92Qkc/0KVzwwpVHQEDK/i8gA8q/uUg1ccaSCfvmW86/6eqlbR0pUdTGOi+pGKJlu2nb4wwZwlknzbj4XfM0jXdBsp8AxRi2dyaPmzvxuQc+wznzZRgiKkXBgC49JZVPvVPuC7W0JcaPiTz684989luP/uXxNYGATn3oWTL8wkOMKLGBpblCKmFzZHQG5a0HBABEBUClJYevoAjg9TW7b//42YbGWM+5rz7h6q+0b2ek0o7ryixHn7ktzlnA1BBgTEWoe71hFiglzu95KhgQ82aM/5NUPZIfPaSADJvwGF6GtD/IyEYpVU5TdLc5smfJ2w+EPgVZ+N68Q6wkhYPGy2/suPymXxZdLhd6JyLo+h8ydBz3U9efftbSmYmknePRTVPbsOXQt3/2jBD5Rtj50E2GeiHGUKp8hygfw4yxxub4mxsOBE29MH2k98UeZuEhhlNs9NU96elUpIpsjuLYvf/gkBB9+dBdcvj5OByTlvPYs+vyiRhFvSWpQM4UbdtLzpmvC0akEJgPDo2zlvbkEy+t6/Zlumz57q4qAiAyEQ7q3R9E78ZHd3wMnfAQR02hwGHERpdHQKW8leya+8YGIPr/30XKFFGKCMARy8uChetW2FMty2zk6Q1kmExZmuBKqYxwybpFgqOuGbohMOseF3cxJc9Tc2dUv73poBBMCK6Uz40iIhIgKd+kOpw8wKOjXNiIVShd/omKnM2uaw951UKApd/s9w/3s9mVIuW32FKkFEkClX2RIpW3WDJLKGX2LKronEopqRRJUgoUkVIZ6aYUIYN4Iv3u02a98IdPfv228z1PpS2PIVOKlIIsiV76+RxRWdc7DhyDcVAPr65w6unNvs2a27hZ4Y4s+zsWH6zgp+zmLXn1XNlufq6MECyRcObPmvCjOy9zXe+2G0//848/OKY8GE/ZmsZ9zzt33aw33g98DESPjwRwIA6O2MhY74U2Y2m5kT9BZr0JepAyWRBABhRCcMEZ50xwJjgX/g+Ca4JrnAnB/Tf47wHArnKDCBF8fSE41zjTOOOc6UK4nqosD/z8W++riJqW7bZ2JM87fdY/fvWRhXNqO2OWENwHZ56l7SeDPDzCY2TxHNg7i96VBOtBU2c2eXeDNP9uhuB5qjNl+YxW5uRdr5dBAwIQuY7jYe66kCG1PNezbdu2vQwy834K/vyb7z12Tm1bR0oIDkBtHckZdVV/v++GT931t3++uCkaCebW3E9G6W5p9ZcWG3TLQwy12DjMDsA+f8+eDdJsbgZl7I2eDNKsc8MYpi134dyaT1x7kpXpV0Gl0Zj9yXXlCQsmJdNOriEwIliWM33KmHu/8X7uV4dmeVrXk2OrwqefUN/almQMPU/6f++IpU1d/Pq7V37h+08++PjaXEpp4eUPg4/hdWvFURQG2D9R2UXTd7Ek/D2Yi8EX2wRdL0pCYEcsffFZs8sqQuCpXisr0Rc1ne3JRMop7Lnmet74MZGbr1va3VclT8WTdsDo2sZTKRKC/eJbl23b3bJi3YFwUM8RZX3a9MM7BEYMs9ror/jJrVp3VxaIPE8RSdtxlcoYKCp7lCDBMD8zQ9f4/obOu+97aVb9WMt2sQfpkfu863onLqyrn1TpuJnOOESgCXawqfOP/3iTc1aIbP9aftNm6MpJIClavf7gpu1NAZ33VD01YOExuJpFDKlOGYDY6FkxZbs7U4bSTqTsqy5ccPKiyYJzKGYp6idV2pmkPepmcxAQKgBNEz/53+VSZSjRrtlVWXpUESGQlO5PvvreudPHWZbjDxYlRbqub9/dcss3/goosMDhIJXnSoo0RuY7IgBGQkYX8n4EJg6OxIq3nmRNkR2B4Lje7PqxS+ZPUkQIRQMMmtuTjiMLnZ0C2zTjKABAKKjn2PLu4MhbNgjxOAnBKSuQMv+kFOeoaXrA0HKOBxXwaCpXFYlgO9KTKmjqmsZBQck+SDl89GZPDKNmESNBp/QkNhBA5T9XZHOQBEPny1fvfnvLIU0TlLc1iIjefcrMsVUhz1PFGiqzvbMLAEpBjvHMBe6LbJxMAhpIRZnsoSKjJ5M1ooiQABFycZ286CHgHGOJ1IevOHF2/dg7f/Ss48pQ0ABJfV/oo6VZxEjQKX3Bkr8RcxtXShUwjH++uPlnDywD4JDPMCYA+ufPPzKhOurYHsuWihB1iVBANgWkyFooSA/wQzWgCBD9NNZSkT/KCKL8ZGXfsCDyPy4E64ilzzhxxjdvPacsYk6vq7rj7id2HeioKAsqSVR8+ZEmPMSIFRuH4TmAFKlgQAjOIuFgLm1MKVJKcQHd0gTzvzBElrMPikzGIqPSFwGIAIQMWZ7kKCRagBgi5z40WK4czocOYxBP2LPqx95718WcYWNL/KwTpz5233W3fefJ55dvLy8LAuUrtwYsPP6tbI5+E715haG6eCtKkSdJKipOEyxkMgsXO5MEYLte1vQoHBmlqMslM3EWBUBKuZ7K2sM5yQEklbIdLysz8gQsAQAox5GVZYGff/2ScVWheNLWNdbemRpbEfzD99/37fv+de+DK4OGrmlcZvurDJgsGCLCYxDAQaVw3V9+t7u1Qd3+0D0TLGPtZdfE/yfEvNAvJEhzBEjdhHJD4yrzTshbHN0ZMCI/USORtKIhQ/qJOVmbQ0kVMMSMKWNMQ8tplMJzWLb7lU+ccezs8e2daSGYUiQ4pm2XMfzWbWfPnFr15f/3fCrtBk1N5irwBkOzDFacRQylxuiHTukT7eOHTX2+W+WWHnPZPuibsP6zUdTFJSAgxjBtOZ+5bsnFZ83qjNt9b6xLAH4NLcOMiEGEtOXOrR/3xM+v7+kjnKGhi7aOFEMs7AovpWpuS37gogXTJ1Xe8u0nG5qTmg/WEeYqjszmLYclSYuiIblEcgRQlBUioLoSUJTpw7xy3cEbLlsoGDKeD6ZCNquvp72Ysjw/TbDQBBKCRcOB7m9mDH2OREoKGLzkOT1PTp9cUVUe2NcQ03UOpdJIC4XH8FPpYigWs49+Sp/EhvIjx0XeQs628EtIEBEzYpl8P6RkbMU3EUIB45lXt19x20M5mzNleVIphujPos419MkxHQCQTDufvPqEM5ZMTaYdlvVXTUNs2NZ09y+X6dkovI9Uy/Ys22UMDV1ogmH2fpTy3ZqcRwObd7Y2tCQChp5p64aDZn7iv43kKK0jsasrWwSObC5WbknQr7PHTJpgSYOUCATDjrj11Cvb/SvYrnfHjUurq0KPPr/lldV7XNfmXPftg8xFFRGQUu6lZ88WHP0sHl/McIatnannX9sKIPzvwBgq6V53yaIJ1ZEX3ti1dnNDLJGEEsGATHJBwNRNQ6MCg6N/609Diw5xFJVEH03xPIC6eZJdFEHurVQy+zyjW0BwVh41gIAhdiTsSFC//UNLr794wZZdLQ8+ueGRZzfFEnZF1JREoDLmZ2cCdMGyKWI5v4g0zkzdMAyRyxNxXP6hyxacccKUz3ac2NSW2rSjedWGg6vWH9y8s6WhNUGKwmEzm1cEREiUpTpG3oTukVe30sPvDLvXraiCbjuF9gdBt0Gl/g8smx2uFBCQUqRr7KcPrDjrxClTJ5RPr6v81i1nXXX+Md/91bLnXtsVjZi+t+KnrecSCwsLJRT5jjQAEiI6jlszNjKuMrS/oVMpKo8YZy6Zcs7S+rTl7m+K7d7f8dLKPb//+9vZ0G5W5mUIOaTDsWH9UzdHjLZ3TJog8wfuUqFLS64r87RCNyXU5YV+CynMNShHAjB13tZp/f35zUFTJFNOe2d61tTK33770luvX5JKOYjAcimAPZ02+wbG0HHVrClVYyuCSiqG4LoynrBa2pNEavqkytOPn6wL7rqKM5a/j0JTYzBE7DtVcpS0RvuobRkWmRH+T37Va641B2Ce2ixlkALL9PJCLMgXCwa0p5btuOl9xwVMoRQlUw4y/PLHTyVFP/3TqmjYoGzbse43QEDIMqkAiKiIFh0zXhOolPIJUylVRdR8acWen/1p1d6G2O79nZGw4VfnZer6s58diRty0BXBkUAYu1GUBeDALCOeJcAUOZ7Ckh8nKCk5cpSIn9zri/eAIbbvbX9tzb6gIaRUDAGUau9Mf/aDS5bMr02lXcZybSC7nZP8sAowQFJkGmLR7GrP8z1ecl0ZDmqbdjR/5jtP/WvlrsaWZGV5AAsSkY8UGTikWuWdo1aQlVgc23HzagULwuX5+qeupmkWIpmCR2TIGJNKLV+z3x9T4icbSqkMnV99/lypcrqoqEdI4Wn98ziurB0bnlFXadku+gWPpjjUnPjoXY83t6cqy8Ocs/ZOiwiyWYU4wp/5iAZHYVdIjthlXUhRynJz/BdmsgQJezAOCk/LCgoPAEgXfOP25mTKZllPB4Fsx5szrSoa0j2pepJGueAMIliOXDBz3NiKgOtKKVXA4B2x9I1ffmzr7tZoyEimnbKwcev1xwvOUpbrZwyNcHywQVYqQ3IQIOoaK6oJAHI9L5l2lSIplfSUJ5UnSUrKFyD1WP+UtwT9ldU1frA53h5Lc46UIcFIEbEspQY9VDsUtaolOnFBLWfoetI0eGfC+vCdj7+9tTEaMf0b+9JNJ33z06f94q53T6yOdMQtzoY3I3TESY7Bg44mWGHVCAA4rgSASFAPmFogoAVNkXkFhE9Kdl1PoC5mTR4kDB1XJVOOX8NGihxXBnS+aWdLR8zye0SVLrnLrq4nVVnYWDy3Opl2QgGtI27d+OV/rFx/IBIyiSCRtD9z7eIrzp21+0DHycfWPvj9i05fPKG1I80ybAeVfGAl6+GGU9aM9DTBHEeha4yKwyVS0nduOT3ThLT4zeOqgrbja5yu+b2MoV8p4pMLxACIdM4dV7Z2pBfOGtcet4igImo0taV++cgaXWOIwDMmKRWVRxNhNp/Dst1jZ1VPrY2aOmtoSd70tSff3NRQHg0QYWfcuvCM6Z+9/viOuKUL1pmwqsrNX9317m//8o3fPbYhHNQ5Y4oIRx4LJt4RyEDsSlD6Zt2cqZWl8saxM2FncgRzrqwCAEhbLgCwHM1A2fwPIstxb7rriRsvW3DG4kmmIbbsbv3hH1Zt39sihGa7aem5jiv9EH5BFrHyPJVKW66nua5z0oKayqj5ylv7P/mtZw42dSATHTEbQB4zvfruW05zXY+UQoacoWV7nOG3Pn3KlNro3b9+A5EZOidFI80EEe8IwYG+WsmmcBCRLvih1uRXfvpKhh+DIibi41curKuJOm5+mBlnmLbcGy+bd+7SKfGky3nXpC/wZ2LYblNbUtOYlOqWaxcHA8KP3nieOmbamHjKIVKezBBiybRbP7HsvjsvYAylpPkzx3QmLMeVn79xSTiY6aXvevKY6WNDAc3vE+RlU0ddT7V1pm+6fF51ZfBr972WTHsZi3sk4eOdAA4Cv5w1p+eVIk2wPQc7H3xyHYDIBe0J/RwOdcW5s+onlimbctn/CGQ70jTE1efPbu1MF2Zy5AIbfjKgJ8nvRwiYD+IjQNr2XE8FTZFPdCeKhqJzplZS9g2Oq961ZJKeTe7yO0ilLdd2lakb3aPqtuvdeNnchtbk1+97vSJiHmFK2P9NcJCucdNgUqqcX8AYtHWmOdciIcNfgyy/oRQpzqAoSAagiAydP/va7vsfXW/7aRkFHVZydSbF6owgF0cv1XPY/zVXGOE7x6rYM2KZVhzQdZRKliTddyjxp6e2BEyhupdAjYLjsIy7ItI1ZupcqZyXqRCgtSMtpSTw414Z5lz1kEMqpTI1tmZ/5ye+/Vyu+ihbv+JXHmTbb+SRUdA7P5NPSlS4xvlS+QKQZfMVKRPBdwCAMc1v/FLgkWTiMaQoYOqGxkdgK/R3gORQvuTQuVIqV46uSDW1pfKD1RAQGAAhZEvWu9XKEoDgGA5puZJnBEilPUkqbGqMo1IF2SLFTmOBtVNkCXWZ3pL7LBFxjh1x+33nzE3b7hOv7IiEzYISp8I+IQg9jhUaBUcfbA5dcFPnUubKhUhKta8hDsB8UOTbCTJCQoLSgTfIJO9kalYFx1uuXbhue8urbx3s6LQNnZuGYADFEh6BciV1BXnMfl2lH2cvrrkkAM5Ye8w6fdGEu285BREmVUd+8cg6XWO6zqUsan6KlKt3KfHF8xTbOxIc1AdPY+DnJgTIDOXTOSkJWUvAst0DzYlMBXOuD0qmfXnpVpOZ7HDM1CgholRw3tLJn3z/gjVbmp59fd9zb+zdsb+TiEKmpgkGPhWfq3lgBV+X8v1wITspKocohtARt+fWV/2/z50ORLar7vzokvnTq+667/X2uB0N6Z4sqL8r1dan960yKjny2FJEAYMLgVL5szVACGyPWS3t6Uzj2Hydai7Dqoe6Fcz2H8ZMVCSWdFKWM7Ou/NgZY264ZM7rbx968tU9K9Y3tsXtgvQsKhoDWfSHrpIJEaTnTaiO/OQLZ5RH9GTa4wzbYtYlZ9bPrCv/0k+Wr97YXBY1iDJgxoJWq1nTdVSt9FkgSUUVUUMwdD3lT1YTTLR2pls7bX9/Q0H2eUHGXff+HFhcXZLZ5QwhmXYtyzU0dsEpdeefPHnz7vYVG5pct6jUlnqRb0VRILIceerCmvoJkSyhQpxBeyxdPzF6/zfO+c6vVz/4zPZwUOeIRIVD4/4PMKTd6z+PMDijFFVGTcHRdhRjqCQJjjv2daYsLxo2spgobPKImaBttya1GSTl/5hv7cUQpVSxhE0As+rKF88e25eBtN0a1fnuKyRSbizpcJbvYckZJtMuR/yf209ZNHvsN361GuCIkTHypybQkWGokBUsbaIoqiozNI4Z6pqIIWzZ3a6kYplhAwWlawXeRY89wQqHHRUE9P1LC477GuIt7Wl/NFhhcwcqmfLd7ftLparKzOqqoJRUuOgcQQjctrdj98FYF4E2FMtMI1By9G5M9XGHdNHolVGDcm3AkGzX27Knnflt7YuaCWb7GvSQJtgVdd3eKCWVhY17Htr20z+/XR4N+AwK9vTEsymtOWiSImSQSKY/cvm8r950QnvMzvP0CADwtfveeOr1/Z0JNxrSh00A/HvaHASkCJBhVZmplPIbDQuGHXF714G4Lngh2hBBUfHknh6eer56mqBb97BMnzFA5KxEK8i8bKNC4zT3SWDMTyYqMnr89FVP0urNLR0xp7LMlAq6l6vQEfixVKrc9wgPNjzLPPC3EyBCVZmhpAIipZQucOe+zv1NSV3nVPwo873i8pxVt7ScfE1U1upQpbsddzMusNDmhQKBlWsVlO8vUzoviIKGyLldAxO9o5Ijb5RIJQOGqK40Pem3QgAhcPXmJtv2gqaWVyuIhRu4e/pX8azgXN+mAgwVmqgZAYFFxiIWuEEFAdRc93TIz4bpWnKXQ4zK/4Vy5SpDoltopIKjF4el2PwsYZN2OTypxpSbVWWG60m/SMRx5ZubWnItH/OuaUFNW/e80ZysKLqZ3NCOItuE/ElMmcoSlouRYRflQl2tW2SgsCBW19XSoazOGhTC/J0xAJBgSEDvT5iWNKbMKI/onqeISBOssS21YVe7boiczsZuq989q7gnA4SgqJNHQcUB5uJqDIsUSabImuVtYMqFb1UhgFS3G6ACEYR9UR8DJs5phICDhkbGQNZ9mDAupHNMupIITJ2t2tDc0JqOho2S4oYKl0YRdJm4Q912rcqObsGM2wx+p66C+Fi2D3thdQNQzl7LK5gsp+W/1zePVSFjU9BzDIkh69cz7MXgGLmdfQ6/6n0QoSU1CwKQUpPGBYVApQgRlKLnVx7Muxs9aSMqXSub/4nyLHhRozHIzAD04x2UjYAgdG9dVPwzdm1Jmx3WUnoJ+8IT0tH2cQens0+/rOi+sB35sCfDSdUhv6GjofH9TYmVm5pNQxTag1hgS2bUPEEJmyPr3ebK9KG7dVJ4Bsigo6CdVBEssk3QMd8cNVcU3aPN0eXRlaj07dPDpN4wNFjZhkffW+luluYC80qRqfP6CWHHk/7Py99ubGpNRyOmnztYmArKGfo6ARFUzj2F3kiwIgo9/1vGVsi2C4QSBGYhtd5l7l8PxbqQGyBXgjMZcU7sIIOjO1r7q1m6SSR0XTm23KwdE3BcyRmkLPfRf+3lGWIUYglXEgmOBWYp+blhRjYbudhb6br3qLv+yaoCzpAxUJSvsscedir5wUD/TAoQkbNM2XdvkiM/S3mQTdF3Js9RgI8uSCohPIAQwHHV5OpQZURP214kqC1b27Rma1vA1Pwn+OkrZ0ZDWkOblUi5adtLWTJleynLPW5GRV1N2HK8zKplDE2SSvWQUlNkcyBS2vakZ7fHGVFuihNg16alhb9m8gdJESBJaacsD7ELPLuuNxvIkwNEv/Fybzrl35YEy/uxDJRS8+rLDI0l0wRAj7y4x/MUC2Tci7rxwdOOHVcWFgFDJNOe4yk/lYNzlra9biNewfVU3u4oGryh8r3ngCxbLppVmTp3RiigUY4C671tSiYrCYgUAqRs74Q5VbYtEUrwHDnDJa0IEHhxg/bSwimfJg0EEBiutI/BBMdhNEsfjaZ8GRJxzubVl7meDBhs3fb2V9Y2BgOaPz2Dc/zSfWtDplZfGzzjuHGXnDqhPKL77RKIgLEiWoIj2K6MJV2emRueZTChxEiwlOWetaj6PUtrC/vtH9YkL1KHCGlbpiw3N7mnULz492QTzQ2aZ5cFQ5yVItNLhH4ZYJrUC+2pdUlbY8iGngYTwy0W8LBmqR/3AtejqjJ95uSI5XgBnf/uyZ3JlIxG9OwQYjR1brve2u0dKze2/v3l/XffvGBWXTRlS148wJOIuM5bOuzOhMs4lupGmxf/BMQQWzuspOX57SL7ZCpRlm/NZhcHTREOCEWqyOrKJga4RO+til5YEVFARVwMHn7vHRcyn2lP/qk5ppcaETOix3gdoaTJ/Z0h2I48fnb5uApDcPb6hpZnVzSEgr7YwOyORM5ZkLGQybfti33hnrd+d+fSgCGys+NzCkXpQmzY1d4ed8ojBhFiCWjkQ/bRiPjNP7f/+rFt0YihMgFapO5rR4XMeS7xmRAhkbSvu6D+c9fO7Ui4nBV5KwjgKlocMi+pjHR6qivdQYfZVr4TdUFFaIflvtqZDvGhFR5iqNe7q2bpg/DwH5KUavGsSlNjScu796/bPKlMnfstuHKRjmwBnCqL6Dv2x55dcejqc+s6EjK3JD515kn5j2UHMi0xevBkqUDy2460HE9YIofFw3qZlGFliSFYjue4KtftJUPYZsoSgCO8uyJsE2Xy5gsVEuf+wFlk/rwf1UWm+AR9WtE55cE342k1xLv3KDdvISrNCUpJoYBYNLPc1NlDz+9dubEtFNBzwz+7jqEAJCJEtmpzm/QykX0plZTK0Fh5WLvnkW2vb2gNBwRRz84KESnlF9UZOgNggrHM3FCGnGNmsGjmhZxlX5xxzjhDxpFz5DwziNbzMvegpAKgsMlNDR2PBGNlnHVh9v3D7ujwLAsZc5JJOxYHf1hhl4FOABKojDOdIQ2lThkStdJf4VH8fvLrClOOt2hm+eJZ5W9tbfvFYzsDpqA8/1gQIvWzwP2CFc72NiYtR+oCBUdNMKVgd0PiV4/teGzZwVBAU5Rp9QT5khPM9H5RChkTHEMmJ1L7m9KMsUxP4cKG9Xn6q0tqesHSIRChobPysEZAnIGUFE95KzZ1/OWFfXsOJXWNu1RCgHFdP+5jN+1/7fXm9RumX3AeKdq37FU3mVRS6eFQl80ghyV9bET2PkeQiqbWhGzH+/bvN8dSXjggFOVqEApoc8yIDQDgnHUk3FjSIaKGNmvrvvgbG9teW9/SGXciIb1ECi8CEgQNFg5wzsHzqLXT2rgr9teX97+xsd2f8MW6pYLlkreKadMsjUoAAELwTbvjv3l8R2fCjafcfU2pbfviuw4lPQ+CQa17WIUJkW5tnf2+y0/64pef+eTNHTt3HXPtNc3r1u99ZdnkM043K8q3//MJpuvQQ4+XoaNQhwkc/REeIBWFTPH0isY3t7bva0qHTE1lyjwQihNGEZH8/4g0wTqT3id+sDqWcls7bcfxAMAwtGjIoGxPN+xi+iH+5JHtIZPH025bp3OgJdXYZiOycFBDAH9gORSKjawazldZZytPspFc8HsKvr6x7ZU1TZCJySJjzDREwGCq+9h6xtxkMlwz/qTPf373048nm5rmXXt1cMyYhjVraxYvmrj0JKaJPS+97KXTyPkws+hDk+xTyg3pV8mCn8mxtzGta5lixywyMFdTn6lTzOoaBiAV7TyYQgTOWThkIKACULmp8YUkeNbheX51kz9Fxe8PEwlqjDGigkkMuWHzBRs0O8MWiugUzIPe1HlA51Rgq2a4t4LiWP+0SkotHF5088eQ6XYshshIqcjECWZFRSweZ5po3bzVicWEadKwx1eGLGR/2MBgaeGRK/4CBDB0XrgYuSn0VJDBl+kdnsVHwBC5cmeC3OS1TFpGzlbwy4kYQDSoUTZ2lh2WgPlWg8XJ512jvMXMVy5IC9mJdEC57A3I5Q51EX/ScWqPX7z5kUejEyaQUu07doRqqqVtx/bt7dizJ7ZnX7q1FRijnvk3GrKw3PCWJvRBuWR5an/2ARRbg/mlyu3aLvjIGQAFyX2I+TzTXIw8826VxUROPmG+8jYX7imYoVRK61PB5JcCe4YymaWQh3XXdEMibpqHVq22Ojq5aWrhcPnUKeHq8UyISG0tKKqaO1uEgruef1EYRknJQUMZsB1CcPQpq6AEPrqQzvnxjqzbYCXKD3nMP/bM5wskTZfCsoLki6zhUuhtYGEaH5aMnXaHRf66BXfS5QH4F6IuX5qICaEFg1zXuaYppZTnusmk7we3bd025pi5gYpy99/G5uiH8CgNqTw+KN/MvidTJt/zPN9PnWH3axVCJI+PjOAptnfyBmuPyCixj7OwKAJfCUVQzHsjStdxk8nO3bsTjU2ppmY3mWrdtiPZ2ORZ9oE3VjiJRHn91IY339JCoZIXfaeSYCWBTt0TK0qapAW9TQ53QuhKZFKeDslrouJdXuJKxTKm5OKWyOHp9i2y7SCKI3PZDhBdvqVy3bLJk2e//4rGNWub1r49Zs7sCUtPGr9wQXldnTAMPRisPX7x8Z+82SgvV54H3Z4G/TtJjv4Yp6XlTU/yAwAOR3R33e5dFFjJ3X4YH4F6/Bt2+w4lbwg5T7W2eWvWJpubxh933AU/+7Fru7F9+ypnzqiYPm3jnx968T/vJCJhGMjYMKuVIafP+yQ8+vCpokYH1KMIoZJ/oj5hBUpVqvUGC+rTpYoSzbI58DngMMbsjs7OvXunnHnG0s9/7tXvfO+Vu76mhcOv/88PlfTO+9k9p9311ekXvkcLhUipLlzyv0PIvk+0B5UY6tZdfkBhiVhPQd2SHCL1TC72S8L148+lg0dd7BvledHJEyeffpoeDj97++cOrly1+GM3BSoqmeDLvvmdA6+vOPH2zwaqKnY//3yXIAsMfRux4WJIBwkf3VUMQG8Q6Q0lh33GNGC0lIZFqZshQFSut+Opp+P7D2qhYKSmpnXrtuV3f0+5nllRsfuFl/Yte5XruvI8pmn/tt5KX/EBh7E/SooQ6KWE5bCbjAZLghwGGSXRiIwlm5oQ0ays8GP0rZu3NK59Ww+HSSkjGvGTErogA4el++A7o5tgybXvAqzeaZVB0SoDgAV0i9oqgC4Jrv7Ck5T+r1zXuWn6v2ZSOrplsHoEcuiFCBv+ZT68cUoD/GxPhmpJs7FXU7X0O+lw3667wOgqMxBSUi2LWQGGMt/hg7oaxVmgdL8ljyDE8dVYKi4lx38jcAwRPkpCpO/amfqPgwHAwj+kggBjr8RSbyXtKo3x3Pjhvr04wBiNb0g6z3ckA5zRyO8JNiTGRw/GQi8qBrpFw3PPboj69PXXS/ffzwA8onsb2s8tC51aFjCRKaC+hBkYoE30TEvsqbakrUgb+gKFEWRzlGbWS+Wc9uzEloDI4KJkYKXuXcK5AtEjeKQ1/lJnymBIdPiT+F/ZUdTiygBn2rCUrhwdcPRvdfsjQgqfby8o6WIH9BcHfSf0eiLrECDCWEpSQvp1eEj5xI+ujnYuA4EBRgSj4SqVPGqSoxfnou9pQYfzUEoLkoGBoL+w6O3MBACgADgC71poXwrQBX9T/0faW/cPHz3wFb2THND/rhhHCIi+wKL7b71ok6N4iCFa3aGSHz2UvfTRqii5Bj0WbPZfeNNhxwQM1FIZwHGUJ1ILjp5HRy4/iPqzTQt8zVwmn48JPxvInw3YD9QiMe73AyREYLxHR7S358jyw+RYyajxMCMDwVOEuXzbYQBHl43e1mmPqTAHRfb1gg/qOd5lO54rlWV7jqsQMZ50/Ob57Z2W5xEiHvbWEMH1VHun5XoKES3Ha++w+p7Km+NUOmK27UiG2BG3k5aLmXHovcFi6JABAJ6k8ojuSkpZLmMFLRdpCMAhODq298KqA2cdX6vrmj/Be9vejmOmVSgl2WBwab17id0fpSKaMbmiMhqYP2PspPERKeUV584cVxkkgv+4ccm4ymA86bBsl4yS8gkRLFvOrKu8/YMnjKsMpdLOycdO+I8PLzENDag3L6bwhEqRaYjPXLtoyoSytOXecOm8RXOqbUd2xm3blr37U/2So/0RG2jbsm58WCrV1Jo0NS6lfNeJExpa0uu2twZNofpm1rL+LB5Ztgyawm8kLQTb15isiBpCiMGym3p/NIXPlDNMpdzP3XDCdRfN/dTVCz9x1UIl7bNPnPzec2bW1ZYdO3vc2SdOnjap3PZkt2lc+RdDZlvueadMueHSeY4jpaJPX7vo9OMnz5pSEUvYgjMoaCBWEmGCs2TSedeJk++44YSKiDmpJnrFuTPHV4WChvbxK4+dWVfpuLJLm5ohFRg50JNSdbWR/Q1J30lGooAhpCLbUX3XM6wfCoWz5Wsbx1cFp02Kpm3PMMT2vbGqMiMcMvzSj+EhygoiEqRrfOX6Q+u2NadS7nGzJ/zzpZ3jq0Kfvua4+x9dP2NyxeSaqJK9NVGQinRDnLxwwi8eXnuwsemaC+ZWlQeu/8LfLzlz+vmn1be2Jbxcv5eSzw4xmXZrqsOfv3HJX5/dKj3n2vfMSabdhpbkyQtr500fM6E6rBR075Y+1I6Jv/yzp5Rv2d2BiFIRE3zpguoVG5o81+MMBxkcikATfNPO9rQt50+vlJ40NNYZs5ra0sfOrExZHhs8jvqwojX3755UUyeUT6iOdCTsvQ3JhpakofOgKaSkeMpZ8fYhXcv3OOEMC/PX/Ymvc+rHTKqOPPri9hlTai4+c9pHv/Z0POn++q/r/vOmk26/4aSKMrPQzGIMc08WEaRS0bB+w6XzfHNHKuVJNWl8FABcTyVS7tY97cxvF3M4C3dwXVZPUjBo1I4Nrt3aZgY021FjygNTaiJvrG9W/WnO1nfJQYbODjan9jbELzq9jjGUChjnz7y+/4zFNQg06PGLwz0v8ocCV5aZoYCmC27o3HY8RcQ5a2yJkYIT5o23bYmUqTbpTNjxhJOveWPoOvJ958wMB/UJ48KXnDXz5dX7oyE9GNAjIf3JZTs/fe2ic06qS9tubrxTIuV0xO1cdx7XpYnjIn98fNMb6w5Fw7p/ZtvxACBTd59FxpHshP4enGEq5Zx5/Pgd+2NNrUlTZ7btnbKweky5uWpjMxf9CNf1w+bwC47+/PTOJceMrR4TtGwZCorVG5pnTI4eN2dsKu2ywQbIYR4cka7xZW/t37K7jTE4dtbYs0+q8zyVTLlnLpkyrirY3JbSBPPXxnXVR9937AcvOcaypZ+Rnra8mfVVk2sih1oSk2uiP3/ozdMXT3zfuTPjidgdHzo+EtSXXvO/T7y8y9SFUoSIaUtefvbM265brFSmt62hsx172/cc6AgFNL+sRuMsYGpCYNp2CWBMRUD1ulVpSGbwkCbYNedN/9fqg5wzIkCgi06ve3Vtw859nQGjr9Zo/8ChCITGn1i2V9PY+8+ZZtsu56iIHnxq55Xn1Hve4PgsfYSIX47gKbVw9tjpkyosx3trc9NpiyYaGmcMIyG9oTkpBMsXsxBddvb0C8+olzLTDh8JxlcF7//7eiJYs6kpkbQAoLktBYDxpOO4srE15rqKIfo1056n3nXi5KsumM1YptQlWwwnpecXUmIs6WzY0cI5cz2Vtt2pE8ocT+KwCIyM2OAYjzvvOmnivsbE2i2t4ZCWTHkzp1acf/LEh5/b5Tj9MDj6x5ASkanzhubkw8/tuvTMup/+eb3jqXDQePzlXaceN/6cpZOfe21fNGLIoWH/u9PkPtnU3Ja2J8vaseEZdeUPP7tFEemCxxJ2XW3ZzCmVW3a1Z/qKcvbhO59SRKbO/bGxpsGXv3VwRl2FoXPBGQDXBbNsCQDM7+OBInc5pShoijt/ukwTXCnyH7FSVBE1Z02tXLO18WBzImXLyrJA0BSOIxHhpRX7Lj17xs79HW9tajR0UTDwZaisdURwXVUeNa54V/1X7lmlaRwZuq5zwSmTG1vTTyzbEwjosj8JZP3b7IpIN8S9D22cUhv58GWzkwkXGRiG9ptHN1965pSqctOTakiHHBY0XaSAIQDwX6v3pyx3296OcFCvn1h+qCmx51CsZmx4yfyaf7y0HVmmvSPjGEs4iZSb2zq+IhACiUAqpetaWdTcc7ATsg0/ulBhnGHa8jriFue5qkZSpEyDP/bS9t37O3/9zQs/eMkxkZB+xbtnlUfNA82JB5/a1NyW4pwBDDkyMneYdj982ewXVh5saE4ETJFKuTOnVH7mqmPu+cvGjk5b01i/rt9vhtQ0+K79HQ8+s/OLNywcU2E6jjRNsW1P+z9f2fPVm49PpRyGOAz48DxVHjESaaelLcEQlVIz6ipqx4VWvH1w9caGlo70pPERzjAzKRKIiLhAzlF105UA0Jlwjp011nXV8rUHAXUpleq2jAqAcRSCqWxvYs6xrdN6ZdUuz1N33LDkny9v/+2j63YfjP3piQ03X3nslefOSqbdlOVxhkoNlR7JHbrGOmPpK86dVl0Z+OPjm6MRA4gcR9567fyk5T341I5gUO+vUO+3maAUmab2kz+uS1reNz51QjrtEFE0aj796t6XVx+6+ar5sXhaSmJsSPMb0XZUXU3ZWxsb580Y+57T6i1HKkXjKkOL5lQfN2vczLoKpcjuQkBlZ2kVMmGMQdAUYysDV5436/u/eSOecoAgYGoBQ+Tma+R65Xcpc1IKQkHt4rPnfPqaRQ88vuGb97zoSTVxXOTNDQfv/OmrC+eMe+KeK05bNDGV9thQbhdEEBzbO5JLF9bOnFL2tftWhUMmInbG7PNOmXzNBdO/8rOViZQjRL9nUHJdN/t7N5rGWtvTuw/Fv3DjwqYOe+XbjaapGRpfs6m5fmLkojPr125p6Uw4oYBGQ2N/IKIiGlseWLOluSPuTB4f+eMTm8ZWBhtbkyvWN8TTjlLU1mmt3NAgesEoolQqHNRNg1u2fOXN/W+sOxQNaZ5UtePCG3e2bt/bLjTe03ZHBE+qcZUhRfDgU5s27mjVhDapJnqoOfnW5paWjvRDT2954Y29Kzc0DOk+4Rw9jxJJ54p3zzh+7rgfPbBOAWqCpyx3ck309988628v7vrRA+siIU31n6fEUKhsAPckBOvsTH35YyfccvW80z/y2JY9HWVhg4BiMev6i2ctOWbczx/ZuH5bSyBgaBpTcvAFKgJ4yu87CamUaxiCMbRdKXjGVFSKggGtL0rKsj0hmFIUMH2vFdK2RADTEL1H4PygneupgCEYQ6XI9ZTnKdMQDJEA0pZrGkOVMcMZEkA8bpdHjQ9fNru6KvD1+1YpAkPnrqcs23v4B+dNGBc87cOPCY6M4QDWYCCSIxtt0v61+uDk8eGvfnzx08v3H2hOBgyhG2LlusadBxKf++Cxk8ZHduyPtbWnkTNNMMZwcGdyc/RZJgyYwncvDI1zjpwzTeOGxqlvMtnQOWcoBM9BQRdc8+cu9GGFNI37Ksbfx7rGc7SXrvPB3RaIfu9JJIJEwpEK3nPqpFuvnb9hR/v//P4t3dB0jbuesh15/zfPnltffsXnnk2kXE0b4G0MUHJApn0/pS3vni+fdu6JEy78zFNbdrWVRQMAkEy7DOGq86ZfftaUF1cd/Ovzuw40JYEUcq4JZmh8aJIge+xUnh8EN3hMEwzvrGAE9KSyHZnpahoyzjy+5urzpu9rTPzkT+sPNqeiYZ0xTKRcKen33zpz0Zyx7/n0k3sbEpGgNmByYeDg8MMTiiiZcu/9ymnnLJlw638tf+LlPcFgBr/JpDNhfPiMRTVL5o2LJZ09hxLrtre1tFt7DsX50Ndc9Iifov/vLx6OzvRoRJCSyiN6XU14ck149pTy2rGhHftjL68+9NbmFl3nAVMAQWfMmjox+t93LJ0xqeyiW5/a15CIhHTvCGKiRwQOyLa4SFvef9+x9EMXz/yv36394QPr0mk3GjUYYtqWtuUGAtq8GZWz6srmTCkXgpk6VyNyQDcetdXvm40llZS0rzG5dU/HW1tam1tTjLNISEeEZNp1He+8U+r+546TEmnvqi88t/dQIhzSjzBafqTgyLGWiYRz+Tn193zplE27On/wu7VPvLIHGIaDmia4J1Ui5ZJUABAMauMqg0qpYakE7qcgZOAzYDTiAEKMYTLtNbem/EceDApD54oglXZdx51RV/nZ6+Zfff70//3n1v/4f28AgqnzI6eqBwEckO3oGE840yaXfe+WJWceX/vwczv/8Pi2lRubbcsVmggYgnNkDF1Pua4aecAABEhbHpDSDY0zHHnwAMbQ1DkBSKUcR1mWB0Bz6ivOP2XSp6+el0p7d96z8tEXdwcDgnOmBkM4Dw448vSt7UlJpx43/rMfmH/qcePXbm179MVdz684uH1fzHU8AALGOceRJrsZR9e2rrpwwcnHTbj9u88BMMARpmAQgEB6EoAY5+MqAycfW33x6XXnnTyxsTV97182/vGpHYmUEwnqBIMm+QYTHJDNdY6nHAQ4Y3HNZWdNvfSsKaSosS398upDybS3/O3GQy1JrcBvPPrIQLQsZ/7smh/feV71mNAddz/3j+c3RcIBqdTIkm2I5yypDZhi6YLqutrImDJj+drGvzy36/Flezo77WBQE5wNbtRzkMGR52cI4ikXlJpUE5k7rWLpgupTjq0ui+iVUSNgCEU0chQLEZnBoB6Mpm1PSmUaQjkJK5ka2hDRgNylxta0lLRiQ/Mb6xvf3NSydU+n58pAUNPE0DCNQwGOrH2Hfnq340pQSjM0IJg9pawianiSRsiTZ4iW7Z5w7OS77zjLcT3XU6GA/qX/fnHl2r2moamRZJoSwbrtbbYjHdsDAK7xgME5QymH6i6HEBw5YYgIDMGTBACWI6UcWa4KIpCUZyyZ/JM7z5szbcxNX3nid399kwlDjTyHO2ByhsgZAgIpGGrsDjk4ShglI89VYQw7O5OL50+cN2Ps7/66piwaVDQS+Q4a3tsabnCM2INzlrZc15XR8FAls73jjlFwFEk1f0jU6KPwDzH6CHKHIoJRYBTultFHMHqMgmP0GAXH6DEKjtFjFByjxyg4Ro9RcIweo+AYPUbBMXr8ux//H4FP0EabIgasAAAAAElFTkSuQmCC" />
+
+<style>
+:root,
+[data-theme="dark"] {
+  --bg-page: #0B0B0F;
+  --bg-glow: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 85, 0.11) 0%, rgba(11, 11, 15, 0) 62%);
+  --bg-card: linear-gradient(165deg, #17161C 0%, #101015 100%);
+  --bg-surface: rgba(255, 255, 255, 0.032);
+  --bg-surface-hover: rgba(228, 194, 114, 0.09);
+  --bg-nav: rgba(16, 16, 21, 0.88);
+  --border-gold: rgba(218, 179, 98, 0.24);
+  --border-strong: rgba(232, 198, 120, 0.56);
+  --gold: #E6C474;
+  --gold-bright: #F6DC99;
+  --gold-dim: #B38D44;
+  --text-main: #F6EFE2;
+  --text-sub: #A59B8B;
+  --text-faint: #6F665A;
+  --seal-meat-bg: #8E2B24;
+  --seal-meat-tx: #FCEFE6;
+  --seal-veg-bg: #264F3B;
+  --seal-veg-tx: #DFF5E8;
+  --badge-full-bg: rgba(230, 196, 116, 0.16);
+  --badge-full-bd: rgba(230, 196, 116, 0.55);
+  --badge-half-bg: rgba(120, 178, 212, 0.14);
+  --badge-half-bd: rgba(120, 178, 212, 0.48);
+  --badge-half-tx: #9CD0EE;
+  --ok-bg: rgba(65, 180, 118, 0.18);
+  --ok-bd: #45B87A;
+  --ok-tx: #7BE4AA;
+  --err-bg: rgba(214, 78, 72, 0.18);
+  --err-bd: #D9534F;
+  --err-tx: #F5918D;
+  --veil-bg: linear-gradient(135deg, rgba(226, 190, 108, 0.22), rgba(168, 126, 48, 0.34));
+  --shadow-card: 0 18px 46px rgba(0, 0, 0, 0.52);
+}
+
+[data-theme="light"] {
+  --bg-page: #F5F0E6;
+  --bg-glow: radial-gradient(ellipse at 50% 0%, rgba(182, 138, 62, 0.13) 0%, rgba(245, 240, 230, 0) 62%);
+  --bg-card: linear-gradient(165deg, #FFFDF9 0%, #FAF5EC 100%);
+  --bg-surface: rgba(154, 110, 40, 0.055);
+  --bg-surface-hover: rgba(154, 110, 40, 0.12);
+  --bg-nav: rgba(252, 248, 240, 0.90);
+  --border-gold: rgba(164, 122, 52, 0.28);
+  --border-strong: rgba(156, 112, 38, 0.62);
+  --gold: #9A6C24;
+  --gold-bright: #7A5214;
+  --gold-dim: #B58A44;
+  --text-main: #1F1A15;
+  --text-sub: #6D6256;
+  --text-faint: #9B8F80;
+  --seal-meat-bg: #A4342B;
+  --seal-meat-tx: #FFF9F3;
+  --seal-veg-bg: #36664E;
+  --seal-veg-tx: #F4FBF6;
+  --badge-full-bg: rgba(154, 108, 36, 0.12);
+  --badge-full-bd: rgba(154, 108, 36, 0.45);
+  --badge-half-bg: rgba(46, 108, 146, 0.10);
+  --badge-half-bd: rgba(46, 108, 146, 0.42);
+  --badge-half-tx: #256185;
+  --ok-bg: rgba(42, 128, 82, 0.14);
+  --ok-bd: #2A8052;
+  --ok-tx: #1E633E;
+  --err-bg: rgba(168, 52, 44, 0.12);
+  --err-bd: #A8342C;
+  --err-tx: #8E241C;
+  --veil-bg: linear-gradient(135deg, rgba(178, 136, 62, 0.24), rgba(140, 98, 30, 0.34));
+  --shadow-card: 0 14px 36px rgba(58, 40, 16, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-page);
+  background-image: var(--bg-glow);
+  color: var(--text-main);
+  font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  overscroll-behavior-y: none;
+}
+
+.serif {
+  font-family: "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-family: -apple-system, "SF Pro Display", "DIN Alternate", Georgia, sans-serif;
+}
+
+.app-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 86px);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 顶部栏 */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 2px;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-main);
+  line-height: 1.15;
+}
+
+.brand-sub {
+  font-size: 11px;
+  color: var(--text-sub);
+  letter-spacing: 0.12em;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  height: 36px;
+  min-width: 36px;
+  padding: 0 11px;
+  border-radius: 11px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
+}
+
+.icon-btn:active { transform: scale(0.94); }
+.icon-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
+
+/* 宽屏顶部导航 / 窄屏底部浮岛导航 */
+.nav-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  transform: translateX(-50%);
+  z-index: 50;
+  width: calc(100% - 28px);
+  max-width: 420px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-gold);
+  border-radius: 18px;
+  padding: 5px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.nav-tab {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  border-radius: 13px;
+  padding: 10px 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: all 0.18s ease;
+}
+
+.nav-tab.active {
+  background: var(--badge-full-bg);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
+/* 通用奢华卡片容器 */
+.panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  border-radius: 22px;
+  padding: 20px 18px;
+  box-shadow: var(--shadow-card);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid var(--border-gold);
+  border-radius: 16px;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.panel > * { position: relative; z-index: 1; }
+
+/* 视图切换 */
+.view { display: none; }
+.view.active { display: block; animation: fadeIn 0.22s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake { animation: shake 0.34s ease; }
+
+/* 统计条 */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.stat-pill {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 13px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.stat-k {
+  font-size: 11px;
+  color: var(--text-sub);
+  letter-spacing: 0.1em;
+}
+
+.stat-v {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-top: 2px;
+}
+
+/* 子模式筛选胶囊 */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.mini-pill {
+  appearance: none;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--text-sub);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.mini-pill.active {
+  background: var(--badge-full-bg);
+  border-color: var(--border-strong);
+  color: var(--gold);
+}
+
+/* 双栏容器（内屏自动展开） */
+.dual-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ============ 模式一：单菜秒记 ============ */
+.dish-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 8px 10px;
+  text-align: center;
+}
+
+.badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.seal {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.seal.meat { background: var(--seal-meat-bg); color: var(--seal-meat-tx); }
+.seal.veg  { background: var(--seal-veg-bg);  color: var(--seal-veg-tx); }
+
+.portion-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  border: 1px solid var(--badge-full-bd);
+  background: var(--badge-full-bg);
+  color: var(--gold);
+}
+
+.portion-badge.half {
+  border-color: var(--badge-half-bd);
+  background: var(--badge-half-bg);
+  color: var(--badge-half-tx);
+}
+
+.dish-name {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.24;
+  color: var(--text-main);
+}
+
+.gold-divider {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 14px auto 8px;
+}
+
+.combo-banner {
+  min-height: 22px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.price-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.price-btn {
+  appearance: none;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 14px 4px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.price-btn small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-sub);
+  margin-left: 1px;
+}
+
+.price-btn:active { transform: scale(0.94); }
+
+.price-btn.ok {
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+  color: var(--ok-tx);
+  box-shadow: 0 0 18px rgba(69, 184, 122, 0.22);
+}
+
+.price-btn.err {
+  background: var(--err-bg);
+  border-color: var(--err-bd);
+  color: var(--err-tx);
+}
+
+.tip-card {
+  margin-top: 14px;
+  background: var(--bg-surface);
+  border-left: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: left;
+  display: none;
+}
+
+.tip-card.show { display: block; animation: fadeIn 0.2s ease; }
+
+.tip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.tip-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.tip-pair {
+  font-size: 12px;
+  color: var(--text-sub);
+  font-weight: 600;
+}
+
+.tip-body {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.next-btn {
+  margin-top: 12px;
+  width: 100%;
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--badge-full-bg);
+  color: var(--gold);
+  border-radius: 13px;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  cursor: pointer;
+  display: none;
+}
+
+.next-btn.show { display: block; }
+.next-btn:active { transform: scale(0.98); }
+
+/* ============ 模式二：实战算账 ============ */
+.receipt-box {
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: 16px;
+  padding: 16px 15px;
+}
+
+.receipt-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-gold);
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 0.16em;
+  font-weight: 700;
+}
+
+.order-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.05);
+}
+
+.order-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.order-dish {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.order-price-reveal {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.order-price-reveal.show { opacity: 1; }
+
+.bill-display {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.bill-label {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: var(--text-sub);
+}
+
+.bill-input-val {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  min-height: 38px;
+}
+
+.bill-result {
+  min-height: 24px;
+  margin-top: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bill-result.ok { color: var(--ok-tx); }
+.bill-result.err { color: var(--err-tx); }
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.key-btn {
+  appearance: none;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border-radius: 14px;
+  padding: 15px 6px;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.key-btn:active { transform: scale(0.94); background: var(--bg-surface-hover); }
+
+.key-btn.action {
+  font-size: 14px;
+  color: var(--text-sub);
+}
+
+.key-btn.submit {
+  grid-column: span 3;
+  background: var(--badge-full-bg);
+  border-color: var(--border-strong);
+  color: var(--gold);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  padding: 14px;
+}
+
+/* ============ 模式三：价目图谱 ============ */
+.atlas-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.rules-banner {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-sub);
+}
+
+.rules-banner b { color: var(--gold); }
+
+.atlas-columns {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.camp-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-gold);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.tier-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 14px;
+  padding: 12px 13px;
+  margin-bottom: 10px;
+}
+
+.tier-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+}
+
+.tier-anchor {
+  font-size: 12px;
+  color: var(--text-sub);
+}
+
+.tier-price-tag {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold);
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tier-price-tag.veiled {
+  background: var(--veil-bg);
+  color: transparent;
+  position: relative;
+}
+
+.tier-price-tag.veiled::after {
+  content: "轻触揭价";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.dish-chips-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.atlas-dish {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-card);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  opacity: 0.45;
+}
+.dot.master { background: var(--ok-bd); opacity: 1; }
+.dot.weak   { background: var(--err-bd); opacity: 1; }
+
+/* ===================================================
+   iPhoneDuo 三态精准自适应
+   1) 外屏窄屏 <= 430px：单手大拇指紧凑排布
+   2) 分屏模式 431px - 700px：压缩纵高、紧凑适配
+   3) 内屏展开 >= 701px：顶部一体导航 + 私宴双栏工作台
+   =================================================== */
+
+/* 1. 外屏窄屏 */
+@media (max-width: 430px) {
+  .app-wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
+  .panel { padding: 16px 14px; border-radius: 18px; }
+  .panel::before { inset: 5px; border-radius: 14px; }
+  .dish-name { font-size: 32px; }
+  .price-btn { padding: 12px 2px; font-size: 18px; border-radius: 12px; }
+  .key-btn { padding: 13px 4px; font-size: 19px; }
+  .stat-v { font-size: 16px; }
+}
+
+/* 2. 分屏模式 */
+@media (min-width: 431px) and (max-width: 700px) {
+  .app-wrap { max-width: 600px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); gap: 10px; }
+  .panel { padding: 16px 16px; }
+  .dish-stage { padding: 8px 6px; }
+  .dish-name { font-size: 33px; }
+  .price-btn { padding: 11px 4px; }
+  .key-btn { padding: 12px 4px; }
+}
+
+/* 3. 内屏展开 / 宽屏私宴双栏 */
+@media (min-width: 701px) {
+  .app-wrap {
+    padding: calc(env(safe-area-inset-top, 0px) + 20px) 28px calc(env(safe-area-inset-bottom, 0px) + 28px);
+    gap: 18px;
+  }
+
+  .nav-bar {
+    position: static;
+    transform: none;
+    width: auto;
+    max-width: 460px;
+    margin: 0 auto;
+    box-shadow: none;
+  }
+
+  .panel {
+    padding: 28px 30px;
+    border-radius: 26px;
+  }
+
+  .dual-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.08fr;
+    gap: 30px;
+    align-items: center;
+  }
+
+  .dish-stage {
+    border-right: 1px solid var(--border-gold);
+    padding: 28px 26px 28px 6px;
+    min-height: 290px;
+  }
+
+  .dish-name { font-size: 46px; }
+  .price-btn { padding: 17px 6px; font-size: 22px; }
+  .atlas-columns { grid-template-columns: 1fr 1fr; gap: 20px; }
+}
+</style>
+</head>
+<body>
+<div class="app-wrap">
+
+  <!-- 顶部栏 -->
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand-mark serif">膳</div>
+      <div>
+        <div class="brand-title serif">膳价集</div>
+        <div class="brand-sub">极速记价台 · 25 菜全录</div>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btn-sound" title="音效开关" aria-label="音效开关">🔊 音效</button>
+      <button class="icon-btn" id="btn-theme" title="切换主题" aria-label="切换主题">☀ 宣纸</button>
+    </div>
+  </header>
+
+  <!-- 导航（窄屏悬浮底部，内屏自动置顶居中） -->
+  <nav class="nav-bar" role="tablist">
+    <button class="nav-tab active" data-tab="quiz">✦ 单菜秒记</button>
+    <button class="nav-tab" data-tab="bill">❖ 实战算账</button>
+    <button class="nav-tab" data-tab="atlas">☰ 价目图谱</button>
+  </nav>
+
+  <!-- ================= 模式一：单菜秒记 ================= -->
+  <section class="view active" id="view-quiz">
+    <div class="panel">
+      <div class="stats-strip">
+        <div class="stat-pill">
+          <div class="stat-k">当前连击</div>
+          <div class="stat-v num" id="st-combo">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-k">已掌握菜品</div>
+          <div class="stat-v num" id="st-mastered">0 / 25</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-k">总正确率</div>
+          <div class="stat-v num" id="st-acc">—</div>
+        </div>
+      </div>
+
+      <div class="pill-row" id="quiz-mode-pills">
+        <button class="mini-pill active" data-qmode="both">全随机（整+半）</button>
+        <button class="mini-pill" data-qmode="full">专攻整份</button>
+        <button class="mini-pill" data-qmode="half">专攻半份</button>
+        <button class="mini-pill" data-qmode="weak">错题特训</button>
+      </div>
+
+      <div class="dual-grid">
+        <div class="dish-stage" id="quiz-stage">
+          <div class="badge-row">
+            <span class="seal meat" id="q-seal">荤菜</span>
+            <span class="portion-badge" id="q-portion">整份</span>
+          </div>
+          <h1 class="dish-name serif" id="q-dish">红烧肉勾蛋</h1>
+          <div class="gold-divider"></div>
+          <div class="combo-banner" id="q-banner">凭直觉秒选对应价签</div>
+        </div>
+
+        <div class="quiz-right">
+          <div class="price-grid" id="q-options"></div>
+
+          <div class="tip-card" id="q-tip-card">
+            <div class="tip-head">
+              <span class="tip-tag">速 记 口 诀</span>
+              <span class="tip-pair num" id="q-tip-pair">整份 26 元 / 半份 13 元</span>
+            </div>
+            <div class="tip-body" id="q-tip-body"></div>
+          </div>
+
+          <button class="next-btn" id="q-next-btn">下一道菜 →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 模式二：实战算账 ================= -->
+  <section class="view" id="view-bill">
+    <div class="panel">
+      <div class="pill-row" id="bill-count-pills">
+        <button class="mini-pill" data-cnt="2">2 菜快算</button>
+        <button class="mini-pill active" data-cnt="3">3 菜实战</button>
+        <button class="mini-pill" data-cnt="4">4 菜高阶</button>
+      </div>
+
+      <div class="dual-grid">
+        <div>
+          <div class="receipt-box" id="receipt-box">
+            <div class="receipt-head">
+              <span>私 宴 点 单 笺</span>
+              <span class="num" id="bill-streak-tag">算准连击 0</span>
+            </div>
+            <div class="order-list" id="order-list"></div>
+          </div>
+
+          <div class="bill-display">
+            <span class="bill-label">报 出 总 价</span>
+            <span class="bill-input-val num" id="bill-val">¥ <span id="bill-digits">0</span></span>
+          </div>
+          <div class="bill-result" id="bill-result"></div>
+        </div>
+
+        <div>
+          <div class="keypad" id="bill-keypad">
+            <button class="key-btn num" data-k="1">1</button>
+            <button class="key-btn num" data-k="2">2</button>
+            <button class="key-btn num" data-k="3">3</button>
+            <button class="key-btn num" data-k="4">4</button>
+            <button class="key-btn num" data-k="5">5</button>
+            <button class="key-btn num" data-k="6">6</button>
+            <button class="key-btn num" data-k="7">7</button>
+            <button class="key-btn num" data-k="8">8</button>
+            <button class="key-btn num" data-k="9">9</button>
+            <button class="key-btn action" data-k="clear">清空</button>
+            <button class="key-btn num" data-k="0">0</button>
+            <button class="key-btn action" data-k="back">⌫ 退格</button>
+            <button class="key-btn submit" id="bill-submit">确 认 核 价</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 模式三：价目图谱 ================= -->
+  <section class="view" id="view-atlas">
+    <div class="panel">
+      <div class="atlas-toolbar">
+        <div style="font-size:15px;font-weight:700;letter-spacing:0.12em;color:var(--gold);" class="serif">
+          全 场 25 菜 分 层 图 谱
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="icon-btn" id="btn-veil">✦ 遮盖价格（自测）</button>
+          <button class="icon-btn" id="btn-reset-stats">重置进度</button>
+        </div>
+      </div>
+
+      <div class="rules-banner">
+        <b>四句秒记总纲：</b>
+        ① <b>15元分界</b>（16+全荤，14-全素，半份严格折半）；
+        ② <b>见常规炒肉喊20</b>，特例记红烧肉26、香菇+2变22、土豆片-2变18、烩/鸡/过油三兄弟16；
+        ③ <b>素菜盯俩夹心12</b>（菜花、西葫芦），其余非14即10；
+        ④ <b>西红柿看搭档</b>：搭蛋/豆/茄14，搭豆腐掉10。
+      </div>
+
+      <div class="atlas-columns" id="atlas-columns"></div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(() => {
+  const MENU = [
+    { name: "红烧肉勾蛋", full: 26, half: 13, cat: "荤菜", anchor: "全场最贵独苗", tip: "全场最贵硬菜独苗，直接定锚 26 元（半份 13）。" },
+    { name: "香菇炒肉",   full: 22, half: 11, cat: "荤菜", anchor: "香菇贵 2 块",  tip: "常规炒肉默认 20，加香菇贵 2 块变 22（半份 11）。" },
+    { name: "青椒肉丝",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "豆角炒肉",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "孜然肉片",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "鱼香肉丝",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "芹菜炒肉",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "辣椒炒肉",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规炒肉默认价 20（半份 10），闭眼喊就行。" },
+    { name: "宫保鸡丁",   full: 20, half: 10, cat: "荤菜", anchor: "荤菜默认价",   tip: "常规荤炒同档 20（半份 10），与常规炒肉齐平。" },
+    { name: "土豆片炒肉", full: 18, half: 9,  cat: "荤菜", anchor: "土豆便宜 2 块", tip: "唯一 18 元独苗：常规炒肉 20 搭土豆减 2 块（半份 9）。" },
+    { name: "大烩菜",     full: 16, half: 8,  cat: "荤菜", anchor: "烩鸡过油三兄弟", tip: "“烩鸡过油”三兄弟之一，荤菜入门档 16（半份 8）。" },
+    { name: "过油肉",     full: 16, half: 8,  cat: "荤菜", anchor: "烩鸡过油三兄弟", tip: "“烩鸡过油”三兄弟之一，荤菜入门档 16（半份 8）。" },
+    { name: "土豆焖鸡块", full: 16, half: 8,  cat: "荤菜", anchor: "烩鸡过油三兄弟", tip: "“烩鸡过油”三兄弟之一，荤菜入门档 16（半份 8）。" },
+    { name: "清炒油菜",   full: 14, half: 7,  cat: "素菜", anchor: "茄蛋豆油全 14", tip: "素菜高档“茄蛋豆油”阵营，整份 14（半份 7）。" },
+    { name: "红烧茄子",   full: 14, half: 7,  cat: "素菜", anchor: "茄蛋豆油全 14", tip: "凡带茄子均属 14 元素菜高档（半份 7）。" },
+    { name: "西红柿鸡蛋", full: 14, half: 7,  cat: "素菜", anchor: "茄蛋豆油全 14", tip: "西红柿看搭档：搭鸡蛋/豆角/茄子都是 14（半份 7）。" },
+    { name: "西红柿烧豆角", full: 14, half: 7, cat: "素菜", anchor: "茄蛋豆油全 14", tip: "西红柿看搭档：搭豆角归 14 元档（半份 7）。" },
+    { name: "豆角烧茄子", full: 14, half: 7,  cat: "素菜", anchor: "茄蛋豆油全 14", tip: "豆角配茄子，稳稳 14 元高档素菜（半份 7）。" },
+    { name: "西红柿茄丝", full: 14, half: 7,  cat: "素菜", anchor: "茄蛋豆油全 14", tip: "西红柿搭茄丝，依然 14 元档（半份 7）。" },
+    { name: "香炒菜花",   full: 12, half: 6,  cat: "素菜", anchor: "菜花葫芦俩夹心", tip: "“菜花葫芦”俩夹心，唯二 12 元素菜（半份 6）。" },
+    { name: "清炒西葫芦", full: 12, half: 6,  cat: "素菜", anchor: "菜花葫芦俩夹心", tip: "“菜花葫芦”俩夹心，唯二 12 元素菜（半份 6）。" },
+    { name: "青椒土豆丝", full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "土豆丝/豆腐/冬瓜/白菜四大底价，全 10 元（半份 5）。" },
+    { name: "西红柿豆腐", full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "避开西红柿陷阱：只有搭豆腐掉到 10 元底价（半份 5）。" },
+    { name: "清炒冬瓜",   full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "土豆丝/豆腐/冬瓜/白菜四大底价，全 10 元（半份 5）。" },
+    { name: "醋溜白菜",   full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "土豆丝/豆腐/冬瓜/白菜四大底价，全 10 元（半份 5）。" },
+  ];
+
+  const FULL_OPTS = [10, 12, 14, 16, 18, 20, 22, 26];
+  const HALF_OPTS = [5, 6, 7, 8, 9, 10, 11, 13];
+  const STORAGE_KEY = "shanjiaji_pwa_state_v1";
+
+  let state = {
+    theme: "dark",
+    sound: true,
+    combo: 0,
+    totalRight: 0,
+    totalTry: 0,
+    billStreak: 0,
+    weights: {}, // name -> { w: 2, ok: 0, err: 0 }
+  };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+      }
+    } catch (e) {}
+    MENU.forEach(d => {
+      if (!state.weights[d.name]) state.weights[d.name] = { w: 2, ok: 0, err: 0 };
+    });
+  }
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Web Audio 轻奢柔和合成音效
+  let audioCtx = null;
+  function playTone(type, combo = 0) {
+    if (!state.sound) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime;
+
+      if (type === "tap") {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "sine";
+        o.frequency.setValueAtTime(520, now);
+        o.frequency.exponentialRampToValueAtTime(340, now + 0.045);
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now); o.stop(now + 0.055);
+      } else if (type === "ok") {
+        // 中国五声音阶渐进升调
+        const pent = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+        const f = pent[Math.min(combo, pent.length - 1)];
+        [f, f * 1.5].forEach((freq, i) => {
+          const o = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          o.type = i === 0 ? "triangle" : "sine";
+          o.frequency.setValueAtTime(freq, now + i * 0.055);
+          g.gain.setValueAtTime(0.001, now + i * 0.055);
+          g.gain.linearRampToValueAtTime(i === 0 ? 0.11 : 0.07, now + i * 0.055 + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.32);
+          o.connect(g); g.connect(audioCtx.destination);
+          o.start(now + i * 0.055); o.stop(now + i * 0.055 + 0.34);
+        });
+      } else if (type === "err") {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = "triangle";
+        o.frequency.setValueAtTime(210, now);
+        o.frequency.exponentialRampToValueAtTime(145, now + 0.16);
+        g.gain.setValueAtTime(0.11, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(now); o.stop(now + 0.19);
+      }
+    } catch (e) {}
+  }
+
+  // 主题与音效按钮
+  const btnTheme = document.getElementById("btn-theme");
+  const btnSound = document.getElementById("btn-sound");
+  const metaTheme = document.getElementById("meta-theme-color");
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    btnTheme.textContent = state.theme === "dark" ? "☀ 宣纸" : "☾ 黑金";
+    metaTheme.setAttribute("content", state.theme === "dark" ? "#0B0B0F" : "#F5F0E6");
+  }
+
+  function applySoundBtn() {
+    btnSound.textContent = state.sound ? "🔊 音效" : "🔇 静音";
+  }
+
+  btnTheme.addEventListener("click", () => {
+    state.theme = state.theme === "dark" ? "light" : "dark";
+    applyTheme();
+    playTone("tap");
+    saveState();
+  });
+
+  btnSound.addEventListener("click", () => {
+    state.sound = !state.sound;
+    applySoundBtn();
+    if (state.sound) playTone("tap");
+    saveState();
+  });
+
+  // 标签切换
+  document.querySelectorAll(".nav-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t === tab));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
+      playTone("tap");
+      if (target === "atlas") renderAtlas();
+    });
+  });
+
+  // ================= 模式一：单菜秒记 =================
+  let qMode = "both";
+  let curDish = null;
+  let curPortion = "full";
+  let qLocked = false;
+  let lastDishName = "";
+
+  const elCombo = document.getElementById("st-combo");
+  const elMastered = document.getElementById("st-mastered");
+  const elAcc = document.getElementById("st-acc");
+  const elSeal = document.getElementById("q-seal");
+  const elPortion = document.getElementById("q-portion");
+  const elDish = document.getElementById("q-dish");
+  const elBanner = document.getElementById("q-banner");
+  const elOptions = document.getElementById("q-options");
+  const elTipCard = document.getElementById("q-tip-card");
+  const elTipPair = document.getElementById("q-tip-pair");
+  const elTipBody = document.getElementById("q-tip-body");
+  const elNextBtn = document.getElementById("q-next-btn");
+  const elStage = document.getElementById("quiz-stage");
+
+  function updateStatsUI() {
+    elCombo.textContent = state.combo;
+    const mastered = MENU.filter(d => (state.weights[d.name]?.ok || 0) >= 2 && (state.weights[d.name]?.w || 2) <= 1.2).length;
+    elMastered.textContent = `${mastered} / 25`;
+    elAcc.textContent = state.totalTry > 0 ? Math.round((state.totalRight / state.totalTry) * 100) + "%" : "—";
+  }
+
+  function pickNextDish() {
+    let pool = MENU;
+    if (qMode === "weak") {
+      const weak = MENU.filter(d => (state.weights[d.name]?.err || 0) > 0 || (state.weights[d.name]?.w || 2) > 2);
+      if (weak.length >= 2) pool = weak;
+    }
+    const filtered = pool.filter(d => d.name !== lastDishName);
+    const list = filtered.length ? filtered : pool;
+    let totalW = 0;
+    list.forEach(d => totalW += (state.weights[d.name]?.w || 2));
+    let r = Math.random() * totalW;
+    for (const d of list) {
+      r -= (state.weights[d.name]?.w || 2);
+      if (r <= 0) return d;
+    }
+    return list[0];
+  }
+
+  function loadQuestion() {
+    qLocked = false;
+    curDish = pickNextDish();
+    lastDishName = curDish.name;
+    if (qMode === "full") curPortion = "full";
+    else if (qMode === "half") curPortion = "half";
+    else curPortion = Math.random() < 0.55 ? "full" : "half";
+
+    elSeal.textContent = curDish.cat;
+    elSeal.className = "seal " + (curDish.cat === "荤菜" ? "meat" : "veg");
+    elPortion.textContent = curPortion === "full" ? "整 份" : "半 份";
+    elPortion.className = "portion-badge" + (curPortion === "half" ? " half" : "");
+    elDish.textContent = curDish.name;
+    elBanner.textContent = curPortion === "full" ? "请秒报整份价格" : "请秒报半份价格（整份折半）";
+    elTipCard.classList.remove("show");
+    elNextBtn.classList.remove("show");
+
+    const opts = curPortion === "full" ? FULL_OPTS : HALF_OPTS;
+    elOptions.innerHTML = "";
+    opts.forEach(val => {
+      const b = document.createElement("button");
+      b.className = "price-btn num";
+      b.innerHTML = `${val}<small>元</small>`;
+      b.dataset.val = val;
+      b.addEventListener("click", () => handleAnswer(val, b));
+      elOptions.appendChild(b);
+    });
+  }
+
+  function handleAnswer(val, btn) {
+    if (qLocked) return;
+    qLocked = true;
+    const ans = curPortion === "full" ? curDish.full : curDish.half;
+    const rec = state.weights[curDish.name];
+    state.totalTry += 1;
+
+    if (val === ans) {
+      btn.classList.add("ok");
+      state.totalRight += 1;
+      state.combo += 1;
+      rec.ok += 1;
+      rec.w = Math.max(0.7, rec.w * 0.65);
+      playTone("ok", state.combo - 1);
+      elBanner.textContent = state.combo >= 3
+        ? `✦ 精准命中 · 连击 ×${state.combo}`
+        : `✦ 精准命中 · 整份 ${curDish.full} / 半份 ${curDish.half}`;
+      updateStatsUI();
+      saveState();
+      setTimeout(() => { if (qLocked) loadQuestion(); }, 620);
+    } else {
+      btn.classList.add("err");
+      elStage.classList.remove("shake");
+      void elStage.offsetWidth;
+      elStage.classList.add("shake");
+      state.combo = 0;
+      rec.err += 1;
+      rec.w = Math.min(8, rec.w + 2.5);
+      playTone("err");
+
+      elOptions.querySelectorAll(".price-btn").forEach(b => {
+        if (Number(b.dataset.val) === ans) b.classList.add("ok");
+      });
+      elBanner.textContent = `正确答案：${curPortion === "full" ? "整份" : "半份"} ${ans} 元（已加入高频复现）`;
+      elTipPair.textContent = `整份 ${curDish.full} 元 / 半份 ${curDish.half} 元`;
+      elTipBody.textContent = curDish.tip;
+      elTipCard.classList.add("show");
+      elNextBtn.classList.add("show");
+      updateStatsUI();
+      saveState();
+    }
+  }
+
+  elNextBtn.addEventListener("click", () => {
+    playTone("tap");
+    loadQuestion();
+  });
+
+  document.querySelectorAll("#quiz-mode-pills .mini-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      qMode = p.dataset.qmode;
+      document.querySelectorAll("#quiz-mode-pills .mini-pill").forEach(x => x.classList.toggle("active", x === p));
+      playTone("tap");
+      loadQuestion();
+    });
+  });
+
+  // ================= 模式二：实战算账 =================
+  let billCount = 3;
+  let curOrder = [];
+  let billInput = "";
+  let billRevealed = false;
+
+  const elOrderList = document.getElementById("order-list");
+  const elBillDigits = document.getElementById("bill-digits");
+  const elBillResult = document.getElementById("bill-result");
+  const elBillSubmit = document.getElementById("bill-submit");
+  const elBillStreak = document.getElementById("bill-streak-tag");
+
+  function generateOrder() {
+    billInput = "";
+    billRevealed = false;
+    elBillDigits.textContent = "0";
+    elBillResult.textContent = "";
+    elBillResult.className = "bill-result";
+    elBillSubmit.textContent = "确 认 核 价";
+    elBillStreak.textContent = `算准连击 ${state.billStreak}`;
+
+    const shuffled = [...MENU].sort(() => Math.random() - 0.5).slice(0, billCount);
+    curOrder = shuffled.map(d => {
+      const isHalf = Math.random() < 0.5;
+      return { dish: d, isHalf, price: isHalf ? d.half : d.full };
+    });
+
+    elOrderList.innerHTML = curOrder.map(item => `
+      <div class="order-row">
+        <div class="order-left">
+          <span class="portion-badge ${item.isHalf ? "half" : ""}" style="padding:2px 8px;font-size:11px;">
+            ${item.isHalf ? "半份" : "整份"}
+          </span>
+          <span class="order-dish serif">${item.dish.name}</span>
+        </div>
+        <span class="order-price-reveal num">¥${item.price}</span>
+      </div>
+    `).join("");
+  }
+
+  document.querySelectorAll("#bill-count-pills .mini-pill").forEach(p => {
+    p.addEventListener("click", () => {
+      billCount = Number(p.dataset.cnt);
+      document.querySelectorAll("#bill-count-pills .mini-pill").forEach(x => x.classList.toggle("active", x === p));
+      playTone("tap");
+      generateOrder();
+    });
+  });
+
+  document.querySelectorAll("#bill-keypad .key-btn").forEach(btn => {
+    if (btn.id === "bill-submit") return;
+    btn.addEventListener("click", () => {
+      if (billRevealed) return;
+      const k = btn.dataset.k;
+      playTone("tap");
+      if (k === "clear") billInput = "";
+      else if (k === "back") billInput = billInput.slice(0, -1);
+      else if (billInput.length < 3) billInput = (billInput === "0" ? "" : billInput) + k;
+      elBillDigits.textContent = billInput || "0";
+    });
+  });
+
+  elBillSubmit.addEventListener("click", () => {
+    if (billRevealed) {
+      playTone("tap");
+      generateOrder();
+      return;
+    }
+    const total = curOrder.reduce((s, it) => s + it.price, 0);
+    const guess = Number(billInput || 0);
+    billRevealed = true;
+    document.querySelectorAll(".order-price-reveal").forEach(el => el.classList.add("show"));
+
+    if (guess === total) {
+      state.billStreak += 1;
+      playTone("ok", state.billStreak);
+      elBillResult.textContent = `✦ 分毫不差！实收总价 ¥${total}`;
+      elBillResult.className = "bill-result ok";
+    } else {
+      state.billStreak = 0;
+      playTone("err");
+      const diff = guess - total;
+      const diffTxt = diff > 0 ? `多算了 ${diff} 元` : `少算了 ${Math.abs(diff)} 元`;
+      elBillResult.textContent = `实收应为 ¥${total}（${diffTxt}）`;
+      elBillResult.className = "bill-result err";
+    }
+    elBillStreak.textContent = `算准连击 ${state.billStreak}`;
+    elBillSubmit.textContent = "下一单 →";
+    saveState();
+  });
+
+  // ================= 模式三：价目图谱 =================
+  let veilOn = false;
+  const elAtlasCols = document.getElementById("atlas-columns");
+  const btnVeil = document.getElementById("btn-veil");
+  const btnReset = document.getElementById("btn-reset-stats");
+
+  function renderAtlas() {
+    const camps = ["荤菜", "素菜"];
+    elAtlasCols.innerHTML = camps.map(camp => {
+      const items = MENU.filter(d => d.cat === camp);
+      const tiers = [...new Set(items.map(d => d.full))].sort((a, b) => b - a);
+      const tiersHtml = tiers.map(fullPrice => {
+        const group = items.filter(d => d.full === fullPrice);
+        const halfPrice = fullPrice / 2;
+        const anchor = group[0].anchor;
+        const dishesHtml = group.map(d => {
+          const st = state.weights[d.name] || { w: 2, ok: 0, err: 0 };
+          let dotCls = "dot";
+          if (st.ok >= 2 && st.w <= 1.2) dotCls += " master";
+          else if (st.err > 0 && st.w > 2) dotCls += " weak";
+          return `<span class="atlas-dish"><span class="${dotCls}"></span>${d.name}</span>`;
+        }).join("");
+        return `
+          <div class="tier-card">
+            <div class="tier-head">
+              <span class="tier-anchor">${anchor}</span>
+              <span class="tier-price-tag num ${veilOn ? "veiled" : ""}" data-tier="${fullPrice}">
+                整 ${fullPrice} / 半 ${halfPrice}
+              </span>
+            </div>
+            <div class="dish-chips-list">${dishesHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div>
+          <h3 class="camp-title serif">
+            <span>${camp === "荤菜" ? "◆ 荤菜阵营（16–26元）" : "◆ 素菜阵营（10–14元）"}</span>
+            <span class="num" style="font-size:12px;color:var(--text-sub);">${items.length} 道</span>
+          </h3>
+          ${tiersHtml}
+        </div>
+      `;
+    }).join("");
+
+    elAtlasCols.querySelectorAll(".tier-price-tag").forEach(tag => {
+      tag.addEventListener("click", () => {
+        if (tag.classList.contains("veiled")) {
+          tag.classList.remove("veiled");
+          playTone("tap");
+        } else if (veilOn) {
+          tag.classList.add("veiled");
+          playTone("tap");
+        }
+      });
+    });
+  }
+
+  btnVeil.addEventListener("click", () => {
+    veilOn = !veilOn;
+    btnVeil.textContent = veilOn ? "✦ 恢复明价" : "✦ 遮盖价格（自测）";
+    playTone("tap");
+    renderAtlas();
+  });
+
+  btnReset.addEventListener("click", () => {
+    if (!confirm("确定清空所有连击与熟练度记录吗？")) return;
+    state.combo = 0; state.totalRight = 0; state.totalTry = 0; state.billStreak = 0;
+    MENU.forEach(d => state.weights[d.name] = { w: 2, ok: 0, err: 0 });
+    saveState();
+    updateStatsUI();
+    renderAtlas();
+    playTone("tap");
+  });
+
+  // 注册离线 Service Worker（部署到 HTTPS 后自动支持完全离线运行）
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+
+  // 初始化
+  loadState();
+  applyTheme();
+  applySoundBtn();
+  updateStatsUI();
+  loadQuestion();
+  generateOrder();
+  renderAtlas();
+})();
+</script>
+</body>
+</html>
