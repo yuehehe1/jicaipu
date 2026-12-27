@@ -51,9 +51,9 @@
   --pkg-box-bg: rgba(218, 138, 72, 0.15);
   --pkg-box-bd: rgba(218, 138, 72, 0.52);
   --pkg-box-tx: #F0B47C;
-  --pkg-both-bg: rgba(230, 196, 116, 0.20);
-  --pkg-both-bd: rgba(238, 206, 128, 0.68);
-  --pkg-both-tx: #F7DB95;
+  --pkg-carry-bg: rgba(230, 196, 116, 0.16);
+  --pkg-carry-bd: rgba(238, 206, 128, 0.58);
+  --pkg-carry-tx: #F7DB95;
   --ok-bg: rgba(65, 180, 118, 0.18);
   --ok-bd: #45B87A;
   --ok-tx: #7BE4AA;
@@ -97,9 +97,9 @@
   --pkg-box-bg: rgba(182, 98, 32, 0.11);
   --pkg-box-bd: rgba(182, 98, 32, 0.44);
   --pkg-box-tx: #9E5118;
-  --pkg-both-bg: rgba(154, 108, 36, 0.16);
-  --pkg-both-bd: rgba(154, 108, 36, 0.56);
-  --pkg-both-tx: #7F5614;
+  --pkg-carry-bg: rgba(154, 108, 36, 0.14);
+  --pkg-carry-bd: rgba(154, 108, 36, 0.50);
+  --pkg-carry-tx: #7F5614;
   --ok-bg: rgba(42, 128, 82, 0.14);
   --ok-bd: #2A8052;
   --ok-tx: #1E633E;
@@ -137,10 +137,9 @@ html, body {
   font-family: -apple-system, "SF Pro Display", "DIN Alternate", Georgia, sans-serif;
 }
 
-/* iPhoneDuo 右上角避让区变量：外屏右上角竖向时钟/电量胶囊约占右侧 86px、顶部 142px */
+/* iPhoneDuo 右上角避让区变量：避开右上角竖向时钟/电量胶囊 */
 :root {
   --duo-right-safe: max(env(safe-area-inset-right, 0px), 94px);
-  --duo-top-clear: 142px;
 }
 
 .app-wrap {
@@ -153,7 +152,7 @@ html, body {
   gap: 8px;
 }
 
-/* 顶部栏：品牌 + 音效 + 主题 全部收束在左侧安全区，右上角完全留空避开系统时钟/电量 */
+/* 顶部栏：品牌 + 版本号 + 音效 + 主题 全部收束在左侧安全区，右上角完全留空 */
 .topbar {
   display: flex;
   align-items: center;
@@ -185,6 +184,12 @@ html, body {
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
 }
 
+.brand-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
 .brand-title {
   font-size: 16px;
   font-weight: 700;
@@ -194,11 +199,32 @@ html, body {
   white-space: nowrap;
 }
 
+.ver-pill {
+  appearance: none;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--gold-dim);
+  border-radius: 999px;
+  padding: 1px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  line-height: 1.45;
+  transition: all 0.15s ease;
+}
+
+.ver-pill:active {
+  transform: scale(0.92);
+  border-color: var(--border-strong);
+  color: var(--gold);
+}
+
 .brand-sub {
   display: none;
   font-size: 10.5px;
   color: var(--text-sub);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 .top-actions {
@@ -230,17 +256,17 @@ html, body {
 .icon-btn:active { transform: scale(0.94); }
 .icon-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
 
-/* 右上角安全区内放置各视图的紧凑控制台（左侧对齐，右侧预留时钟区） */
+/* 右上角安全区：高度刚好护住时钟/电量胶囊，下沿不碰主卡片金框 */
 .safe-deck {
-  min-height: 88px;
+  min-height: 98px;
   padding-right: var(--duo-right-safe);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 8px;
+  gap: 7px;
 }
 
-/* 底部浮岛导航（宽屏自动移至顶部居中） */
+/* 底部浮岛导航（宽屏自动移至顶部靠左） */
 .nav-bar {
   position: fixed;
   left: 50%;
@@ -285,6 +311,35 @@ html, body {
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
+/* 轻奢提示 Toast（用于双击版本号强制拉新提示） */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  transform: translateX(-50%) translateY(10px);
+  z-index: 90;
+  background: var(--bg-nav);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  color: var(--gold);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 /* 通用奢华卡片容器 */
 .panel {
   background: var(--bg-card);
@@ -326,7 +381,7 @@ html, body {
 
 .shake { animation: shake 0.34s ease; }
 
-/* 统计条（置于 safe-deck 左侧安全区） */
+/* 统计条 */
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -562,7 +617,7 @@ html, body {
 .next-btn.show { display: block; }
 .next-btn:active { transform: scale(0.98); }
 
-/* ============ 模式二：实战算账（堂食/打包混算 + 右上零遮挡 + 一屏零滚动） ============ */
+/* ============ 模式二：实战算账（真实卖饭场景：堂食 / 袋装 / 盒装 + 整单外袋） ============ */
 .bill-ctrl-row {
   display: flex;
   align-items: center;
@@ -616,9 +671,9 @@ html, body {
 }
 
 .pack-toggle.on {
-  background: var(--pkg-both-bg);
-  border-color: var(--pkg-both-bd);
-  color: var(--pkg-both-tx);
+  background: var(--pkg-carry-bg);
+  border-color: var(--pkg-carry-bd);
+  color: var(--pkg-carry-tx);
 }
 
 .fee-legend-bar {
@@ -650,7 +705,6 @@ html, body {
   padding: 7px 7px 6px;
 }
 
-/* 2列双行高定小票卡：每格固定高度，核价前后绝不跳屏 */
 .order-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -750,12 +804,6 @@ html, body {
   color: var(--pkg-box-tx);
 }
 
-.pkg-chip.both {
-  background: var(--pkg-both-bg);
-  border-color: var(--pkg-both-bd);
-  color: var(--pkg-both-tx);
-}
-
 .order-price-reveal {
   font-size: 11px;
   font-weight: 700;
@@ -767,14 +815,14 @@ html, body {
 
 .order-price-reveal.show { opacity: 1; }
 
-/* 整单另加袋子 & 汇总微条（固定高度防止抖动） */
+/* 整单外袋提示条（固定高度防止核价跳动） */
 .extra-bag-bar {
   margin-top: 5px;
   min-height: 24px;
   padding: 3px 8px;
   border-radius: 7px;
-  background: rgba(218, 179, 98, 0.07);
-  border: 1px solid rgba(218, 179, 98, 0.20);
+  background: rgba(218, 179, 98, 0.06);
+  border: 1px solid rgba(218, 179, 98, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -784,9 +832,9 @@ html, body {
 }
 
 .extra-bag-bar.has-extra {
-  background: var(--pkg-bag-bg);
-  border-color: var(--pkg-bag-bd);
-  color: var(--pkg-bag-tx);
+  background: var(--pkg-carry-bg);
+  border-color: var(--pkg-carry-bd);
+  color: var(--pkg-carry-tx);
   font-weight: 700;
 }
 
@@ -829,7 +877,7 @@ html, body {
 
 .bill-label {
   font-size: 11.5px;
-  letter-spacing: 0.10em;
+  letter-spacing: 0.08em;
   color: var(--text-sub);
   font-weight: 700;
   white-space: nowrap;
@@ -859,11 +907,11 @@ html, body {
   flex-shrink: 0;
 }
 
-/* 4×4 POS 级含小数点核价键盘：0、小数点、换单、双行确认核价，零滚动 */
+/* 4×4 POS 级含小数点核价键盘 */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, clamp(39px, 6.4dvh, 52px));
+  grid-template-rows: repeat(4, clamp(39px, 6.2dvh, 50px));
   gap: 6px;
 }
 
@@ -1039,12 +1087,8 @@ html, body {
 
 /* ===================================================
    iPhoneDuo 三态精准自适应
-   - 外屏 (<=450px, ~650px高)：top 0–142px 右侧 94px 留空给系统状态胶囊
-   - 分屏 (451px–700px)：紧凑居中并避让右上角
-   - 内屏 (>=701px)：双栏宽屏展台 + 顶部一体避让导航
    =================================================== */
 
-/* 极窄屏 (<= 390px) */
 @media (max-width: 390px) {
   .app-wrap { padding-left: 8px; padding-right: 8px; }
   .order-dish { font-size: 12.5px; }
@@ -1053,16 +1097,16 @@ html, body {
   .fee-legend-bar { font-size: 10px; gap: 5px; padding: 4px 7px; }
 }
 
-/* 外屏短高度精修（含 442×650） */
+/* 外屏短高度精修（确保 4 菜零滚动且右上角完全不压金框） */
 @media (max-height: 690px) and (max-width: 700px) {
-  .safe-deck { min-height: 82px; gap: 6px; }
+  .safe-deck { min-height: 92px; gap: 6px; }
   .bill-panel { padding: 8px 9px 9px; }
   .receipt-box { padding: 6px 6px 5px; }
   .order-row { min-height: 43px; padding: 5px 6px; }
   .extra-bag-bar { margin-top: 4px; min-height: 22px; }
   .bill-display { margin-top: 6px; min-height: 44px; padding: 6px 10px; }
   .bill-input-val { font-size: 24px; }
-  .keypad { grid-template-rows: repeat(4, clamp(37px, 6.0dvh, 43px)); gap: 5px; }
+  .keypad { grid-template-rows: repeat(4, clamp(36px, 5.9dvh, 42px)); gap: 5px; }
   .key-btn { font-size: 18px; border-radius: 10px; }
 }
 
@@ -1099,6 +1143,10 @@ html, body {
     max-width: 460px;
     margin: 0 auto 0 0;
     box-shadow: none;
+  }
+
+  .toast {
+    bottom: 24px;
   }
 
   .safe-deck {
@@ -1171,12 +1219,15 @@ html, body {
 <body>
 <div class="app-wrap">
 
-  <!-- 顶部栏：全部收束在左侧，避让右上角时钟/电量胶囊 -->
+  <!-- 顶部栏：品牌 + 双击拉新版本号 + 音效 + 主题 全部收束在左侧 -->
   <header class="topbar">
     <div class="brand-group">
       <div class="brand-mark serif">膳</div>
       <div>
-        <div class="brand-title serif">膳价集</div>
+        <div class="brand-title-row">
+          <div class="brand-title serif">膳价集</div>
+          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.0</button>
+        </div>
         <div class="brand-sub">极速记价台 · 25 菜全录</div>
       </div>
     </div>
@@ -1249,9 +1300,8 @@ html, body {
     </div>
   </section>
 
-  <!-- ================= 模式二：实战算账（堂食/打包混算） ================= -->
+  <!-- ================= 模式二：实战算账（真实卖饭场景：堂食/袋装/盒装 + 整单外袋） ================= -->
   <section class="view" id="view-bill">
-    <!-- 顶部控制台全部收入左侧安全区，右侧留白避开时钟/电量 -->
     <div class="safe-deck">
       <div class="bill-ctrl-row">
         <div class="bill-seg" id="bill-count-pills">
@@ -1277,7 +1327,7 @@ html, body {
           <div class="receipt-box" id="receipt-box">
             <div class="order-list cnt-3" id="order-list"></div>
             <div class="extra-bag-bar" id="extra-bag-bar">
-              <span id="extra-bag-text">整单无另加袋子</span>
+              <span id="extra-bag-text">不加外袋</span>
               <span class="extra-bag-fee num" id="extra-bag-fee"></span>
             </div>
           </div>
@@ -1333,7 +1383,7 @@ html, body {
         ① <b>15元分界</b>（16+全荤，14-全素，半份严格折半）；
         ② <b>常规炒肉喊20</b>，特例：红烧肉26、香菇22、土豆片18、烩/鸡/过油16；
         ③ <b>素菜夹心12</b>（菜花、西葫芦），其余非14即10；
-        ④ <b>包装速算</b>：堂食0元，袋0.2元，盒1.5元，盒+袋1.7元。
+        ④ <b>包装速算</b>：堂食0元，单菜袋装0.2元、盒装1.5元，打包另加外袋0.2元/个。
       </div>
 
       <div class="atlas-columns" id="atlas-columns"></div>
@@ -1342,8 +1392,12 @@ html, body {
 
 </div>
 
+<div class="toast" id="app-toast" role="status" aria-live="polite"></div>
+
 <script>
 (() => {
+  const APP_VERSION = "v4.0";
+
   const MENU = [
     { name: "红烧肉勾蛋", full: 26, half: 13, cat: "荤菜", anchor: "全场最贵独苗", tip: "全场最贵硬菜独苗，直接定锚 26 元（半份 13）。" },
     { name: "香菇炒肉",   full: 22, half: 11, cat: "荤菜", anchor: "香菇贵 2 块",  tip: "常规炒肉默认 20，加香菇贵 2 块变 22（半份 11）。" },
@@ -1372,36 +1426,16 @@ html, body {
     { name: "醋溜白菜",   full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "土豆丝/豆腐/冬瓜/白菜四大底价，全 10 元（半份 5）。" },
   ];
 
-  // 整数「角」计价（避免小数浮点误差）：1 元 = 10 角
+  // 整数「角」计价（1 元 = 10 角，杜绝小数浮点误差）
   const BAG_JIAO = 2;   // 袋子 2 毛 = 0.2 元
   const BOX_JIAO = 15;  // 餐盒 1.5 元
 
+  // 单菜现实包装三态：堂食(0元) / 袋装(0.2元) / 盒装(1.5元)，绝不会单菜同时盒装和袋装
   const PKG_TYPES = {
-    dine:     { label: "堂食",   cls: "dine", bags: 0, boxes: 0, feeJiao: 0,  short: "" },
-    bag1:     { label: "袋",     cls: "bag",  bags: 1, boxes: 0, feeJiao: 2,  short: "袋0.2" },
-    bag2:     { label: "2袋",    cls: "bag",  bags: 2, boxes: 0, feeJiao: 4,  short: "2袋0.4" },
-    box:      { label: "盒",     cls: "box",  bags: 0, boxes: 1, feeJiao: 15, short: "盒1.5" },
-    box_bag1: { label: "盒+袋",  cls: "both", bags: 1, boxes: 1, feeJiao: 17, short: "盒袋1.7" },
-    box_bag2: { label: "盒+2袋", cls: "both", bags: 2, boxes: 1, feeJiao: 19, short: "盒2袋1.9" },
+    box:  { label: "盒装", cls: "box",  bags: 0, boxes: 1, feeJiao: 15, sortRank: 0 },
+    bag:  { label: "袋装", cls: "bag",  bags: 1, boxes: 0, feeJiao: 2,  sortRank: 1 },
+    dine: { label: "堂食", cls: "dine", bags: 0, boxes: 0, feeJiao: 0,  sortRank: 2 },
   };
-
-  const TAKEOUT_WEIGHTED = [
-    ["bag1", 32],
-    ["box", 28],
-    ["box_bag1", 22],
-    ["bag2", 10],
-    ["box_bag2", 8],
-  ];
-
-  function pickWeighted(pairs) {
-    const total = pairs.reduce((s, p) => s + p[1], 0);
-    let r = Math.random() * total;
-    for (const [k, w] of pairs) {
-      r -= w;
-      if (r <= 0) return k;
-    }
-    return pairs[0][0];
-  }
 
   function fmtYuan(jiao) {
     if (jiao % 10 === 0) return String(jiao / 10);
@@ -1446,6 +1480,17 @@ html, body {
 
   function saveState() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Toast 轻提示
+  const elToast = document.getElementById("app-toast");
+  let toastTimer = null;
+  function showToast(msg, duration = 2200) {
+    if (!elToast) return;
+    elToast.textContent = msg;
+    elToast.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => elToast.classList.remove("show"), duration);
   }
 
   let audioCtx = null;
@@ -1672,10 +1717,10 @@ html, body {
     });
   });
 
-  // ================= 模式二：实战算账（堂食/打包/另加袋子混算） =================
+  // ================= 模式二：实战算账（真实卖饭排列与逻辑） =================
   let billCount = 3;
   let curOrder = [];
-  let extraBags = 0;
+  let carryBags = 0; // 整单手提外袋数（仅在有打包菜时才会出现）
   let billInput = "";
   let billRevealed = false;
 
@@ -1688,7 +1733,6 @@ html, body {
   const elBillDigits = document.getElementById("bill-digits");
   const elBillResult = document.getElementById("bill-result");
   const elBillSubmit = document.getElementById("bill-submit");
-  const elBillStreakNum = document.getElementById("bill-streak-num");
   const elPackBtn = document.getElementById("btn-pack-mode");
   const elFeeLegend = document.getElementById("fee-legend-bar");
 
@@ -1707,6 +1751,56 @@ html, body {
     if (node) node.textContent = state.billStreak;
   }
 
+  // 按真实卖饭场景生成整单：
+  // ① 单菜只有「盒装(1.5元)」「袋装(0.2元)」「堂食(0元)」三种，不会单菜既盒又袋
+  // ② 外袋(手提袋 0.2元/个)只在整单级别出现，用于装打包带走的菜（特别是盒装或多份打包）
+  // ③ 自动按「盒装 → 袋装 → 堂食」顺手排列，方便心算核对
+  function buildRealisticPackPlan(count) {
+    let keys = [];
+    let extra = 0;
+    const roll = Math.random();
+
+    if (roll < 0.42) {
+      // 场景 A：全打包带走（有的盒装、有的袋装）
+      for (let i = 0; i < count; i++) {
+        keys.push(Math.random() < 0.68 ? "box" : "bag");
+      }
+      if (!keys.includes("box")) keys[0] = "box";
+      const boxCnt = keys.filter(k => k === "box").length;
+      if (boxCnt >= 3) {
+        const r2 = Math.random();
+        extra = r2 < 0.55 ? 1 : (r2 < 0.88 ? 2 : 0);
+      } else {
+        extra = Math.random() < 0.78 ? 1 : 0;
+      }
+    } else if (roll < 0.78) {
+      // 场景 B：堂食 + 打包混点（在店吃几样，打包带走几样）
+      const dineCnt = count === 2 ? 1 : (Math.random() < 0.6 ? 1 : 2);
+      const packCnt = count - dineCnt;
+      for (let i = 0; i < dineCnt; i++) keys.push("dine");
+      for (let i = 0; i < packCnt; i++) {
+        keys.push(Math.random() < 0.55 ? "box" : "bag");
+      }
+      const boxCnt = keys.filter(k => k === "box").length;
+      if (boxCnt >= 1 || packCnt >= 2) {
+        extra = Math.random() < 0.65 ? 1 : 0;
+      } else {
+        // 仅 1 道袋装菜，大多数直接拎袋子走，少数再套个外袋
+        extra = Math.random() < 0.18 ? 1 : 0;
+      }
+    } else {
+      // 场景 C：全打包 · 袋装为主（图省钱直接袋装带走）
+      for (let i = 0; i < count; i++) {
+        keys.push(Math.random() < 0.78 ? "bag" : "box");
+      }
+      if (!keys.includes("bag")) keys[0] = "bag";
+      // 多份袋装菜时，有时要 1 个外袋兜在一起拎
+      extra = count >= 2 && Math.random() < 0.52 ? 1 : 0;
+    }
+
+    return { keys, extra };
+  }
+
   function generateOrder() {
     billInput = "";
     billRevealed = false;
@@ -1720,24 +1814,13 @@ html, body {
 
     const shuffled = [...MENU].sort(() => Math.random() - 0.5).slice(0, billCount);
 
-    // 分配堂食 / 各种打包方式
     let pkgKeys = shuffled.map(() => "dine");
-    extraBags = 0;
+    carryBags = 0;
 
     if (state.packMode) {
-      pkgKeys = shuffled.map(() => (Math.random() < 0.34 ? "dine" : pickWeighted(TAKEOUT_WEIGHTED)));
-      // 保证每单至少 1 道打包，避免全堂食练不到包装算术
-      if (pkgKeys.every(k => k === "dine")) {
-        pkgKeys[Math.floor(Math.random() * pkgKeys.length)] = pickWeighted(TAKEOUT_WEIGHTED);
-      }
-      // 3-4 道菜时，大概率也混入至少 1 道堂食，强化「有的在这吃不用算」的切换感
-      if (billCount >= 3 && pkgKeys.every(k => k !== "dine") && Math.random() < 0.72) {
-        pkgKeys[Math.floor(Math.random() * pkgKeys.length)] = "dine";
-      }
-      // ~52% 概率整单再加 1 或 2 个袋子
-      if (Math.random() < 0.52) {
-        extraBags = Math.random() < 0.75 ? 1 : 2;
-      }
+      const plan = buildRealisticPackPlan(billCount);
+      pkgKeys = plan.keys;
+      carryBags = plan.extra;
     }
 
     curOrder = shuffled.map((d, idx) => {
@@ -1755,6 +1838,11 @@ html, body {
         lineJiao: dishPrice * 10 + pkg.feeJiao,
       };
     });
+
+    // 按真实卖饭顺序排列：盒装 → 袋装 → 堂食（一眼归类好心算）
+    if (state.packMode) {
+      curOrder.sort((a, b) => a.pkg.sortRank - b.pkg.sortRank);
+    }
 
     elOrderList.className = "order-list cnt-" + billCount;
     elOrderList.innerHTML = curOrder.map(item => {
@@ -1778,20 +1866,29 @@ html, body {
       `;
     }).join("");
 
-    // 整单额外加袋提示条
+    // 整单打包外袋状态条
     if (!state.packMode) {
       elExtraBar.className = "extra-bag-bar";
       elExtraText.textContent = "纯菜价模式 · 无需算袋子/餐盒";
       elExtraFee.textContent = "";
-    } else if (extraBags > 0) {
-      elExtraBar.className = "extra-bag-bar has-extra";
-      elExtraText.textContent = "✦ 另加 " + extraBags + " 个袋子";
-      elExtraFee.textContent = "";
     } else {
-      const takeoutCount = curOrder.filter(it => it.pkgKey !== "dine").length;
-      elExtraBar.className = "extra-bag-bar";
-      elExtraText.textContent = "本单 " + takeoutCount + " 道打包 · 无另加袋子";
-      elExtraFee.textContent = "";
+      const boxCnt = curOrder.filter(it => it.pkgKey === "box").length;
+      const bagCnt = curOrder.filter(it => it.pkgKey === "bag").length;
+      const dineCnt = curOrder.filter(it => it.pkgKey === "dine").length;
+      const summary = [];
+      if (boxCnt > 0) summary.push("盒×" + boxCnt);
+      if (bagCnt > 0) summary.push("菜袋×" + bagCnt);
+      if (dineCnt > 0) summary.push("堂食×" + dineCnt);
+
+      if (carryBags > 0) {
+        elExtraBar.className = "extra-bag-bar has-extra";
+        elExtraText.textContent = "✦ 打包另加 " + carryBags + " 个外袋（" + summary.join(" · ") + "）";
+        elExtraFee.textContent = "";
+      } else {
+        elExtraBar.className = "extra-bag-bar";
+        elExtraText.textContent = summary.join(" · ") + " · 不加外袋";
+        elExtraFee.textContent = "";
+      }
     }
   }
 
@@ -1853,36 +1950,37 @@ html, body {
     }
     const dishTotalJiao = curOrder.reduce((s, it) => s + it.dishJiao, 0);
     const dishPkgJiao = curOrder.reduce((s, it) => s + it.pkg.feeJiao, 0);
-    const extraBagJiao = extraBags * BAG_JIAO;
-    const pkgTotalJiao = dishPkgJiao + extraBagJiao;
+    const carryBagJiao = carryBags * BAG_JIAO;
+    const pkgTotalJiao = dishPkgJiao + carryBagJiao;
     const grandTotalJiao = dishTotalJiao + pkgTotalJiao;
 
-    const totalBags = curOrder.reduce((s, it) => s + it.pkg.bags, 0) + extraBags;
+    const dishBags = curOrder.reduce((s, it) => s + it.pkg.bags, 0);
+    const totalBags = dishBags + carryBags;
     const totalBoxes = curOrder.reduce((s, it) => s + it.pkg.boxes, 0);
 
     const guessJiao = parseInputToJiao(billInput);
     billRevealed = true;
     document.querySelectorAll(".order-price-reveal").forEach(el => el.classList.add("show"));
 
-    // 揭示额外袋子/整单包装明细
+    // 揭示精确包装明细（盒数 + 总袋数，含菜袋与外袋）
     if (state.packMode) {
       const parts = [];
-      if (totalBoxes > 0) parts.push("盒×" + totalBoxes);
-      if (totalBags > 0) parts.push("袋×" + totalBags);
-      if (extraBags > 0) {
-        elExtraText.textContent = "✦ 另加" + extraBags + "袋 · 共 " + parts.join(" ");
-        elExtraFee.textContent = "+¥" + fmtYuan(extraBagJiao);
-      } else {
-        elExtraText.textContent = "合计包装：" + (parts.length ? parts.join(" ") : "无");
-        elExtraFee.textContent = pkgTotalJiao > 0 ? "¥" + fmtYuan(pkgTotalJiao) : "¥0";
+      if (totalBoxes > 0) parts.push("盒×" + totalBoxes + "(¥" + fmtYuan(totalBoxes * BOX_JIAO) + ")");
+      if (totalBags > 0) {
+        const bagDetail = (dishBags > 0 && carryBags > 0)
+          ? "袋×" + totalBags + "(含外袋" + carryBags + ")"
+          : "袋×" + totalBags;
+        parts.push(bagDetail + "(¥" + fmtYuan(totalBags * BAG_JIAO) + ")");
       }
+      elExtraText.textContent = parts.length ? "包装：" + parts.join(" + ") : "本单无包装费";
+      elExtraFee.textContent = pkgTotalJiao > 0 ? "包 ¥" + fmtYuan(pkgTotalJiao) : "¥0";
     } else {
       elExtraText.textContent = "纯菜价合计";
       elExtraFee.textContent = "¥" + fmtYuan(dishTotalJiao);
     }
 
     const breakdownText = state.packMode && pkgTotalJiao > 0
-      ? "菜" + fmtYuan(dishTotalJiao) + " + 包" + fmtYuan(pkgTotalJiao)
+      ? "菜 ¥" + fmtYuan(dishTotalJiao) + " + 包 ¥" + fmtYuan(pkgTotalJiao)
       : "纯菜价";
 
     if (guessJiao === grandTotalJiao) {
@@ -1910,7 +2008,6 @@ html, body {
 
   elBillSubmit.addEventListener("click", submitBill);
 
-  // 支持外接键盘（在内屏/电脑上也能直接敲数字和小数点）
   document.addEventListener("keydown", (e) => {
     if (!document.getElementById("view-bill").classList.contains("active")) return;
     if (/^[0-9.]$/.test(e.key)) handleBillKey(e.key);
@@ -1996,10 +2093,77 @@ html, body {
     playTone("tap");
   });
 
+  // =========================================================
+  // PWA 缓存优先秒开 + 后台自动热更新 + 双击版本号强制拉新
+  // =========================================================
+  let swReg = null;
+  const hadControllerAtBoot = Boolean("serviceWorker" in navigator && navigator.serviceWorker.controller);
+  let hasReloadedForUpdate = false;
+
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // 仅在页面原本已有旧 controller 时自动刷新一次（避免首次安装多余刷新 & 防死循环）
+      if (hadControllerAtBoot && !hasReloadedForUpdate) {
+        hasReloadedForUpdate = true;
+        window.location.reload();
+      }
+    });
+
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+        .then((reg) => {
+          swReg = reg;
+          reg.update().catch(() => {});
+        })
+        .catch(() => {});
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && swReg) {
+        swReg.update().catch(() => {});
+      }
+    });
   }
 
+  // 双击（或 450ms 内连点两次）版本号兜底强制拉新：只清 Cache Storage，绝不动 localStorage/IndexedDB
+  const btnVersion = document.getElementById("btn-version");
+  let lastVerTapAt = 0;
+  let forceUpdating = false;
+
+  async function forceRefreshFromServer() {
+    if (forceUpdating) return;
+    forceUpdating = true;
+    showToast("正在拉取最新版本（本地进度已保留）…", 4000);
+    try {
+      if ("caches" in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      if (swReg) {
+        await swReg.update().catch(() => {});
+      } else if ("serviceWorker" in navigator) {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (reg) await reg.update().catch(() => {});
+      }
+    } catch (e) {}
+    window.location.reload();
+  }
+
+  if (btnVersion) {
+    btnVersion.addEventListener("click", () => {
+      const now = Date.now();
+      playTone("tap");
+      if (now - lastVerTapAt <= 450) {
+        lastVerTapAt = 0;
+        forceRefreshFromServer();
+      } else {
+        lastVerTapAt = now;
+        showToast("当前 " + APP_VERSION + " · 再点一次强制拉新（进度保留）", 1600);
+      }
+    });
+  }
+
+  // 初始化
   loadState();
   applyTheme();
   applySoundBtn();
