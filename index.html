@@ -447,6 +447,10 @@ html, body {
   gap: 8px;
 }
 
+.dual-grid > * {
+  min-width: 0;
+}
+
 /* ============ 模式一：单菜秒记 ============ */
 .dish-stage {
   display: flex;
@@ -710,7 +714,9 @@ html, body {
 /* 核心口播框：2/3/4菜与核价前后高度 100% 锁定，零跳动、零滚动 */
 .callout-box {
   position: relative;
-  height: 136px;
+  width: 100%;
+  min-width: 0;
+  height: 138px;
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
   border-radius: 14px;
@@ -791,28 +797,35 @@ html, body {
 /* 报菜口播正文（无任何小胶囊、无边框，纯粹高级排版） */
 .callout-speech {
   flex: 1;
+  min-width: 0;
+  min-height: 0;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-start;
   padding: 4px 2px 2px;
   overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .callout-speech.hidden { display: none; }
 
 .speech-text {
-  margin: 0;
+  margin: auto 0;
   width: 100%;
+  max-width: 100%;
   text-align: left;
-  font-size: 16.5px;
-  line-height: 1.66;
-  letter-spacing: 0.03em;
+  font-size: 16px;
+  line-height: 1.62;
+  letter-spacing: 0.02em;
   color: var(--text-sub);
-  word-break: keep-all;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .speech-text.is-dense {
-  font-size: 15px;
-  line-height: 1.56;
+  font-size: 14.5px;
+  line-height: 1.52;
 }
 
 .sp-lead {
@@ -1236,9 +1249,9 @@ html, body {
 @media (max-height: 690px) and (max-width: 700px) {
   .safe-deck { min-height: 98px; gap: 6px; }
   .bill-panel { padding: 8px 9px 9px; }
-  .callout-box { height: 126px; padding: 7px 10px 7px; }
-  .speech-text { font-size: 15.5px; line-height: 1.60; }
-  .speech-text.is-dense { font-size: 14px; line-height: 1.50; }
+  .callout-box { height: 132px; padding: 7px 10px 7px; }
+  .speech-text { font-size: 15.5px; line-height: 1.58; }
+  .speech-text.is-dense { font-size: 14px; line-height: 1.48; }
   .ledger-row { font-size: 11.5px; }
   .bill-display { margin-top: 6px; height: 45px; padding: 6px 10px; }
   .bill-input-val { font-size: 24px; }
@@ -1310,8 +1323,8 @@ html, body {
 
   .dual-grid {
     display: grid;
-    grid-template-columns: 1fr 1.04fr;
-    gap: 26px;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 24px;
     align-items: center;
   }
 
@@ -1364,7 +1377,7 @@ html, body {
       <div>
         <div class="brand-title-row">
           <div class="brand-title serif">膳价集</div>
-          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.2</button>
+          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.3</button>
         </div>
         <div class="brand-sub">极速记价台 · 25 菜 + 大米全录</div>
       </div>
@@ -1560,7 +1573,7 @@ html, body {
 
 <script>
 (() => {
-  const APP_VERSION = "v4.2";
+  const APP_VERSION = "v4.3";
 
   const MENU = [
     { name: "红烧肉勾蛋", full: 26, half: 13, cat: "荤菜", anchor: "全场最贵独苗", tip: "全场最贵硬菜独苗，直接定锚 26 元（半份 13）。" },
@@ -2247,7 +2260,7 @@ html, body {
     curSpokenScript = callout.txt;
 
     elSpeechText.innerHTML = callout.html;
-    elSpeechText.classList.toggle("is-dense", callout.txt.length > 36);
+    elSpeechText.classList.toggle("is-dense", callout.txt.length > 32);
 
     if (allowAutoSpeak && state.voiceMode) {
       speakOrderText(curSpokenScript);
