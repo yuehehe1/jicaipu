@@ -118,17 +118,27 @@
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 html, body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  width: 100%;
+  height: 100%;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
   background-color: var(--bg-page);
   background-image: var(--bg-glow);
   color: var(--text-main);
   font-family: "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  overscroll-behavior-y: none;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+button {
+  touch-action: manipulation;
 }
 
 .serif {
@@ -147,12 +157,38 @@ html, body {
 
 .app-wrap {
   max-width: 1080px;
+  width: 100%;
+  height: 100%;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px calc(env(safe-area-inset-bottom, 0px) + 64px);
-  min-height: 100dvh;
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px calc(env(safe-area-inset-bottom, 0px) + 8px);
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow: hidden;
+}
+
+.app-main {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding-bottom: 6px;
+}
+
+/* 实战算账页一屏刚好放完，禁止无意义的垂直橡皮筋滚动 */
+.app-main.lock-scroll {
+  overflow-y: auto;
+  overscroll-behavior-y: none;
+}
+
+.nav-dock {
+  flex-shrink: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
 }
 
 /* 顶部栏：品牌 + 双击拉新版本号 + 音效 + 主题 全部收束在左侧安全区 */
@@ -269,14 +305,9 @@ html, body {
   gap: 7px;
 }
 
-/* 底部浮岛导航（内屏宽屏自动移至顶部靠左） */
+/* 底部浮岛导航（由外层 flex 锁底，绝不会随点击漂移；内屏自动移至顶部靠左） */
 .nav-bar {
-  position: fixed;
-  left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
-  transform: translateX(-50%);
-  z-index: 50;
-  width: calc(100% - 24px);
+  width: 100%;
   max-width: 420px;
   background: var(--bg-nav);
   backdrop-filter: blur(18px);
@@ -288,6 +319,7 @@ html, body {
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+  touch-action: none;
 }
 
 .nav-tab {
@@ -530,6 +562,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 8px;
+  touch-action: none;
 }
 
 .price-btn {
@@ -552,7 +585,7 @@ html, body {
   margin-left: 1px;
 }
 
-.price-btn:active { transform: scale(0.94); }
+.price-btn:active, .price-btn.is-pressed { transform: scale(0.94); }
 
 .price-btn.ok {
   background: var(--ok-bg);
@@ -1033,12 +1066,13 @@ html, body {
   flex-shrink: 0;
 }
 
-/* 4×4 POS 级含小数点核价键盘：2/3/4菜高度与纵位 100% 一致 */
+/* 4×4 POS 级含小数点核价键盘：彻底禁用手势缩放，连点零延迟不跳屏 */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-template-rows: repeat(4, clamp(42px, 6.5dvh, 52px));
   gap: 6px;
+  touch-action: none;
 }
 
 .key-btn {
@@ -1057,7 +1091,8 @@ html, body {
   transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
-.key-btn:active { transform: scale(0.94); background: var(--bg-surface-hover); }
+.key-btn { touch-action: none; }
+.key-btn:active, .key-btn.is-pressed { transform: scale(0.94); background: var(--bg-surface-hover); }
 
 .key-btn.action {
   font-size: 12.5px;
@@ -1272,11 +1307,12 @@ html, body {
   }
 
   .app-wrap {
-    padding: calc(env(safe-area-inset-top, 0px) + 14px) 26px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 26px calc(env(safe-area-inset-bottom, 0px) + 18px);
     gap: 12px;
   }
 
   .topbar {
+    order: 1;
     padding-right: var(--duo-right-safe);
     justify-content: flex-start;
     gap: 14px;
@@ -1284,12 +1320,22 @@ html, body {
 
   .brand-sub { display: block; }
 
+  .nav-dock {
+    order: 2;
+    justify-content: flex-start;
+    padding-top: 0;
+    padding-right: var(--duo-right-safe);
+  }
+
+  .app-main {
+    order: 3;
+  }
+
   .nav-bar {
-    position: static;
-    transform: none;
     width: auto;
+    min-width: 320px;
     max-width: 460px;
-    margin: 0 auto 0 0;
+    margin: 0;
     box-shadow: none;
   }
 
@@ -1377,7 +1423,7 @@ html, body {
       <div>
         <div class="brand-title-row">
           <div class="brand-title serif">膳价集</div>
-          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.3</button>
+          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.4</button>
         </div>
         <div class="brand-sub">极速记价台 · 25 菜 + 大米全录</div>
       </div>
@@ -1389,13 +1435,7 @@ html, body {
     </div>
   </header>
 
-  <!-- 导航（窄屏悬浮底部，内屏置顶靠左避开右上角） -->
-  <nav class="nav-bar" role="tablist">
-    <button class="nav-tab active" data-tab="quiz">✦ 单菜秒记</button>
-    <button class="nav-tab" data-tab="bill">❖ 实战算账</button>
-    <button class="nav-tab" data-tab="atlas">☰ 价目图谱</button>
-  </nav>
-
+  <main class="app-main" id="app-main">
   <!-- ================= 模式一：单菜秒记 ================= -->
   <section class="view active" id="view-quiz">
     <div class="safe-deck">
@@ -1566,6 +1606,16 @@ html, body {
       <div class="atlas-columns" id="atlas-columns"></div>
     </div>
   </section>
+  </main>
+
+  <!-- 导航（窄屏底部锁定，内屏自动排到顶部靠左） -->
+  <div class="nav-dock">
+    <nav class="nav-bar" role="tablist">
+      <button class="nav-tab active" data-tab="quiz">✦ 单菜秒记</button>
+      <button class="nav-tab" data-tab="bill">❖ 实战算账</button>
+      <button class="nav-tab" data-tab="atlas">☰ 价目图谱</button>
+    </nav>
+  </div>
 
 </div>
 
@@ -1573,7 +1623,7 @@ html, body {
 
 <script>
 (() => {
-  const APP_VERSION = "v4.3";
+  const APP_VERSION = "v4.4";
 
   const MENU = [
     { name: "红烧肉勾蛋", full: 26, half: 13, cat: "荤菜", anchor: "全场最贵独苗", tip: "全场最贵硬菜独苗，直接定锚 26 元（半份 13）。" },
@@ -1774,12 +1824,46 @@ html, body {
     saveState();
   });
 
+  const elAppMain = document.getElementById("app-main");
+
+  // 通用零延迟防误缩放触控绑定（专治 iOS 连点两下触发双击缩放/页面上移）
+  function bindFastTap(el, handler) {
+    let lastTouchAt = 0;
+    el.addEventListener("touchstart", (e) => {
+      lastTouchAt = Date.now();
+      e.preventDefault();
+      el.classList.add("is-pressed");
+      handler(e);
+    }, { passive: false });
+    el.addEventListener("touchend", () => el.classList.remove("is-pressed"), { passive: true });
+    el.addEventListener("touchcancel", () => el.classList.remove("is-pressed"), { passive: true });
+    el.addEventListener("click", (e) => {
+      if (Date.now() - lastTouchAt < 500) return;
+      handler(e);
+    });
+  }
+
+  // 全局防 iOS 双击/双指缩放与根节点位移自愈
+  document.addEventListener("gesturestart", (e) => e.preventDefault(), { passive: false });
+  document.addEventListener("dblclick", (e) => e.preventDefault(), { passive: false });
+  function snapRootViewport() {
+    if (window.scrollY !== 0 || window.scrollX !== 0) {
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("scroll", snapRootViewport, { passive: true });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("scroll", snapRootViewport, { passive: true });
+    window.visualViewport.addEventListener("resize", snapRootViewport, { passive: true });
+  }
+
   document.querySelectorAll(".nav-tab").forEach(tab => {
-    tab.addEventListener("click", () => {
+    bindFastTap(tab, () => {
       const target = tab.dataset.tab;
       document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t === tab));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
-      window.scrollTo({ top: 0, behavior: "instant" });
+      if (elAppMain) elAppMain.scrollTop = 0;
+      snapRootViewport();
       if (target !== "bill") stopSpeech();
       playTone("tap");
       if (target === "atlas") renderAtlas();
@@ -1862,7 +1946,7 @@ html, body {
       b.className = "price-btn num";
       b.innerHTML = val + "<small>元</small>";
       b.dataset.val = val;
-      b.addEventListener("click", () => handleAnswer(val, b));
+      bindFastTap(b, () => handleAnswer(val, b));
       elOptions.appendChild(b);
     });
   }
@@ -2339,7 +2423,7 @@ html, body {
 
   document.querySelectorAll("#bill-keypad .key-btn").forEach(btn => {
     if (btn.id === "bill-submit") return;
-    btn.addEventListener("click", () => handleBillKey(btn.dataset.k));
+    bindFastTap(btn, () => handleBillKey(btn.dataset.k));
   });
 
   function submitBill() {
@@ -2432,7 +2516,7 @@ html, body {
     saveState();
   }
 
-  elBillSubmit.addEventListener("click", submitBill);
+  bindFastTap(elBillSubmit, submitBill);
 
   document.addEventListener("keydown", (e) => {
     if (!document.getElementById("view-bill").classList.contains("active")) return;
