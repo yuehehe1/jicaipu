@@ -1,7 +1,7 @@
 {
   "name": "膳价集 · 极速记价台",
   "short_name": "膳价集",
-  "description": "新中式黑金/宣纸双主题 25 菜品极速记价与实战算账桌面应用",
+  "description": "新中式黑金/宣纸双主题 25 菜品极速记价与堂食打包混算桌面应用（v3 iPhoneDuo 避让适配版）",
   "start_url": "./",
   "display": "standalone",
   "orientation": "any",

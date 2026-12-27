@@ -7,7 +7,7 @@
 
 <!-- iOS Home Screen App (PWA) 专属配置 -->
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black" />
 <meta name="apple-mobile-web-app-title" content="膳价集" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="format-detection" content="telephone=no" />
@@ -20,13 +20,13 @@
 :root,
 [data-theme="dark"] {
   --bg-page: #0B0B0F;
-  --bg-glow: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 85, 0.11) 0%, rgba(11, 11, 15, 0) 62%);
+  --bg-glow: radial-gradient(ellipse at 35% 0%, rgba(212, 175, 85, 0.11) 0%, rgba(11, 11, 15, 0) 62%);
   --bg-card: linear-gradient(165deg, #17161C 0%, #101015 100%);
-  --bg-surface: rgba(255, 255, 255, 0.032);
-  --bg-surface-hover: rgba(228, 194, 114, 0.09);
-  --bg-nav: rgba(16, 16, 21, 0.90);
-  --border-gold: rgba(218, 179, 98, 0.24);
-  --border-strong: rgba(232, 198, 120, 0.56);
+  --bg-surface: rgba(255, 255, 255, 0.036);
+  --bg-surface-hover: rgba(228, 194, 114, 0.10);
+  --bg-nav: rgba(16, 16, 21, 0.92);
+  --border-gold: rgba(218, 179, 98, 0.25);
+  --border-strong: rgba(232, 198, 120, 0.58);
   --gold: #E6C474;
   --gold-bright: #F6DC99;
   --gold-dim: #B38D44;
@@ -42,6 +42,18 @@
   --badge-half-bg: rgba(120, 178, 212, 0.14);
   --badge-half-bd: rgba(120, 178, 212, 0.48);
   --badge-half-tx: #9CD0EE;
+  --pkg-dine-bg: rgba(255, 255, 255, 0.05);
+  --pkg-dine-bd: rgba(165, 155, 139, 0.28);
+  --pkg-dine-tx: #9C9385;
+  --pkg-bag-bg: rgba(74, 178, 146, 0.14);
+  --pkg-bag-bd: rgba(74, 178, 146, 0.48);
+  --pkg-bag-tx: #82DBBD;
+  --pkg-box-bg: rgba(218, 138, 72, 0.15);
+  --pkg-box-bd: rgba(218, 138, 72, 0.52);
+  --pkg-box-tx: #F0B47C;
+  --pkg-both-bg: rgba(230, 196, 116, 0.20);
+  --pkg-both-bd: rgba(238, 206, 128, 0.68);
+  --pkg-both-tx: #F7DB95;
   --ok-bg: rgba(65, 180, 118, 0.18);
   --ok-bd: #45B87A;
   --ok-tx: #7BE4AA;
@@ -54,11 +66,11 @@
 
 [data-theme="light"] {
   --bg-page: #F5F0E6;
-  --bg-glow: radial-gradient(ellipse at 50% 0%, rgba(182, 138, 62, 0.13) 0%, rgba(245, 240, 230, 0) 62%);
+  --bg-glow: radial-gradient(ellipse at 35% 0%, rgba(182, 138, 62, 0.13) 0%, rgba(245, 240, 230, 0) 62%);
   --bg-card: linear-gradient(165deg, #FFFDF9 0%, #FAF5EC 100%);
   --bg-surface: rgba(154, 110, 40, 0.055);
   --bg-surface-hover: rgba(154, 110, 40, 0.12);
-  --bg-nav: rgba(252, 248, 240, 0.92);
+  --bg-nav: rgba(252, 248, 240, 0.94);
   --border-gold: rgba(164, 122, 52, 0.28);
   --border-strong: rgba(156, 112, 38, 0.62);
   --gold: #9A6C24;
@@ -76,6 +88,18 @@
   --badge-half-bg: rgba(46, 108, 146, 0.10);
   --badge-half-bd: rgba(46, 108, 146, 0.42);
   --badge-half-tx: #256185;
+  --pkg-dine-bg: rgba(120, 108, 92, 0.08);
+  --pkg-dine-bd: rgba(120, 108, 92, 0.26);
+  --pkg-dine-tx: #72685C;
+  --pkg-bag-bg: rgba(36, 130, 102, 0.11);
+  --pkg-bag-bd: rgba(36, 130, 102, 0.42);
+  --pkg-bag-tx: #1D6E55;
+  --pkg-box-bg: rgba(182, 98, 32, 0.11);
+  --pkg-box-bd: rgba(182, 98, 32, 0.44);
+  --pkg-box-tx: #9E5118;
+  --pkg-both-bg: rgba(154, 108, 36, 0.16);
+  --pkg-both-bd: rgba(154, 108, 36, 0.56);
+  --pkg-both-tx: #7F5614;
   --ok-bg: rgba(42, 128, 82, 0.14);
   --ok-bd: #2A8052;
   --ok-tx: #1E633E;
@@ -113,55 +137,65 @@ html, body {
   font-family: -apple-system, "SF Pro Display", "DIN Alternate", Georgia, sans-serif;
 }
 
+/* iPhoneDuo 右上角避让区变量：外屏右上角竖向时钟/电量胶囊约占右侧 86px、顶部 142px */
+:root {
+  --duo-right-safe: max(env(safe-area-inset-right, 0px), 94px);
+  --duo-top-clear: 142px;
+}
+
 .app-wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 8px) 14px calc(env(safe-area-inset-bottom, 0px) + 72px);
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 12px calc(env(safe-area-inset-bottom, 0px) + 64px);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* 顶部栏 */
+/* 顶部栏：品牌 + 音效 + 主题 全部收束在左侧安全区，右上角完全留空避开系统时钟/电量 */
 .topbar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 2px 2px;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 2px var(--duo-right-safe) 2px 2px;
   flex-shrink: 0;
+  min-height: 36px;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 9px;
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   display: grid;
   place-items: center;
   color: var(--gold);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
 }
 
 .brand-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   color: var(--text-main);
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .brand-sub {
+  display: none;
   font-size: 10.5px;
   color: var(--text-sub);
   letter-spacing: 0.1em;
@@ -170,35 +204,47 @@ html, body {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .icon-btn {
-  height: 32px;
-  min-width: 32px;
-  padding: 0 10px;
-  border-radius: 10px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 9px;
+  border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: var(--bg-surface);
   color: var(--gold);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 4px;
   cursor: pointer;
+  white-space: nowrap;
   transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
 }
 
 .icon-btn:active { transform: scale(0.94); }
 .icon-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
 
-/* 窄屏底部浮岛导航 / 内屏顶部导航 */
+/* 右上角安全区内放置各视图的紧凑控制台（左侧对齐，右侧预留时钟区） */
+.safe-deck {
+  min-height: 88px;
+  padding-right: var(--duo-right-safe);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* 底部浮岛导航（宽屏自动移至顶部居中） */
 .nav-bar {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
   transform: translateX(-50%);
   z-index: 50;
   width: calc(100% - 24px);
@@ -212,7 +258,7 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 4px;
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
 }
 
 .nav-tab {
@@ -243,8 +289,8 @@ html, body {
 .panel {
   background: var(--bg-card);
   border: 1px solid var(--border-gold);
-  border-radius: 20px;
-  padding: 16px 15px;
+  border-radius: 18px;
+  padding: 14px 13px;
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
@@ -253,17 +299,17 @@ html, body {
 .panel::before {
   content: "";
   position: absolute;
-  inset: 6px;
+  inset: 5px;
   border: 1px solid var(--border-gold);
-  border-radius: 14px;
-  opacity: 0.42;
+  border-radius: 13px;
+  opacity: 0.40;
   pointer-events: none;
 }
 
 .panel > * { position: relative; z-index: 1; }
 
 .view { display: none; }
-.view.active { display: block; animation: fadeIn 0.2s ease; }
+.view.active { display: flex; flex-direction: column; gap: 8px; animation: fadeIn 0.2s ease; }
 
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(3px); }
@@ -280,42 +326,41 @@ html, body {
 
 .shake { animation: shake 0.34s ease; }
 
-/* 统计条 */
+/* 统计条（置于 safe-deck 左侧安全区） */
 .stats-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: 6px;
 }
 
 .stat-pill {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
-  border-radius: 12px;
-  padding: 7px 8px;
+  border-radius: 11px;
+  padding: 5px 6px;
   text-align: center;
 }
 
 .stat-k {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-sub);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 .stat-v {
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--gold);
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
 /* 子模式筛选胶囊 */
 .pill-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  justify-content: center;
-  margin-bottom: 12px;
+  gap: 5px;
+  justify-content: flex-start;
 }
 
 .mini-pill {
@@ -324,10 +369,11 @@ html, body {
   background: var(--bg-surface);
   color: var(--text-sub);
   border-radius: 999px;
-  padding: 5px 11px;
-  font-size: 12px;
+  padding: 4px 10px;
+  font-size: 11.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
@@ -337,11 +383,10 @@ html, body {
   color: var(--gold);
 }
 
-/* 双栏容器（内屏自动展开） */
 .dual-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 /* ============ 模式一：单菜秒记 ============ */
@@ -350,7 +395,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 10px 6px 8px;
+  padding: 12px 6px 8px;
   text-align: center;
 }
 
@@ -517,27 +562,12 @@ html, body {
 .next-btn.show { display: block; }
 .next-btn:active { transform: scale(0.98); }
 
-/* ============ 模式二：实战算账（一屏零滚动重塑） ============ */
-.bill-panel {
-  padding: 13px 13px 14px;
-}
-
-.bill-header-bar {
+/* ============ 模式二：实战算账（堂食/打包混算 + 右上零遮挡 + 一屏零滚动） ============ */
+.bill-ctrl-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.bill-streak-pill {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--gold);
-  letter-spacing: 0.08em;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
 .bill-seg {
@@ -546,7 +576,8 @@ html, body {
   border: 1px solid var(--border-gold);
   border-radius: 999px;
   padding: 2px;
-  gap: 2px;
+  gap: 1px;
+  flex-shrink: 0;
 }
 
 .bill-seg-btn {
@@ -559,6 +590,7 @@ html, body {
   font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
@@ -568,29 +600,73 @@ html, body {
   box-shadow: inset 0 0 0 1px var(--border-strong);
 }
 
+.pack-toggle {
+  appearance: none;
+  border: 1px solid var(--border-gold);
+  background: var(--bg-surface);
+  color: var(--text-sub);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.pack-toggle.on {
+  background: var(--pkg-both-bg);
+  border-color: var(--pkg-both-bd);
+  color: var(--pkg-both-tx);
+}
+
+.fee-legend-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-sub);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 10px;
+  padding: 5px 10px;
+  width: fit-content;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.fee-legend-bar b { color: var(--gold); font-weight: 700; }
+.fee-dot { opacity: 0.45; }
+
+.bill-panel {
+  padding: 10px 10px 11px;
+}
+
 .receipt-box {
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
-  border-radius: 14px;
-  padding: 10px 10px;
+  border-radius: 13px;
+  padding: 7px 7px 6px;
 }
 
-/* 2列紧凑点单网格：2/3/4道菜全在1~2行内完整呈现 */
+/* 2列双行高定小票卡：每格固定高度，核价前后绝不跳屏 */
 .order-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 7px;
+  gap: 5px;
 }
 
 .order-row {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
-  gap: 4px;
-  padding: 8px 8px;
-  border-radius: 10px;
-  background: rgba(128, 128, 128, 0.065);
-  border: 1px solid rgba(218, 179, 98, 0.14);
+  gap: 3px;
+  padding: 6px 7px;
+  min-height: 46px;
+  border-radius: 9px;
+  background: rgba(128, 128, 128, 0.06);
+  border: 1px solid rgba(218, 179, 98, 0.15);
   min-width: 0;
 }
 
@@ -598,7 +674,7 @@ html, body {
   grid-column: span 2;
 }
 
-.order-left {
+.order-line-top {
   display: flex;
   align-items: center;
   gap: 5px;
@@ -609,10 +685,10 @@ html, body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  font-size: 11px;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  font-size: 10.5px;
   font-weight: 700;
   flex-shrink: 0;
   border: 1px solid var(--badge-full-bd);
@@ -627,7 +703,7 @@ html, body {
 }
 
 .order-dish {
-  font-size: 14.5px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--text-main);
   white-space: nowrap;
@@ -635,29 +711,103 @@ html, body {
   text-overflow: ellipsis;
 }
 
+.order-line-bot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 16px;
+}
+
+.pkg-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pkg-chip.dine {
+  background: var(--pkg-dine-bg);
+  border-color: var(--pkg-dine-bd);
+  color: var(--pkg-dine-tx);
+}
+
+.pkg-chip.bag {
+  background: var(--pkg-bag-bg);
+  border-color: var(--pkg-bag-bd);
+  color: var(--pkg-bag-tx);
+}
+
+.pkg-chip.box {
+  background: var(--pkg-box-bg);
+  border-color: var(--pkg-box-bd);
+  color: var(--pkg-box-tx);
+}
+
+.pkg-chip.both {
+  background: var(--pkg-both-bg);
+  border-color: var(--pkg-both-bd);
+  color: var(--pkg-both-tx);
+}
+
 .order-price-reveal {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 700;
   color: var(--gold);
-  flex-shrink: 0;
+  white-space: nowrap;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
 
 .order-price-reveal.show { opacity: 1; }
 
-/* 合并总价显示与核价反馈为单条高定显示栏（不占额外纵高、不抖动） */
+/* 整单另加袋子 & 汇总微条（固定高度防止抖动） */
+.extra-bag-bar {
+  margin-top: 5px;
+  min-height: 24px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(218, 179, 98, 0.07);
+  border: 1px solid rgba(218, 179, 98, 0.20);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-sub);
+}
+
+.extra-bag-bar.has-extra {
+  background: var(--pkg-bag-bg);
+  border-color: var(--pkg-bag-bd);
+  color: var(--pkg-bag-tx);
+  font-weight: 700;
+}
+
+.extra-bag-fee {
+  color: var(--gold);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* 总价显示 + 内嵌核价反馈 */
 .bill-display {
-  margin-top: 9px;
-  padding: 9px 13px;
-  border-radius: 13px;
+  margin-top: 7px;
+  padding: 7px 12px;
+  border-radius: 12px;
   border: 1.5px solid var(--border-strong);
   background: var(--bg-card);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  min-height: 52px;
+  min-height: 48px;
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
@@ -678,15 +828,17 @@ html, body {
 }
 
 .bill-label {
-  font-size: 12px;
-  letter-spacing: 0.12em;
+  font-size: 11.5px;
+  letter-spacing: 0.10em;
   color: var(--text-sub);
-  font-weight: 600;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .bill-sub-feedback {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-sub);
   margin-top: 1px;
   white-space: nowrap;
   overflow: hidden;
@@ -700,19 +852,19 @@ html, body {
 .bill-display.state-err .bill-sub-feedback { color: var(--err-tx); }
 
 .bill-input-val {
-  font-size: 28px;
+  font-size: 26px;
   font-weight: 700;
   color: var(--gold);
   line-height: 1;
   flex-shrink: 0;
 }
 
-/* 4列 × 4行 POS 级精简核价键盘：整块仅 4 行，单手全按无需滚动 */
+/* 4×4 POS 级含小数点核价键盘：0、小数点、换单、双行确认核价，零滚动 */
 .keypad {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(4, clamp(42px, 6.8dvh, 54px));
-  gap: 7px;
+  grid-template-rows: repeat(4, clamp(39px, 6.4dvh, 52px));
+  gap: 6px;
 }
 
 .key-btn {
@@ -720,9 +872,9 @@ html, body {
   border: 1px solid var(--border-gold);
   background: var(--bg-surface);
   color: var(--text-main);
-  border-radius: 12px;
+  border-radius: 11px;
   padding: 0;
-  font-size: 20px;
+  font-size: 19px;
   font-weight: 700;
   cursor: pointer;
   display: flex;
@@ -734,13 +886,15 @@ html, body {
 .key-btn:active { transform: scale(0.94); background: var(--bg-surface-hover); }
 
 .key-btn.action {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-sub);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
 }
 
-.key-btn.zero {
-  grid-column: span 2;
+.key-btn.dot-key {
+  font-size: 26px;
+  padding-bottom: 6px;
+  color: var(--gold);
 }
 
 .key-btn.submit {
@@ -748,9 +902,9 @@ html, body {
   background: var(--badge-full-bg);
   border-color: var(--border-strong);
   color: var(--gold);
-  font-size: 15px;
-  line-height: 1.35;
-  letter-spacing: 0.12em;
+  font-size: 14px;
+  line-height: 1.32;
+  letter-spacing: 0.10em;
   flex-direction: column;
 }
 
@@ -761,13 +915,17 @@ html, body {
 }
 
 /* ============ 模式三：价目图谱 ============ */
-.atlas-toolbar {
+.atlas-safe-title {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--gold);
+}
+
+.atlas-safe-btns {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 6px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
 }
 
 .rules-banner {
@@ -775,7 +933,7 @@ html, body {
   border: 1px solid var(--border-gold);
   border-radius: 13px;
   padding: 11px 13px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   font-size: 12.5px;
   line-height: 1.62;
   color: var(--text-sub);
@@ -786,17 +944,17 @@ html, body {
 .atlas-columns {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 12px;
 }
 
 .camp-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 0 9px;
-  padding-bottom: 7px;
+  margin: 0 0 8px;
+  padding-bottom: 6px;
   border-bottom: 1px solid var(--border-gold);
-  font-size: 15px;
+  font-size: 14.5px;
   letter-spacing: 0.12em;
   color: var(--gold);
 }
@@ -804,16 +962,16 @@ html, body {
 .tier-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
-  border-radius: 13px;
-  padding: 11px 12px;
-  margin-bottom: 9px;
+  border-radius: 12px;
+  padding: 10px 11px;
+  margin-bottom: 8px;
 }
 
 .tier-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 7px;
 }
 
 .tier-anchor {
@@ -822,10 +980,10 @@ html, body {
 }
 
 .tier-price-tag {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--gold);
-  padding: 3px 9px;
+  padding: 2px 9px;
   border-radius: 8px;
   border: 1px solid var(--border-gold);
   background: var(--bg-card);
@@ -853,18 +1011,18 @@ html, body {
 .dish-chips-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 6px;
 }
 
 .atlas-dish {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5.5px 10px;
+  padding: 5px 10px;
   border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: var(--bg-card);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-main);
 }
@@ -880,101 +1038,140 @@ html, body {
 .dot.weak   { background: var(--err-bd); opacity: 1; }
 
 /* ===================================================
-   iPhoneDuo 三态精准自适应（兼顾外屏短屏与分屏）
+   iPhoneDuo 三态精准自适应
+   - 外屏 (<=450px, ~650px高)：top 0–142px 右侧 94px 留空给系统状态胶囊
+   - 分屏 (451px–700px)：紧凑居中并避让右上角
+   - 内屏 (>=701px)：双栏宽屏展台 + 顶部一体避让导航
    =================================================== */
 
-/* 超短高度保护（外屏 / 横向分屏） */
-@media (max-height: 700px) and (max-width: 700px) {
-  .app-wrap { gap: 7px; padding-top: calc(env(safe-area-inset-top, 0px) + 6px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
-  .brand-sub { display: none; }
-  .bill-panel { padding: 10px 11px 11px; }
-  .bill-header-bar { margin-bottom: 7px; }
-  .receipt-box { padding: 8px; }
-  .order-list { gap: 6px; }
-  .order-row { padding: 6.5px 7px; }
-  .bill-display { margin-top: 7px; padding: 7px 11px; min-height: 46px; }
+/* 极窄屏 (<= 390px) */
+@media (max-width: 390px) {
+  .app-wrap { padding-left: 8px; padding-right: 8px; }
+  .order-dish { font-size: 12.5px; }
+  .bill-seg-btn { padding: 4px 8px; font-size: 11px; }
+  .pack-toggle { padding: 4px 8px; font-size: 11px; }
+  .fee-legend-bar { font-size: 10px; gap: 5px; padding: 4px 7px; }
+}
+
+/* 外屏短高度精修（含 442×650） */
+@media (max-height: 690px) and (max-width: 700px) {
+  .safe-deck { min-height: 82px; gap: 6px; }
+  .bill-panel { padding: 8px 9px 9px; }
+  .receipt-box { padding: 6px 6px 5px; }
+  .order-row { min-height: 43px; padding: 5px 6px; }
+  .extra-bag-bar { margin-top: 4px; min-height: 22px; }
+  .bill-display { margin-top: 6px; min-height: 44px; padding: 6px 10px; }
   .bill-input-val { font-size: 24px; }
-  .dual-grid { gap: 9px; }
-  .keypad { grid-template-rows: repeat(4, clamp(38px, 6.2dvh, 48px)); gap: 6px; }
+  .keypad { grid-template-rows: repeat(4, clamp(37px, 6.0dvh, 43px)); gap: 5px; }
   .key-btn { font-size: 18px; border-radius: 10px; }
 }
 
-/* 1. 外屏窄屏 <= 430px */
-@media (max-width: 430px) {
-  .app-wrap { padding-left: 10px; padding-right: 10px; }
-  .panel { border-radius: 17px; }
-  .panel::before { inset: 5px; border-radius: 13px; }
-  .dish-name { font-size: 31px; }
-  .price-btn { padding: 11px 2px; font-size: 18px; border-radius: 11px; }
-  .order-dish { font-size: 13.5px; }
+/* 分屏宽度 (451px - 700px) */
+@media (min-width: 451px) and (max-width: 700px) {
+  .app-wrap { max-width: 620px; }
+  .brand-sub { display: block; }
+  .order-dish { font-size: 14.5px; }
 }
 
-/* 2. 分屏模式 431px - 700px */
-@media (min-width: 431px) and (max-width: 700px) {
-  .app-wrap { max-width: 600px; }
-  .dish-name { font-size: 33px; }
-  .order-dish { font-size: 15px; }
-}
-
-/* 3. 内屏展开 / 宽屏私宴双栏 >= 701px */
+/* 内屏展开 / 宽屏私宴双栏 (>= 701px) */
 @media (min-width: 701px) {
-  .app-wrap {
-    padding: calc(env(safe-area-inset-top, 0px) + 18px) 28px calc(env(safe-area-inset-bottom, 0px) + 26px);
-    gap: 16px;
+  :root {
+    --duo-right-safe: max(env(safe-area-inset-right, 0px), 118px);
   }
+
+  .app-wrap {
+    padding: calc(env(safe-area-inset-top, 0px) + 14px) 26px calc(env(safe-area-inset-bottom, 0px) + 24px);
+    gap: 12px;
+  }
+
+  .topbar {
+    padding-right: var(--duo-right-safe);
+    justify-content: flex-start;
+    gap: 14px;
+  }
+
+  .brand-sub { display: block; }
 
   .nav-bar {
     position: static;
     transform: none;
     width: auto;
     max-width: 460px;
-    margin: 0 auto;
+    margin: 0 auto 0 0;
     box-shadow: none;
   }
 
+  .safe-deck {
+    min-height: auto;
+    padding-right: var(--duo-right-safe);
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .stats-strip {
+    min-width: 300px;
+    gap: 10px;
+  }
+
   .panel {
-    padding: 26px 28px;
-    border-radius: 26px;
+    padding: 24px 26px;
+    border-radius: 24px;
+  }
+
+  .bill-panel {
+    padding: 22px 24px;
   }
 
   .dual-grid {
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 28px;
+    grid-template-columns: 1fr 1.04fr;
+    gap: 26px;
     align-items: center;
   }
 
   .dish-stage {
     border-right: 1px solid var(--border-gold);
     padding: 26px 24px 26px 6px;
-    min-height: 280px;
+    min-height: 270px;
   }
 
-  .dish-name { font-size: 46px; }
+  .dish-name { font-size: 44px; }
   .price-btn { padding: 16px 6px; font-size: 22px; }
 
-  /* 内屏下点单笺舒展为单列大字 */
   .order-list {
     grid-template-columns: 1fr;
-    gap: 9px;
+    gap: 7px;
   }
   .order-list.cnt-3 .order-row:last-child { grid-column: auto; }
-  .order-row { padding: 10px 12px; }
-  .order-dish { font-size: 17px; }
-  .order-price-reveal { font-size: 15px; }
-  .keypad {
-    grid-template-rows: repeat(4, 58px);
-    gap: 9px;
+  .order-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding: 8px 12px;
   }
-  .key-btn { font-size: 22px; border-radius: 14px; }
-  .atlas-columns { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .order-line-bot {
+    justify-content: flex-end;
+    gap: 8px;
+  }
+  .order-dish { font-size: 16px; }
+  .order-price-reveal { font-size: 13px; }
+  .keypad {
+    grid-template-rows: repeat(4, 56px);
+    gap: 8px;
+  }
+  .key-btn { font-size: 21px; border-radius: 13px; }
+  .atlas-columns { grid-template-columns: 1fr 1fr; gap: 18px; }
 }
 </style>
 </head>
 <body>
 <div class="app-wrap">
 
-  <!-- 顶部栏 -->
+  <!-- 顶部栏：全部收束在左侧，避让右上角时钟/电量胶囊 -->
   <header class="topbar">
     <div class="brand-group">
       <div class="brand-mark serif">膳</div>
@@ -990,7 +1187,7 @@ html, body {
     </div>
   </header>
 
-  <!-- 导航（窄屏悬浮底部，内屏自动置顶居中） -->
+  <!-- 导航（窄屏悬浮底部，内屏置顶靠左避开右上角） -->
   <nav class="nav-bar" role="tablist">
     <button class="nav-tab active" data-tab="quiz">✦ 单菜秒记</button>
     <button class="nav-tab" data-tab="bill">❖ 实战算账</button>
@@ -999,29 +1196,31 @@ html, body {
 
   <!-- ================= 模式一：单菜秒记 ================= -->
   <section class="view active" id="view-quiz">
-    <div class="panel">
+    <div class="safe-deck">
       <div class="stats-strip">
         <div class="stat-pill">
-          <div class="stat-k">当前连击</div>
+          <div class="stat-k">连击</div>
           <div class="stat-v num" id="st-combo">0</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-k">已掌握菜品</div>
-          <div class="stat-v num" id="st-mastered">0 / 25</div>
+          <div class="stat-k">已掌握</div>
+          <div class="stat-v num" id="st-mastered">0/25</div>
         </div>
         <div class="stat-pill">
-          <div class="stat-k">总正确率</div>
+          <div class="stat-k">正确率</div>
           <div class="stat-v num" id="st-acc">—</div>
         </div>
       </div>
 
       <div class="pill-row" id="quiz-mode-pills">
-        <button class="mini-pill active" data-qmode="both">全随机（整+半）</button>
+        <button class="mini-pill active" data-qmode="both">全随机</button>
         <button class="mini-pill" data-qmode="full">专攻整份</button>
         <button class="mini-pill" data-qmode="half">专攻半份</button>
         <button class="mini-pill" data-qmode="weak">错题特训</button>
       </div>
+    </div>
 
+    <div class="panel">
       <div class="dual-grid">
         <div class="dish-stage" id="quiz-stage">
           <div class="badge-row">
@@ -1050,25 +1249,37 @@ html, body {
     </div>
   </section>
 
-  <!-- ================= 模式二：实战算账（一屏零滚动） ================= -->
+  <!-- ================= 模式二：实战算账（堂食/打包混算） ================= -->
   <section class="view" id="view-bill">
-    <div class="panel bill-panel">
-      <div class="bill-header-bar">
-        <div class="bill-streak-pill">
-          <span>❖ 私宴点单</span>
-          <span class="num" style="opacity:0.78;">· 连击 <b id="bill-streak-num">0</b></span>
-        </div>
+    <!-- 顶部控制台全部收入左侧安全区，右侧留白避开时钟/电量 -->
+    <div class="safe-deck">
+      <div class="bill-ctrl-row">
         <div class="bill-seg" id="bill-count-pills">
           <button class="bill-seg-btn" data-cnt="2">2菜</button>
           <button class="bill-seg-btn active" data-cnt="3">3菜</button>
           <button class="bill-seg-btn" data-cnt="4">4菜</button>
         </div>
+        <button class="pack-toggle on" id="btn-pack-mode" title="切换是否混入堂食与打包费">❖ 含打包</button>
       </div>
 
+      <div class="fee-legend-bar" id="fee-legend-bar">
+        <span>袋 <b class="num">¥0.2</b></span>
+        <span class="fee-dot">·</span>
+        <span>盒 <b class="num">¥1.5</b></span>
+        <span class="fee-dot">·</span>
+        <span>连击 <b class="num" id="bill-streak-num">0</b></span>
+      </div>
+    </div>
+
+    <div class="panel bill-panel">
       <div class="dual-grid">
         <div>
           <div class="receipt-box" id="receipt-box">
             <div class="order-list cnt-3" id="order-list"></div>
+            <div class="extra-bag-bar" id="extra-bag-bar">
+              <span id="extra-bag-text">整单无另加袋子</span>
+              <span class="extra-bag-fee num" id="extra-bag-fee"></span>
+            </div>
           </div>
 
           <div class="bill-display" id="bill-display">
@@ -1097,7 +1308,8 @@ html, body {
             <button class="key-btn num" data-k="9">9</button>
             <button class="key-btn submit" id="bill-submit">确认<br>核价</button>
 
-            <button class="key-btn num zero" data-k="0">0</button>
+            <button class="key-btn num" data-k="0">0</button>
+            <button class="key-btn dot-key num" data-k=".">.</button>
             <button class="key-btn action" data-k="reroll">换单</button>
           </div>
         </div>
@@ -1107,23 +1319,21 @@ html, body {
 
   <!-- ================= 模式三：价目图谱 ================= -->
   <section class="view" id="view-atlas">
-    <div class="panel">
-      <div class="atlas-toolbar">
-        <div style="font-size:15px;font-weight:700;letter-spacing:0.12em;color:var(--gold);" class="serif">
-          全 场 25 菜 分 层 图 谱
-        </div>
-        <div style="display:flex;gap:7px;">
-          <button class="icon-btn" id="btn-veil">✦ 遮盖价格（自测）</button>
-          <button class="icon-btn" id="btn-reset-stats">重置进度</button>
-        </div>
+    <div class="safe-deck">
+      <div class="atlas-safe-title serif">全 场 25 菜 分 层 图 谱</div>
+      <div class="atlas-safe-btns">
+        <button class="icon-btn" id="btn-veil">✦ 遮盖价格</button>
+        <button class="icon-btn" id="btn-reset-stats">重置进度</button>
       </div>
+    </div>
 
+    <div class="panel">
       <div class="rules-banner">
-        <b>四句秒记总纲：</b>
+        <b>速记总纲：</b>
         ① <b>15元分界</b>（16+全荤，14-全素，半份严格折半）；
-        ② <b>见常规炒肉喊20</b>，特例记红烧肉26、香菇+2变22、土豆片-2变18、烩/鸡/过油三兄弟16；
-        ③ <b>素菜盯俩夹心12</b>（菜花、西葫芦），其余非14即10；
-        ④ <b>西红柿看搭档</b>：搭蛋/豆/茄14，搭豆腐掉10。
+        ② <b>常规炒肉喊20</b>，特例：红烧肉26、香菇22、土豆片18、烩/鸡/过油16；
+        ③ <b>素菜夹心12</b>（菜花、西葫芦），其余非14即10；
+        ④ <b>包装速算</b>：堂食0元，袋0.2元，盒1.5元，盒+袋1.7元。
       </div>
 
       <div class="atlas-columns" id="atlas-columns"></div>
@@ -1162,6 +1372,49 @@ html, body {
     { name: "醋溜白菜",   full: 10, half: 5,  cat: "素菜", anchor: "四大底价全 10", tip: "土豆丝/豆腐/冬瓜/白菜四大底价，全 10 元（半份 5）。" },
   ];
 
+  // 整数「角」计价（避免小数浮点误差）：1 元 = 10 角
+  const BAG_JIAO = 2;   // 袋子 2 毛 = 0.2 元
+  const BOX_JIAO = 15;  // 餐盒 1.5 元
+
+  const PKG_TYPES = {
+    dine:     { label: "堂食",   cls: "dine", bags: 0, boxes: 0, feeJiao: 0,  short: "" },
+    bag1:     { label: "袋",     cls: "bag",  bags: 1, boxes: 0, feeJiao: 2,  short: "袋0.2" },
+    bag2:     { label: "2袋",    cls: "bag",  bags: 2, boxes: 0, feeJiao: 4,  short: "2袋0.4" },
+    box:      { label: "盒",     cls: "box",  bags: 0, boxes: 1, feeJiao: 15, short: "盒1.5" },
+    box_bag1: { label: "盒+袋",  cls: "both", bags: 1, boxes: 1, feeJiao: 17, short: "盒袋1.7" },
+    box_bag2: { label: "盒+2袋", cls: "both", bags: 2, boxes: 1, feeJiao: 19, short: "盒2袋1.9" },
+  };
+
+  const TAKEOUT_WEIGHTED = [
+    ["bag1", 32],
+    ["box", 28],
+    ["box_bag1", 22],
+    ["bag2", 10],
+    ["box_bag2", 8],
+  ];
+
+  function pickWeighted(pairs) {
+    const total = pairs.reduce((s, p) => s + p[1], 0);
+    let r = Math.random() * total;
+    for (const [k, w] of pairs) {
+      r -= w;
+      if (r <= 0) return k;
+    }
+    return pairs[0][0];
+  }
+
+  function fmtYuan(jiao) {
+    if (jiao % 10 === 0) return String(jiao / 10);
+    return (jiao / 10).toFixed(1);
+  }
+
+  function parseInputToJiao(raw) {
+    if (!raw || raw === ".") return 0;
+    const num = Number(raw);
+    if (!Number.isFinite(num)) return 0;
+    return Math.round(num * 10);
+  }
+
   const FULL_OPTS = [10, 12, 14, 16, 18, 20, 22, 26];
   const HALF_OPTS = [5, 6, 7, 8, 9, 10, 11, 13];
   const STORAGE_KEY = "shanjiaji_pwa_state_v1";
@@ -1169,6 +1422,7 @@ html, body {
   let state = {
     theme: "dark",
     sound: true,
+    packMode: true,
     combo: 0,
     totalRight: 0,
     totalTry: 0,
@@ -1179,7 +1433,11 @@ html, body {
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) state = Object.assign(state, JSON.parse(raw));
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        state = Object.assign(state, parsed);
+        if (typeof parsed.packMode !== "boolean") state.packMode = true;
+      }
     } catch (e) {}
     MENU.forEach(d => {
       if (!state.weights[d.name]) state.weights[d.name] = { w: 2, ok: 0, err: 0 };
@@ -1299,24 +1557,30 @@ html, body {
 
   function updateStatsUI() {
     elCombo.textContent = state.combo;
-    const mastered = MENU.filter(d => (state.weights[d.name]?.ok || 0) >= 2 && (state.weights[d.name]?.w || 2) <= 1.2).length;
-    elMastered.textContent = `${mastered} / 25`;
+    const mastered = MENU.filter(d => {
+      const r = state.weights[d.name];
+      return r && r.ok >= 2 && r.w <= 1.2;
+    }).length;
+    elMastered.textContent = mastered + "/25";
     elAcc.textContent = state.totalTry > 0 ? Math.round((state.totalRight / state.totalTry) * 100) + "%" : "—";
   }
 
   function pickNextDish() {
     let pool = MENU;
     if (qMode === "weak") {
-      const weak = MENU.filter(d => (state.weights[d.name]?.err || 0) > 0 || (state.weights[d.name]?.w || 2) > 2);
+      const weak = MENU.filter(d => {
+        const r = state.weights[d.name];
+        return r && (r.err > 0 || r.w > 2);
+      });
       if (weak.length >= 2) pool = weak;
     }
     const filtered = pool.filter(d => d.name !== lastDishName);
     const list = filtered.length ? filtered : pool;
     let totalW = 0;
-    list.forEach(d => totalW += (state.weights[d.name]?.w || 2));
+    list.forEach(d => totalW += ((state.weights[d.name] && state.weights[d.name].w) || 2));
     let r = Math.random() * totalW;
     for (const d of list) {
-      r -= (state.weights[d.name]?.w || 2);
+      r -= ((state.weights[d.name] && state.weights[d.name].w) || 2);
       if (r <= 0) return d;
     }
     return list[0];
@@ -1344,7 +1608,7 @@ html, body {
     opts.forEach(val => {
       const b = document.createElement("button");
       b.className = "price-btn num";
-      b.innerHTML = `${val}<small>元</small>`;
+      b.innerHTML = val + "<small>元</small>";
       b.dataset.val = val;
       b.addEventListener("click", () => handleAnswer(val, b));
       elOptions.appendChild(b);
@@ -1366,8 +1630,8 @@ html, body {
       rec.w = Math.max(0.7, rec.w * 0.65);
       playTone("ok", state.combo - 1);
       elBanner.textContent = state.combo >= 3
-        ? `✦ 精准命中 · 连击 ×${state.combo}`
-        : `✦ 精准命中 · 整份 ${curDish.full} / 半份 ${curDish.half}`;
+        ? "✦ 精准命中 · 连击 ×" + state.combo
+        : "✦ 精准命中 · 整份 " + curDish.full + " / 半份 " + curDish.half;
       updateStatsUI();
       saveState();
       setTimeout(() => { if (qLocked) loadQuestion(); }, 620);
@@ -1384,8 +1648,8 @@ html, body {
       elOptions.querySelectorAll(".price-btn").forEach(b => {
         if (Number(b.dataset.val) === ans) b.classList.add("ok");
       });
-      elBanner.textContent = `正确答案：${curPortion === "full" ? "整份" : "半份"} ${ans} 元（已加入高频复现）`;
-      elTipPair.textContent = `整份 ${curDish.full} 元 / 半份 ${curDish.half} 元`;
+      elBanner.textContent = "正确答案：" + (curPortion === "full" ? "整份" : "半份") + " " + ans + " 元（已加入高频复现）";
+      elTipPair.textContent = "整份 " + curDish.full + " 元 / 半份 " + curDish.half + " 元";
       elTipBody.textContent = curDish.tip;
       elTipCard.classList.add("show");
       elNextBtn.classList.add("show");
@@ -1408,19 +1672,40 @@ html, body {
     });
   });
 
-  // ================= 模式二：实战算账（一屏零滚动版） =================
+  // ================= 模式二：实战算账（堂食/打包/另加袋子混算） =================
   let billCount = 3;
   let curOrder = [];
+  let extraBags = 0;
   let billInput = "";
   let billRevealed = false;
 
   const elOrderList = document.getElementById("order-list");
+  const elExtraBar = document.getElementById("extra-bag-bar");
+  const elExtraText = document.getElementById("extra-bag-text");
+  const elExtraFee = document.getElementById("extra-bag-fee");
   const elBillDisplay = document.getElementById("bill-display");
   const elBillLabel = document.getElementById("bill-label");
   const elBillDigits = document.getElementById("bill-digits");
   const elBillResult = document.getElementById("bill-result");
   const elBillSubmit = document.getElementById("bill-submit");
   const elBillStreakNum = document.getElementById("bill-streak-num");
+  const elPackBtn = document.getElementById("btn-pack-mode");
+  const elFeeLegend = document.getElementById("fee-legend-bar");
+
+  function applyPackModeUI() {
+    elPackBtn.classList.toggle("on", state.packMode);
+    elPackBtn.textContent = state.packMode ? "❖ 含打包" : "○ 纯菜价";
+    if (state.packMode) {
+      elFeeLegend.innerHTML = '<span>袋 <b class="num">¥0.2</b></span><span class="fee-dot">·</span><span>盒 <b class="num">¥1.5</b></span><span class="fee-dot">·</span><span>连击 <b class="num" id="bill-streak-num">' + state.billStreak + '</b></span>';
+    } else {
+      elFeeLegend.innerHTML = '<span>纯菜价练习（不计包装费）</span><span class="fee-dot">·</span><span>连击 <b class="num" id="bill-streak-num">' + state.billStreak + '</b></span>';
+    }
+  }
+
+  function setStreakText() {
+    const node = document.getElementById("bill-streak-num");
+    if (node) node.textContent = state.billStreak;
+  }
 
   function generateOrder() {
     billInput = "";
@@ -1431,25 +1716,92 @@ html, body {
     elBillResult.textContent = "";
     elBillSubmit.innerHTML = "确认<br>核价";
     elBillSubmit.classList.remove("is-next");
-    elBillStreakNum.textContent = state.billStreak;
+    setStreakText();
 
     const shuffled = [...MENU].sort(() => Math.random() - 0.5).slice(0, billCount);
-    curOrder = shuffled.map(d => {
+
+    // 分配堂食 / 各种打包方式
+    let pkgKeys = shuffled.map(() => "dine");
+    extraBags = 0;
+
+    if (state.packMode) {
+      pkgKeys = shuffled.map(() => (Math.random() < 0.34 ? "dine" : pickWeighted(TAKEOUT_WEIGHTED)));
+      // 保证每单至少 1 道打包，避免全堂食练不到包装算术
+      if (pkgKeys.every(k => k === "dine")) {
+        pkgKeys[Math.floor(Math.random() * pkgKeys.length)] = pickWeighted(TAKEOUT_WEIGHTED);
+      }
+      // 3-4 道菜时，大概率也混入至少 1 道堂食，强化「有的在这吃不用算」的切换感
+      if (billCount >= 3 && pkgKeys.every(k => k !== "dine") && Math.random() < 0.72) {
+        pkgKeys[Math.floor(Math.random() * pkgKeys.length)] = "dine";
+      }
+      // ~52% 概率整单再加 1 或 2 个袋子
+      if (Math.random() < 0.52) {
+        extraBags = Math.random() < 0.75 ? 1 : 2;
+      }
+    }
+
+    curOrder = shuffled.map((d, idx) => {
       const isHalf = Math.random() < 0.5;
-      return { dish: d, isHalf, price: isHalf ? d.half : d.full };
+      const dishPrice = isHalf ? d.half : d.full;
+      const pkgKey = pkgKeys[idx];
+      const pkg = PKG_TYPES[pkgKey];
+      return {
+        dish: d,
+        isHalf,
+        dishPrice,
+        dishJiao: dishPrice * 10,
+        pkgKey,
+        pkg,
+        lineJiao: dishPrice * 10 + pkg.feeJiao,
+      };
     });
 
     elOrderList.className = "order-list cnt-" + billCount;
-    elOrderList.innerHTML = curOrder.map(item => `
-      <div class="order-row">
-        <div class="order-left">
-          <span class="order-tag ${item.isHalf ? "half" : ""}">${item.isHalf ? "半" : "整"}</span>
-          <span class="order-dish serif">${item.dish.name}</span>
+    elOrderList.innerHTML = curOrder.map(item => {
+      const pkgBadge = state.packMode
+        ? '<span class="pkg-chip ' + item.pkg.cls + '">' + item.pkg.label + '</span>'
+        : '<span class="pkg-chip dine">纯菜价</span>';
+      const revealText = item.pkg.feeJiao > 0
+        ? item.dishPrice + '+' + fmtYuan(item.pkg.feeJiao)
+        : '¥' + item.dishPrice;
+      return `
+        <div class="order-row">
+          <div class="order-line-top">
+            <span class="order-tag ${item.isHalf ? "half" : ""}">${item.isHalf ? "半" : "整"}</span>
+            <span class="order-dish serif">${item.dish.name}</span>
+          </div>
+          <div class="order-line-bot">
+            ${pkgBadge}
+            <span class="order-price-reveal num">${revealText}</span>
+          </div>
         </div>
-        <span class="order-price-reveal num">¥${item.price}</span>
-      </div>
-    `).join("");
+      `;
+    }).join("");
+
+    // 整单额外加袋提示条
+    if (!state.packMode) {
+      elExtraBar.className = "extra-bag-bar";
+      elExtraText.textContent = "纯菜价模式 · 无需算袋子/餐盒";
+      elExtraFee.textContent = "";
+    } else if (extraBags > 0) {
+      elExtraBar.className = "extra-bag-bar has-extra";
+      elExtraText.textContent = "✦ 另加 " + extraBags + " 个袋子";
+      elExtraFee.textContent = "";
+    } else {
+      const takeoutCount = curOrder.filter(it => it.pkgKey !== "dine").length;
+      elExtraBar.className = "extra-bag-bar";
+      elExtraText.textContent = "本单 " + takeoutCount + " 道打包 · 无另加袋子";
+      elExtraFee.textContent = "";
+    }
   }
+
+  elPackBtn.addEventListener("click", () => {
+    state.packMode = !state.packMode;
+    applyPackModeUI();
+    playTone("tap");
+    saveState();
+    generateOrder();
+  });
 
   document.querySelectorAll("#bill-count-pills .bill-seg-btn").forEach(p => {
     p.addEventListener("click", () => {
@@ -1460,54 +1812,111 @@ html, body {
     });
   });
 
+  function handleBillKey(k) {
+    if (k === "reroll") {
+      playTone("tap");
+      generateOrder();
+      return;
+    }
+    if (billRevealed) return;
+    playTone("tap");
+    if (k === "clear") {
+      billInput = "";
+    } else if (k === "back") {
+      billInput = billInput.slice(0, -1);
+    } else if (k === ".") {
+      if (billInput.includes(".")) return;
+      billInput = billInput === "" ? "0." : billInput + ".";
+    } else if (/^[0-9]$/.test(k)) {
+      if (billInput.includes(".")) {
+        const dec = billInput.split(".")[1];
+        if (dec.length >= 2) return;
+        billInput += k;
+      } else {
+        if (billInput.length >= 3) return;
+        billInput = billInput === "0" ? k : billInput + k;
+      }
+    }
+    elBillDigits.textContent = billInput || "0";
+  }
+
   document.querySelectorAll("#bill-keypad .key-btn").forEach(btn => {
     if (btn.id === "bill-submit") return;
-    btn.addEventListener("click", () => {
-      const k = btn.dataset.k;
-      if (k === "reroll") {
-        playTone("tap");
-        generateOrder();
-        return;
-      }
-      if (billRevealed) return;
-      playTone("tap");
-      if (k === "clear") billInput = "";
-      else if (k === "back") billInput = billInput.slice(0, -1);
-      else if (billInput.length < 3) billInput = (billInput === "0" ? "" : billInput) + k;
-      elBillDigits.textContent = billInput || "0";
-    });
+    btn.addEventListener("click", () => handleBillKey(btn.dataset.k));
   });
 
-  elBillSubmit.addEventListener("click", () => {
+  function submitBill() {
     if (billRevealed) {
       playTone("tap");
       generateOrder();
       return;
     }
-    const total = curOrder.reduce((s, it) => s + it.price, 0);
-    const guess = Number(billInput || 0);
+    const dishTotalJiao = curOrder.reduce((s, it) => s + it.dishJiao, 0);
+    const dishPkgJiao = curOrder.reduce((s, it) => s + it.pkg.feeJiao, 0);
+    const extraBagJiao = extraBags * BAG_JIAO;
+    const pkgTotalJiao = dishPkgJiao + extraBagJiao;
+    const grandTotalJiao = dishTotalJiao + pkgTotalJiao;
+
+    const totalBags = curOrder.reduce((s, it) => s + it.pkg.bags, 0) + extraBags;
+    const totalBoxes = curOrder.reduce((s, it) => s + it.pkg.boxes, 0);
+
+    const guessJiao = parseInputToJiao(billInput);
     billRevealed = true;
     document.querySelectorAll(".order-price-reveal").forEach(el => el.classList.add("show"));
 
-    if (guess === total) {
+    // 揭示额外袋子/整单包装明细
+    if (state.packMode) {
+      const parts = [];
+      if (totalBoxes > 0) parts.push("盒×" + totalBoxes);
+      if (totalBags > 0) parts.push("袋×" + totalBags);
+      if (extraBags > 0) {
+        elExtraText.textContent = "✦ 另加" + extraBags + "袋 · 共 " + parts.join(" ");
+        elExtraFee.textContent = "+¥" + fmtYuan(extraBagJiao);
+      } else {
+        elExtraText.textContent = "合计包装：" + (parts.length ? parts.join(" ") : "无");
+        elExtraFee.textContent = pkgTotalJiao > 0 ? "¥" + fmtYuan(pkgTotalJiao) : "¥0";
+      }
+    } else {
+      elExtraText.textContent = "纯菜价合计";
+      elExtraFee.textContent = "¥" + fmtYuan(dishTotalJiao);
+    }
+
+    const breakdownText = state.packMode && pkgTotalJiao > 0
+      ? "菜" + fmtYuan(dishTotalJiao) + " + 包" + fmtYuan(pkgTotalJiao)
+      : "纯菜价";
+
+    if (guessJiao === grandTotalJiao) {
       state.billStreak += 1;
       playTone("ok", state.billStreak);
       elBillDisplay.className = "bill-display state-ok";
-      elBillLabel.textContent = "✦ 分毫不差";
-      elBillResult.textContent = `实收总价 ¥${total}`;
+      elBillLabel.textContent = "✦ 分毫不差 · ¥" + fmtYuan(grandTotalJiao);
+      elBillResult.textContent = breakdownText;
     } else {
       state.billStreak = 0;
       playTone("err");
-      const diff = guess - total;
-      const diffTxt = diff > 0 ? `多算 ${diff} 元` : `少算 ${Math.abs(diff)} 元`;
+      const diffJiao = guessJiao - grandTotalJiao;
+      const diffTxt = diffJiao > 0
+        ? "多算 " + fmtYuan(diffJiao) + " 元"
+        : "少算 " + fmtYuan(Math.abs(diffJiao)) + " 元";
       elBillDisplay.className = "bill-display state-err";
-      elBillLabel.textContent = `应为 ¥${total}`;
-      elBillResult.textContent = diffTxt;
+      elBillLabel.textContent = "应为 ¥" + fmtYuan(grandTotalJiao) + "（" + diffTxt + "）";
+      elBillResult.textContent = breakdownText;
     }
-    elBillStreakNum.textContent = state.billStreak;
+    setStreakText();
     elBillSubmit.innerHTML = "下一单<br>→";
     elBillSubmit.classList.add("is-next");
     saveState();
+  }
+
+  elBillSubmit.addEventListener("click", submitBill);
+
+  // 支持外接键盘（在内屏/电脑上也能直接敲数字和小数点）
+  document.addEventListener("keydown", (e) => {
+    if (!document.getElementById("view-bill").classList.contains("active")) return;
+    if (/^[0-9.]$/.test(e.key)) handleBillKey(e.key);
+    else if (e.key === "Backspace") handleBillKey("back");
+    else if (e.key === "Escape") handleBillKey("clear");
+    else if (e.key === "Enter") submitBill();
   });
 
   // ================= 模式三：价目图谱 =================
@@ -1530,7 +1939,7 @@ html, body {
           let dotCls = "dot";
           if (st.ok >= 2 && st.w <= 1.2) dotCls += " master";
           else if (st.err > 0 && st.w > 2) dotCls += " weak";
-          return `<span class="atlas-dish"><span class="${dotCls}"></span>${d.name}</span>`;
+          return '<span class="atlas-dish"><span class="' + dotCls + '"></span>' + d.name + '</span>';
         }).join("");
         return `
           <div class="tier-card">
@@ -1571,7 +1980,7 @@ html, body {
 
   btnVeil.addEventListener("click", () => {
     veilOn = !veilOn;
-    btnVeil.textContent = veilOn ? "✦ 恢复明价" : "✦ 遮盖价格（自测）";
+    btnVeil.textContent = veilOn ? "✦ 恢复明价" : "✦ 遮盖价格";
     playTone("tap");
     renderAtlas();
   });
@@ -1582,6 +1991,7 @@ html, body {
     MENU.forEach(d => state.weights[d.name] = { w: 2, ok: 0, err: 0 });
     saveState();
     updateStatsUI();
+    setStreakText();
     renderAtlas();
     playTone("tap");
   });
@@ -1593,6 +2003,7 @@ html, body {
   loadState();
   applyTheme();
   applySoundBtn();
+  applyPackModeUI();
   updateStatsUI();
   loadQuestion();
   generateOrder();
