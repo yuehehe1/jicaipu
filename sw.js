@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shanjiaji-cache-v4.4';
+const CACHE_NAME = 'shanjiaji-cache-v4.5';
 const CORE_ASSETS = [
   './',
   './index.html',

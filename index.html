@@ -744,54 +744,42 @@ button {
   padding: 10px 10px 11px;
 }
 
-/* 核心口播框：2/3/4菜与核价前后高度 100% 锁定，零跳动、零滚动 */
-.callout-box {
+/* 核心核价单框：上方「菜品+大米清单」，下方「桌面可见包装台」，2/3/4菜高度 100% 锁定 */
+.order-board {
   position: relative;
   width: 100%;
   min-width: 0;
-  height: 138px;
+  height: 146px;
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
   border-radius: 14px;
-  padding: 8px 11px 9px;
+  padding: 7px 10px 7px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 5px;
   overflow: hidden;
 }
 
-/* 新中式水印引号装饰，强化“口头报单”质感 */
-.callout-box::after {
-  content: "”";
-  position: absolute;
-  right: 10px;
-  bottom: -14px;
-  font-family: "Songti SC", "STSong", Georgia, serif;
-  font-size: 58px;
-  line-height: 1;
-  color: var(--gold);
-  opacity: 0.08;
-  pointer-events: none;
-}
-
-.callout-head {
+.board-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   flex-shrink: 0;
-  padding-bottom: 5px;
+  padding-bottom: 4px;
   border-bottom: 1px solid rgba(218, 179, 98, 0.14);
 }
 
-.callout-who {
+.board-title {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.10em;
   color: var(--gold);
+  white-space: nowrap;
 }
 
 .live-dot {
@@ -801,12 +789,14 @@ button {
   background: var(--gold);
   box-shadow: 0 0 8px var(--gold);
   opacity: 0.85;
+  flex-shrink: 0;
 }
 
-.callout-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+.board-subtag {
+  font-size: 10.5px;
+  color: var(--text-sub);
+  font-weight: 600;
+  letter-spacing: 0.04em;
 }
 
 .callout-mini-btn {
@@ -825,183 +815,168 @@ button {
 }
 
 .callout-mini-btn:active { transform: scale(0.93); }
-.callout-mini-btn.hidden { display: none; }
 
-/* 报菜口播正文（无任何小胶囊、无边框，纯粹高级排版） */
-.callout-speech {
+/* 上半区：清爽纯文字菜品+大米列表（无小胶囊、无边框干扰） */
+.food-zone {
   flex: 1;
-  min-width: 0;
   min-height: 0;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 4px 2px 2px;
-  overflow-y: auto;
-  overflow-x: hidden;
-}
-
-.callout-speech.hidden { display: none; }
-
-.speech-text {
-  margin: auto 0;
-  width: 100%;
-  max-width: 100%;
-  text-align: left;
-  font-size: 16px;
-  line-height: 1.62;
-  letter-spacing: 0.02em;
-  color: var(--text-sub);
-  white-space: normal;
-  word-break: normal;
-  overflow-wrap: break-word;
-}
-
-.speech-text.is-dense {
-  font-size: 14.5px;
-  line-height: 1.52;
-}
-
-.sp-lead {
-  color: var(--gold-dim);
-  font-size: 0.86em;
-  font-family: "PingFang SC", -apple-system, sans-serif;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.sp-q-full {
-  color: var(--ink-full);
-  font-weight: 700;
-}
-
-.sp-q-half {
-  color: var(--ink-half);
-  font-weight: 700;
-}
-
-.sp-dish {
-  color: var(--text-main);
-  font-weight: 700;
-}
-
-.sp-rice {
-  color: var(--ink-rice);
-  font-weight: 700;
-}
-
-.sp-p-box {
-  color: var(--ink-box);
-  font-family: "PingFang SC", -apple-system, sans-serif;
-  font-size: 0.84em;
-  font-weight: 700;
-  margin-left: 2px;
-  border-bottom: 1px dotted rgba(240, 178, 122, 0.55);
-  padding-bottom: 1px;
-}
-
-.sp-p-bag {
-  color: var(--ink-bag);
-  font-family: "PingFang SC", -apple-system, sans-serif;
-  font-size: 0.84em;
-  font-weight: 700;
-  margin-left: 2px;
-  border-bottom: 1px dotted rgba(126, 219, 185, 0.55);
-  padding-bottom: 1px;
-}
-
-.sp-p-dine {
-  color: var(--ink-dine);
-  font-family: "PingFang SC", -apple-system, sans-serif;
-  font-size: 0.84em;
-  font-weight: 600;
-  margin-left: 2px;
-}
-
-.sp-carry {
-  color: var(--ink-carry);
-  font-family: "PingFang SC", -apple-system, sans-serif;
-  font-size: 0.88em;
-  font-weight: 700;
-  border-bottom: 1px solid rgba(230, 196, 116, 0.45);
-  padding-bottom: 1px;
-}
-
-.sp-sep {
-  color: var(--text-faint);
-}
-
-/* 核价后逐项账单视图（与口播原话共用同一锁定高度容器） */
-.callout-ledger {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-top: 5px;
-  gap: 4px;
+  align-items: center;
   overflow: hidden;
 }
 
-.callout-ledger.hidden { display: none; }
-
-.ledger-grid {
+.food-grid {
+  width: 100%;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 4px 12px;
-  align-content: start;
+  gap: 6px 12px;
+  align-content: center;
 }
 
-.ledger-row {
+.food-grid.is-dense {
+  gap: 3px 10px;
+}
+
+.food-item {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 12px;
-  line-height: 1.45;
-  border-bottom: 1px dotted rgba(218, 179, 98, 0.16);
-  padding-bottom: 2px;
+  gap: 5px;
   min-width: 0;
+  line-height: 1.32;
 }
 
-.ledger-name {
+.food-left {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.food-qty {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.food-qty.q-full { color: var(--ink-full); }
+.food-qty.q-half { color: var(--ink-half); }
+.food-qty.q-rice { color: var(--ink-rice); }
+
+.food-name {
+  font-size: 14.5px;
+  font-weight: 700;
   color: var(--text-main);
-  font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.ledger-name small {
-  font-size: 10.5px;
-  font-weight: 600;
-  margin-right: 2px;
+.food-grid.is-dense .food-name {
+  font-size: 13.5px;
 }
 
-.ledger-name small.q-full { color: var(--ink-full); }
-.ledger-name small.q-half { color: var(--ink-half); }
-.ledger-name small.q-rice { color: var(--ink-rice); }
+.food-item.is-rice .food-name {
+  color: var(--ink-rice);
+}
 
-.ledger-val {
-  color: var(--gold);
+.food-price {
+  font-size: 12px;
   font-weight: 700;
-  font-size: 11.5px;
+  color: var(--gold);
   white-space: nowrap;
   flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
 }
 
-.ledger-foot {
+.food-price.show {
+  opacity: 1;
+}
+
+/* 下半区：直观可见的桌面包装台（图形化盒/袋数量，一眼扫清） */
+.pkg-tray {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: rgba(218, 179, 98, 0.065);
+  border: 1px solid rgba(218, 179, 98, 0.22);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 6px;
-  font-size: 11px;
-  color: var(--text-sub);
-  padding-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  gap: 8px;
+  min-width: 0;
 }
 
-.ledger-foot b { color: var(--gold); font-weight: 700; }
+.pkg-tray.is-dine {
+  background: rgba(255, 255, 255, 0.025);
+  border-color: rgba(165, 155, 139, 0.20);
+}
+
+.pkg-visuals {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.pkg-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.pkg-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pkg-svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+  flex-shrink: 0;
+}
+
+.pkg-group.is-box { color: var(--ink-box); }
+.pkg-group.is-bag { color: var(--ink-bag); }
+
+.pkg-count {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pkg-dine-text {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-dine);
+  letter-spacing: 0.06em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pkg-subtotal {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.pkg-subtotal.show {
+  opacity: 1;
+}
 
 /* 总价显示 + 内嵌核价反馈 */
 .bill-display {
@@ -1276,18 +1251,22 @@ button {
   .bill-seg-btn { padding: 4px 7px; font-size: 10.5px; }
   .pack-toggle { padding: 4px 7px; font-size: 10.5px; }
   .fee-legend-bar { font-size: 10px; gap: 4px; padding: 4px 7px; }
-  .speech-text { font-size: 15.5px; }
-  .speech-text.is-dense { font-size: 14px; }
+  .food-name { font-size: 13.5px; }
+  .food-grid.is-dense .food-name { font-size: 12.5px; }
+  .pkg-svg { width: 13.5px; height: 13.5px; }
+  .pkg-count { font-size: 11.5px; }
 }
 
 /* 外屏短高度精修（~442×650pt）：完全避开右上角电池 + 2/3/4菜键盘同高同位零滚动 */
 @media (max-height: 690px) and (max-width: 700px) {
   .safe-deck { min-height: 98px; gap: 6px; }
   .bill-panel { padding: 8px 9px 9px; }
-  .callout-box { height: 132px; padding: 7px 10px 7px; }
-  .speech-text { font-size: 15.5px; line-height: 1.58; }
-  .speech-text.is-dense { font-size: 14px; line-height: 1.48; }
-  .ledger-row { font-size: 11.5px; }
+  .order-board { height: 138px; padding: 6px 9px 6px; gap: 4px; }
+  .food-grid { gap: 5px 10px; }
+  .food-grid.is-dense { gap: 2.5px 9px; }
+  .food-name { font-size: 14px; }
+  .food-grid.is-dense .food-name { font-size: 13px; }
+  .pkg-tray { height: 30px; padding: 0 8px; }
   .bill-display { margin-top: 6px; height: 45px; padding: 6px 10px; }
   .bill-input-val { font-size: 24px; }
   .keypad { grid-template-rows: repeat(4, 42px); gap: 5px; }
@@ -1383,26 +1362,32 @@ button {
   .dish-name { font-size: 44px; }
   .price-btn { padding: 16px 6px; font-size: 22px; }
 
-  .callout-box {
-    height: 192px;
-    padding: 12px 15px 12px;
+  .order-board {
+    height: 204px;
+    padding: 11px 14px 10px;
+    gap: 8px;
   }
 
-  .speech-text {
-    font-size: 19px;
-    line-height: 1.78;
-  }
-  .speech-text.is-dense {
-    font-size: 17px;
-    line-height: 1.66;
-  }
-
-  .ledger-grid {
+  .food-grid {
     grid-template-columns: 1fr;
     gap: 5px;
   }
-  .ledger-row { font-size: 13.5px; }
-  .ledger-val { font-size: 13px; }
+  .food-grid.is-dense {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px 16px;
+  }
+  .food-name { font-size: 16px; }
+  .food-grid.is-dense .food-name { font-size: 15px; }
+  .food-qty { font-size: 12px; }
+  .food-price { font-size: 13.5px; }
+
+  .pkg-tray {
+    height: 38px;
+    padding: 0 12px;
+  }
+  .pkg-svg { width: 17px; height: 17px; }
+  .pkg-count { font-size: 14px; }
+  .pkg-subtotal { font-size: 13.5px; }
 
   .keypad {
     grid-template-rows: repeat(4, 56px);
@@ -1423,7 +1408,7 @@ button {
       <div>
         <div class="brand-title-row">
           <div class="brand-title serif">膳价集</div>
-          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.4</button>
+          <button type="button" class="ver-pill num" id="btn-version" title="双击强制拉取最新版本（保留进度）">v4.5</button>
         </div>
         <div class="brand-sub">极速记价台 · 25 菜 + 大米全录</div>
       </div>
@@ -1518,28 +1503,24 @@ button {
     <div class="panel bill-panel">
       <div class="dual-grid">
         <div>
-          <!-- 窗口口播听单框（2/3/4菜与核价前后高度 100% 锁定） -->
-          <div class="callout-box" id="callout-box">
-            <div class="callout-head">
-              <div class="callout-who" id="callout-who">
+          <!-- 直观双区点单台：上区「菜品+大米」，下区「桌面可见盒/袋」（2/3/4菜与核价前后 100% 等高） -->
+          <div class="order-board" id="order-board">
+            <div class="board-head">
+              <div class="board-title">
                 <span class="live-dot"></span>
-                <span id="callout-title">窗口报单</span>
+                <span id="board-title-text">点单菜品</span>
+                <span class="board-subtag" id="board-subtag"></span>
               </div>
-              <div class="callout-actions">
-                <button type="button" class="callout-mini-btn hidden" id="btn-toggle-view">看原话</button>
-                <button type="button" class="callout-mini-btn" id="btn-speak-now">🔊 报菜</button>
-              </div>
+              <button type="button" class="callout-mini-btn" id="btn-speak-now">🔊 报菜</button>
             </div>
 
-            <!-- 答题态：自然流式口播文字（无小胶囊） -->
-            <div class="callout-speech" id="callout-speech">
-              <p class="speech-text serif" id="speech-text"></p>
+            <div class="food-zone">
+              <div class="food-grid" id="food-grid"></div>
             </div>
 
-            <!-- 核价态：清晰逐项账单明细 -->
-            <div class="callout-ledger hidden" id="callout-ledger">
-              <div class="ledger-grid" id="ledger-grid"></div>
-              <div class="ledger-foot" id="ledger-foot"></div>
+            <div class="pkg-tray" id="pkg-tray">
+              <div class="pkg-visuals" id="pkg-visuals"></div>
+              <span class="pkg-subtotal num" id="pkg-subtotal"></span>
             </div>
           </div>
 
@@ -1623,7 +1604,7 @@ button {
 
 <script>
 (() => {
-  const APP_VERSION = "v4.4";
+  const APP_VERSION = "v4.5";
 
   const MENU = [
     { name: "红烧肉勾蛋", full: 26, half: 13, cat: "荤菜", anchor: "全场最贵独苗", tip: "全场最贵硬菜独苗，直接定锚 26 元（半份 13）。" },
@@ -1658,14 +1639,9 @@ button {
   const BAG_JIAO = 2;   // 袋子 2 毛 = 0.2 元
   const BOX_JIAO = 15;  // 餐盒 1.5 元
 
-  // 单菜现实包装三态：盒装(1.5元) / 袋装(0.2元) / 堂食(0元)
-  const PKG_TYPES = {
-    box:  { label: "盒装", spoken: "盒装", cls: "box",  bags: 0, boxes: 1, feeJiao: 15 },
-    bag:  { label: "袋装", spoken: "袋装", cls: "bag",  bags: 1, boxes: 0, feeJiao: 2  },
-    dine: { label: "堂食", spoken: "在这吃", cls: "dine", bags: 0, boxes: 0, feeJiao: 0 },
-  };
+  // 餐盒 ¥1.5/个、袋子 ¥0.2/个，柜台直观呈现总数
 
-  const CN_NUM = ["零", "一", "两", "三", "四"];
+  const CN_NUM = ["零", "一", "两", "三", "四", "五"];
 
   function fmtYuan(jiao) {
     if (jiao % 10 === 0) return String(jiao / 10);
@@ -2008,23 +1984,22 @@ button {
     });
   });
 
-  // ================= 模式二：实战算账（真实窗口口播报单 + 大米¥3/份 + 等高锁位） =================
+  // ================= 模式二：实战算账（菜品总价 + 桌面直观可见包装总价） =================
   let billCount = 3;
   let curOrder = [];
-  let curRice = null; // null 或 { qty, pkgKind: 'dine'|'box'|'bag', boxes, bags, riceJiao, pkgJiao, phraseText, phraseHtml }
-  let carryBags = 0;
+  let curRiceQty = 0;
+  let curBoxes = 0;
+  let curBags = 0;
   let curSpokenScript = "";
   let billInput = "";
   let billRevealed = false;
-  let showingLedger = false;
 
-  const elCalloutTitle = document.getElementById("callout-title");
-  const elCalloutSpeech = document.getElementById("callout-speech");
-  const elSpeechText = document.getElementById("speech-text");
-  const elCalloutLedger = document.getElementById("callout-ledger");
-  const elLedgerGrid = document.getElementById("ledger-grid");
-  const elLedgerFoot = document.getElementById("ledger-foot");
-  const elToggleView = document.getElementById("btn-toggle-view");
+  const elBoardTitle = document.getElementById("board-title-text");
+  const elBoardSubtag = document.getElementById("board-subtag");
+  const elFoodGrid = document.getElementById("food-grid");
+  const elPkgTray = document.getElementById("pkg-tray");
+  const elPkgVisuals = document.getElementById("pkg-visuals");
+  const elPkgSubtotal = document.getElementById("pkg-subtotal");
   const elSpeakNow = document.getElementById("btn-speak-now");
   const elBillDisplay = document.getElementById("bill-display");
   const elBillLabel = document.getElementById("bill-label");
@@ -2034,6 +2009,11 @@ button {
   const elPackBtn = document.getElementById("btn-pack-mode");
   const elVoiceBtn = document.getElementById("btn-voice-mode");
   const elFeeLegend = document.getElementById("fee-legend-bar");
+
+  // 轻奢线条风自定义 SVG 图标：打包餐盒 & 手提塑料袋
+  const ICON_BOX_SVG = '<svg class="pkg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18l-1.5 8.5a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5L3 10Z"/><path d="M2 10h20"/><path d="M5 10l2-4h10l2 4"/><path d="M9.5 14.5h5"/></svg>';
+  const ICON_BAG_SVG = '<svg class="pkg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1.2 11a2 2 0 0 1-2 2H6.8a2 2 0 0 1-2-2L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>';
+  const ICON_DINE_SVG = '<svg class="pkg-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h16a7 7 0 0 1-14 0Z"/><path d="M8 20h8"/><path d="M7 9l2-4M17 9l-2-4"/></svg>';
 
   function applyPackModeUI() {
     elPackBtn.classList.toggle("on", state.packMode);
@@ -2055,17 +2035,9 @@ button {
     if (node) node.textContent = state.billStreak;
   }
 
-  function setCalloutView(mode) {
-    showingLedger = (mode === "ledger");
-    elCalloutSpeech.classList.toggle("hidden", showingLedger);
-    elCalloutLedger.classList.toggle("hidden", !showingLedger);
-    elCalloutTitle.textContent = showingLedger ? "核价明细" : "窗口报单";
-    elToggleView.textContent = showingLedger ? "看原话" : "看明细";
-  }
-
-  // 真实食堂窗口点单 + 大米 + 包装生成引擎
-  function buildRealisticScenario(count, packMode) {
-    // 1. 决定是否点大米（约 72% 的订单配大米，一份 3 元）
+  // 按真实食堂场景生成：菜品 + 大米 + 柜台一眼可见的餐盒总数与袋子总数
+  function buildVisibleOrderPlan(count, packMode) {
+    // 1. 决定大米份数（约 72% 订单配大米，一份 3 元）
     let riceQty = 0;
     if (Math.random() < 0.72) {
       const r = Math.random();
@@ -2075,234 +2047,78 @@ button {
     }
 
     if (!packMode) {
-      const keys = Array(count).fill("dine");
-      let riceObj = null;
-      if (riceQty > 0) {
-        const qtyCn = CN_NUM[riceQty] + "份";
-        riceObj = {
-          qty: riceQty,
-          pkgKind: "dine",
-          boxes: 0,
-          bags: 0,
-          riceJiao: riceQty * RICE_JIAO,
-          pkgJiao: 0,
-          phraseText: qtyCn + "大米",
-          phraseHtml: '<span class="sp-q-full">' + qtyCn + '</span><span class="sp-rice">大米</span>',
-        };
-      }
-      return { keys, riceObj, extra: 0 };
+      return { riceQty, boxes: 0, bags: 0 };
     }
 
-    // 2. 分配每道菜的堂食 / 盒装 / 袋装
-    let keys = [];
+    // 2. 模拟现实卖饭的包装结果（直接汇总为柜台可见的盒数 + 袋数）
+    let boxes = 0;
+    let bags = 0;
     const roll = Math.random();
+
     if (roll < 0.14) {
-      // 全堂食
-      for (let i = 0; i < count; i++) keys.push("dine");
-    } else if (roll < 0.48) {
-      // 全打包（盒装为主或盒袋搭配）
-      for (let i = 0; i < count; i++) keys.push(Math.random() < 0.65 ? "box" : "bag");
-      if (!keys.includes("box")) keys[0] = "box";
-      keys.sort(() => Math.random() - 0.5);
-    } else if (roll < 0.82) {
-      // 堂食 + 打包混点
-      const dineCnt = count === 2 ? 1 : (Math.random() < 0.6 ? 1 : 2);
-      const packCnt = count - dineCnt;
-      for (let i = 0; i < dineCnt; i++) keys.push("dine");
-      for (let i = 0; i < packCnt; i++) keys.push(Math.random() < 0.55 ? "box" : "bag");
-      keys.sort(() => Math.random() - 0.5);
+      // 全堂食：0盒 0袋
+      boxes = 0;
+      bags = 0;
+    } else if (roll < 0.50) {
+      // 全打包（餐盒为主，部分菜袋装，再加 0-2 个手提袋）
+      for (let i = 0; i < count; i++) {
+        if (Math.random() < 0.72) boxes++;
+        else bags++;
+      }
+      if (boxes === 0) { boxes = 1; bags = Math.max(0, bags - 1); }
+      if (riceQty > 0) {
+        if (Math.random() < 0.72) boxes += (riceQty >= 3 && Math.random() < 0.45 ? 2 : 1);
+        else bags += 1;
+      }
+      // 打包外袋
+      if (boxes >= 3) bags += (Math.random() < 0.55 ? 1 : (Math.random() < 0.85 ? 2 : 0));
+      else bags += (Math.random() < 0.75 ? 1 : 0);
+    } else if (roll < 0.80) {
+      // 堂食 + 打包混点（在店吃几样，打包带走几样）
+      const packDishes = Math.max(1, count - (count === 2 ? 1 : (Math.random() < 0.6 ? 1 : 2)));
+      for (let i = 0; i < packDishes; i++) {
+        if (Math.random() < 0.58) boxes++;
+        else bags++;
+      }
+      if (riceQty > 0 && Math.random() < 0.42) {
+        if (Math.random() < 0.65) boxes += 1;
+        else bags += 1;
+      }
+      if (boxes >= 1 || bags >= 2) {
+        if (Math.random() < 0.62) bags += 1;
+      }
     } else {
-      // 全打包（袋装为主）
-      for (let i = 0; i < count; i++) keys.push(Math.random() < 0.78 ? "bag" : "box");
-      if (!keys.includes("bag")) keys[0] = "bag";
-      keys.sort(() => Math.random() - 0.5);
-    }
-
-    const allDine = keys.every(k => k === "dine");
-    const hasDine = keys.includes("dine");
-    const hasPack = keys.some(k => k !== "dine");
-
-    // 3. 决定大米如何盛放（严格明确盒数/袋数，零歧义）
-    let riceObj = null;
-    if (riceQty > 0) {
-      let pkgKind = "dine";
-      let boxes = 0;
-      let bags = 0;
-      let suffixText = "";
-      let suffixHtml = "";
-      const qtyCn = CN_NUM[riceQty] + "份";
-
-      if (allDine) {
-        pkgKind = "dine";
-      } else if (hasDine && hasPack && Math.random() < 0.58) {
-        pkgKind = "dine";
-        suffixText = "在这吃";
-        suffixHtml = '<span class="sp-p-dine">在这吃</span>';
-      } else {
-        // 打包大米：明确装盒数或装袋数
-        if (Math.random() < 0.68) {
-          pkgKind = "box";
-          if (riceQty === 1) {
-            boxes = 1;
-            suffixText = "盒装";
-            suffixHtml = '<span class="sp-p-box">盒装</span>';
-          } else if (riceQty === 2) {
-            boxes = Math.random() < 0.55 ? 2 : 1;
-            const bTxt = boxes === 1 ? "装一盒" : "装两盒";
-            suffixText = bTxt;
-            suffixHtml = '<span class="sp-p-box">' + bTxt + '</span>';
-          } else {
-            boxes = Math.random() < 0.5 ? 3 : 2;
-            const bTxt = boxes === 2 ? "装两盒" : "装三盒";
-            suffixText = bTxt;
-            suffixHtml = '<span class="sp-p-box">' + bTxt + '</span>';
-          }
-        } else {
-          pkgKind = "bag";
-          if (riceQty === 1) {
-            bags = 1;
-            suffixText = "袋装";
-            suffixHtml = '<span class="sp-p-bag">袋装</span>';
-          } else if (riceQty === 2) {
-            bags = 1;
-            suffixText = "装一袋";
-            suffixHtml = '<span class="sp-p-bag">装一袋</span>';
-          } else {
-            bags = 2;
-            suffixText = "装两袋";
-            suffixHtml = '<span class="sp-p-bag">装两袋</span>';
-          }
-        }
+      // 实惠袋装为主（菜直接装袋，外加可选手提袋，专练 0.2/0.4/0.6/0.8 尾数）
+      for (let i = 0; i < count; i++) {
+        if (Math.random() < 0.82) bags++;
+        else boxes++;
       }
-
-      const pkgJiao = boxes * BOX_JIAO + bags * BAG_JIAO;
-      riceObj = {
-        qty: riceQty,
-        pkgKind,
-        boxes,
-        bags,
-        riceJiao: riceQty * RICE_JIAO,
-        pkgJiao,
-        phraseText: qtyCn + "大米" + suffixText,
-        phraseHtml: '<span class="sp-q-full">' + qtyCn + '</span><span class="sp-rice">大米</span>' + suffixHtml,
-      };
+      if (bags === 0) { bags = 1; boxes = Math.max(0, boxes - 1); }
+      if (riceQty > 0 && Math.random() < 0.55) bags += 1;
+      if (count >= 2 && Math.random() < 0.45) bags += 1;
     }
 
-    // 4. 整单外袋（手提袋，仅当本单有打包菜或打包大米时才出现）
-    const totalBoxes = keys.filter(k => k === "box").length + (riceObj ? riceObj.boxes : 0);
-    const totalPackedItems = keys.filter(k => k !== "dine").length + (riceObj && riceObj.pkgKind !== "dine" ? 1 : 0);
-    let extra = 0;
-    if (totalPackedItems > 0) {
-      if (totalBoxes >= 3) {
-        const r2 = Math.random();
-        extra = r2 < 0.55 ? 1 : (r2 < 0.88 ? 2 : 0);
-      } else if (totalBoxes >= 1 || totalPackedItems >= 2) {
-        extra = Math.random() < 0.68 ? 1 : 0;
-      } else {
-        // 仅 1 份袋装时大多直接拎着走
-        extra = Math.random() < 0.16 ? 1 : 0;
-      }
-    }
+    // 视觉呈现上限保护，确保外屏图标排布从容不挤
+    boxes = Math.min(boxes, 5);
+    bags = Math.min(bags, 5);
 
-    return { keys, riceObj, extra };
+    return { riceQty, boxes, bags };
   }
 
-  function dishItemHtml(it, withPkg) {
-    const qCls = it.isHalf ? "sp-q-half" : "sp-q-full";
-    const qTxt = it.isHalf ? "半份" : "一份";
-    let pkgHtml = "";
-    if (withPkg) {
-      const pCls = it.pkgKey === "box" ? "sp-p-box" : (it.pkgKey === "bag" ? "sp-p-bag" : "sp-p-dine");
-      pkgHtml = '<span class="' + pCls + '">' + it.pkg.spoken + '</span>';
+  function buildCleanSpokenScript(order, riceQty, boxes, bags, packMode) {
+    const items = order.map(it => (it.isHalf ? "半份" : "一份") + it.dish.name);
+    if (riceQty > 0) items.push(CN_NUM[riceQty] + "份大米");
+    let text = items.join("，");
+
+    if (!packMode) return text + "。";
+
+    if (boxes === 0 && bags === 0) {
+      return text + "，堂食不用包装。";
     }
-    return '<span class="' + qCls + '">' + qTxt + '</span><span class="sp-dish">' + it.dish.name + '</span>' + pkgHtml;
-  }
-
-  function dishItemText(it, withPkg) {
-    const qTxt = it.isHalf ? "半份" : "一份";
-    return qTxt + it.dish.name + (withPkg ? it.pkg.spoken : "");
-  }
-
-  // 把整单渲染为「像别人在窗口亲口报给我」的自然中文语句（同步生成视觉 HTML 和纯语音台词）
-  function renderNaturalCallout(order, rice, extra, packMode) {
-    const SEP_HTML = '<span class="sp-sep">、</span>';
-    const COMMA_HTML = '<span class="sp-sep">，</span>';
-    const SEMI_HTML = '<span class="sp-sep">；</span>';
-
-    if (!packMode) {
-      const dishesHtml = order.map(it => dishItemHtml(it, false)).join(SEP_HTML);
-      const dishesTxt = order.map(it => dishItemText(it, false)).join("，");
-      let html = '<span class="sp-lead">来个</span>' + dishesHtml;
-      let txt = "来个" + dishesTxt;
-      if (rice) {
-        html += COMMA_HTML + '再来' + rice.phraseHtml;
-        txt += "，再来" + rice.phraseText;
-      }
-      html += '<span class="sp-sep">。</span>';
-      txt += "。";
-      return { html, txt };
-    }
-
-    const allDine = order.every(it => it.pkgKey === "dine");
-    const allBox = order.every(it => it.pkgKey === "box");
-    const allBag = order.every(it => it.pkgKey === "bag");
-
-    let html = "";
-    let txt = "";
-
-    if (allDine) {
-      html = '<span class="sp-lead">都在这吃：</span>' + order.map(it => dishItemHtml(it, false)).join(SEP_HTML);
-      txt = "都在这吃，" + order.map(it => dishItemText(it, false)).join("，");
-      if (rice) {
-        html += COMMA_HTML + '配' + rice.phraseHtml;
-        txt += "，配" + rice.phraseText;
-      }
-      html += '<span class="sp-sep">。</span>';
-      txt += "。";
-      return { html, txt };
-    }
-
-    if (allBox) {
-      html = '<span class="sp-lead">全装盒：</span>' + order.map(it => dishItemHtml(it, false)).join(SEP_HTML);
-      txt = "菜全装盒，" + order.map(it => dishItemText(it, false)).join("，");
-    } else if (allBag) {
-      html = '<span class="sp-lead">全装袋：</span>' + order.map(it => dishItemHtml(it, false)).join(SEP_HTML);
-      txt = "菜全装袋，" + order.map(it => dishItemText(it, false)).join("，");
-    } else {
-      // 混合场景：若有多道堂食，自然合并“在这吃”；其余按窗口自然口播顺序列出
-      const dineItems = order.filter(it => it.pkgKey === "dine");
-      const packItems = order.filter(it => it.pkgKey !== "dine");
-
-      if (dineItems.length >= 2 && packItems.length >= 1) {
-        const dHtml = dineItems.map(it => dishItemHtml(it, false)).join(SEP_HTML) + '<span class="sp-p-dine">在这吃</span>';
-        const dTxt = dineItems.map(it => dishItemText(it, false)).join("、") + "在这吃";
-        const pHtml = packItems.map(it => dishItemHtml(it, true)).join(COMMA_HTML);
-        const pTxt = packItems.map(it => dishItemText(it, true)).join("，");
-        html = dHtml + SEMI_HTML + pHtml;
-        txt = dTxt + "；" + pTxt;
-      } else {
-        const lead = dineItems.length === 0 ? '<span class="sp-lead">打包：</span>' : '';
-        const leadTxt = dineItems.length === 0 ? "打包，" : "";
-        html = lead + order.map(it => dishItemHtml(it, true)).join(COMMA_HTML);
-        txt = leadTxt + order.map(it => dishItemText(it, true)).join("，");
-      }
-    }
-
-    if (rice) {
-      html += COMMA_HTML + rice.phraseHtml;
-      txt += "，" + rice.phraseText;
-    }
-
-    if (extra > 0) {
-      const extraCn = CN_NUM[extra] + "个外袋";
-      html += COMMA_HTML + '再加<span class="sp-carry">' + extraCn + '</span><span class="sp-sep">。</span>';
-      txt += "，再加" + extraCn + "。";
-    } else {
-      html += COMMA_HTML + '<span class="sp-p-dine">不用外袋</span><span class="sp-sep">。</span>';
-      txt += "，不用外袋。";
-    }
-
-    return { html, txt };
+    const pkgParts = [];
+    if (boxes > 0) pkgParts.push(CN_NUM[boxes] + "个盒");
+    if (bags > 0) pkgParts.push(CN_NUM[bags] + "个袋");
+    return text + "；" + pkgParts.join("，") + "。";
   }
 
   function generateOrder(allowAutoSpeak = false) {
@@ -2314,37 +2130,95 @@ button {
     elBillResult.textContent = "";
     elBillSubmit.innerHTML = "确认<br>核价";
     elBillSubmit.classList.remove("is-next");
-    elToggleView.classList.add("hidden");
-    setCalloutView("speech");
     setStreakText();
 
     const shuffled = [...MENU].sort(() => Math.random() - 0.5).slice(0, billCount);
-    const scenario = buildRealisticScenario(billCount, state.packMode);
+    const plan = buildVisibleOrderPlan(billCount, state.packMode);
 
-    curOrder = shuffled.map((d, idx) => {
+    curOrder = shuffled.map(d => {
       const isHalf = Math.random() < 0.5;
       const dishPrice = isHalf ? d.half : d.full;
-      const pkgKey = scenario.keys[idx];
-      const pkg = PKG_TYPES[pkgKey];
       return {
         dish: d,
         isHalf,
         dishPrice,
         dishJiao: dishPrice * 10,
-        pkgKey,
-        pkg,
-        lineJiao: dishPrice * 10 + pkg.feeJiao,
       };
     });
 
-    curRice = scenario.riceObj;
-    carryBags = scenario.extra;
+    curRiceQty = plan.riceQty;
+    curBoxes = plan.boxes;
+    curBags = plan.bags;
+    curSpokenScript = buildCleanSpokenScript(curOrder, curRiceQty, curBoxes, curBags, state.packMode);
 
-    const callout = renderNaturalCallout(curOrder, curRice, carryBags, state.packMode);
-    curSpokenScript = callout.txt;
+    // 更新标题摘要
+    elBoardTitle.textContent = "本单菜品";
+    elBoardSubtag.textContent = curRiceQty > 0 ? (billCount + "菜 + " + curRiceQty + "米") : (billCount + "菜");
 
-    elSpeechText.innerHTML = callout.html;
-    elSpeechText.classList.toggle("is-dense", callout.txt.length > 32);
+    // 渲染上区：极简清爽菜品+大米清单（无小胶囊）
+    const totalFoodItems = curOrder.length + (curRiceQty > 0 ? 1 : 0);
+    elFoodGrid.className = "food-grid" + (totalFoodItems >= 5 ? " is-dense" : "");
+
+    const rowsHtml = curOrder.map(it => {
+      const qCls = it.isHalf ? "q-half" : "q-full";
+      const qTxt = it.isHalf ? "半份" : "一份";
+      return `
+        <div class="food-item">
+          <span class="food-left">
+            <span class="food-qty ${qCls}">${qTxt}</span>
+            <span class="food-name serif">${it.dish.name}</span>
+          </span>
+          <span class="food-price num">¥${it.dishPrice}</span>
+        </div>
+      `;
+    });
+
+    if (curRiceQty > 0) {
+      const riceYuan = fmtYuan(curRiceQty * RICE_JIAO);
+      rowsHtml.push(`
+        <div class="food-item is-rice">
+          <span class="food-left">
+            <span class="food-qty q-rice">${curRiceQty}份</span>
+            <span class="food-name serif">大米</span>
+          </span>
+          <span class="food-price num">¥${riceYuan}</span>
+        </div>
+      `);
+    }
+
+    elFoodGrid.innerHTML = rowsHtml.join("");
+
+    // 渲染下区：桌面直观可见包装台（用实体图标数量一眼扫清）
+    elPkgSubtotal.textContent = "";
+    elPkgSubtotal.classList.remove("show");
+
+    if (!state.packMode) {
+      elPkgTray.className = "pkg-tray is-dine";
+      elPkgVisuals.innerHTML = '<span class="pkg-dine-text">' + ICON_DINE_SVG + '纯菜价 · 不计包装</span>';
+    } else if (curBoxes === 0 && curBags === 0) {
+      elPkgTray.className = "pkg-tray is-dine";
+      elPkgVisuals.innerHTML = '<span class="pkg-dine-text">' + ICON_DINE_SVG + '堂食 · 无包装</span>';
+    } else {
+      elPkgTray.className = "pkg-tray";
+      const groups = [];
+      if (curBoxes > 0) {
+        groups.push(
+          '<span class="pkg-group is-box">' +
+            '<span class="pkg-icons">' + ICON_BOX_SVG.repeat(curBoxes) + '</span>' +
+            '<span class="pkg-count num">' + curBoxes + '盒</span>' +
+          '</span>'
+        );
+      }
+      if (curBags > 0) {
+        groups.push(
+          '<span class="pkg-group is-bag">' +
+            '<span class="pkg-icons">' + ICON_BAG_SVG.repeat(curBags) + '</span>' +
+            '<span class="pkg-count num">' + curBags + '袋</span>' +
+          '</span>'
+        );
+      }
+      elPkgVisuals.innerHTML = groups.join("");
+    }
 
     if (allowAutoSpeak && state.voiceMode) {
       speakOrderText(curSpokenScript);
@@ -2354,12 +2228,6 @@ button {
   elSpeakNow.addEventListener("click", (e) => {
     e.stopPropagation();
     speakOrderText(curSpokenScript);
-  });
-
-  elToggleView.addEventListener("click", (e) => {
-    e.stopPropagation();
-    playTone("tap");
-    setCalloutView(showingLedger ? "speech" : "ledger");
   });
 
   elPackBtn.addEventListener("click", () => {
@@ -2435,63 +2303,39 @@ button {
     stopSpeech();
 
     const dishTotalJiao = curOrder.reduce((s, it) => s + it.dishJiao, 0);
-    const dishPkgJiao = curOrder.reduce((s, it) => s + it.pkg.feeJiao, 0);
-    const riceTotalJiao = curRice ? curRice.riceJiao : 0;
-    const ricePkgJiao = curRice ? curRice.pkgJiao : 0;
-    const carryBagJiao = carryBags * BAG_JIAO;
-
-    const pkgTotalJiao = dishPkgJiao + ricePkgJiao + carryBagJiao;
-    const grandTotalJiao = dishTotalJiao + riceTotalJiao + pkgTotalJiao;
-
-    const totalBoxes = curOrder.reduce((s, it) => s + it.pkg.boxes, 0) + (curRice ? curRice.boxes : 0);
-    const innerBags = curOrder.reduce((s, it) => s + it.pkg.bags, 0) + (curRice ? curRice.bags : 0);
-    const totalBags = innerBags + carryBags;
+    const riceTotalJiao = curRiceQty * RICE_JIAO;
+    const foodTotalJiao = dishTotalJiao + riceTotalJiao;
+    const boxJiao = curBoxes * BOX_JIAO;
+    const bagJiao = curBags * BAG_JIAO;
+    const pkgTotalJiao = state.packMode ? (boxJiao + bagJiao) : 0;
+    const grandTotalJiao = foodTotalJiao + pkgTotalJiao;
 
     const guessJiao = parseInputToJiao(billInput);
     billRevealed = true;
 
-    // 渲染逐项核价明细
-    const rowsHtml = curOrder.map(it => {
-      const qTag = it.isHalf ? '<small class="q-half">半</small>' : '<small class="q-full">整</small>';
-      const valStr = it.pkg.feeJiao > 0
-        ? it.dishPrice + '+' + fmtYuan(it.pkg.feeJiao)
-        : '¥' + it.dishPrice;
-      return '<div class="ledger-row"><span class="ledger-name">' + qTag + it.dish.name + '</span><span class="ledger-val num">' + valStr + '</span></div>';
-    });
+    // 原地淡入每道菜与大米单价（无跳屏、无需切换页面）
+    elFoodGrid.querySelectorAll(".food-price").forEach(el => el.classList.add("show"));
 
-    if (curRice) {
-      const rVal = curRice.pkgJiao > 0
-        ? fmtYuan(curRice.riceJiao) + '+' + fmtYuan(curRice.pkgJiao)
-        : '¥' + fmtYuan(curRice.riceJiao);
-      rowsHtml.push('<div class="ledger-row"><span class="ledger-name"><small class="q-rice">米</small>大米×' + curRice.qty + '</span><span class="ledger-val num">' + rVal + '</span></div>');
-    }
-
-    if (carryBags > 0) {
-      rowsHtml.push('<div class="ledger-row"><span class="ledger-name"><small class="q-full">袋</small>外袋×' + carryBags + '</span><span class="ledger-val num">+¥' + fmtYuan(carryBagJiao) + '</span></div>');
-    }
-
-    elLedgerGrid.innerHTML = rowsHtml.join("");
-
-    // 底部聚合账单脚标
-    const footParts = [];
-    footParts.push('菜 <b>¥' + fmtYuan(dishTotalJiao) + '</b>');
-    if (riceTotalJiao > 0) footParts.push('米 <b>¥' + fmtYuan(riceTotalJiao) + '</b>');
+    // 原地淡入包装小计
     if (state.packMode) {
-      const pkgBits = [];
-      if (totalBoxes > 0) pkgBits.push('盒×' + totalBoxes);
-      if (totalBags > 0) pkgBits.push('袋×' + totalBags);
-      const pkgDesc = pkgBits.length ? '包 <b>¥' + fmtYuan(pkgTotalJiao) + '</b>（' + pkgBits.join(' ') + '）' : '无包装费';
-      footParts.push(pkgDesc);
+      elPkgSubtotal.textContent = pkgTotalJiao > 0 ? ("包装 ¥" + fmtYuan(pkgTotalJiao)) : "¥0";
+      elPkgSubtotal.classList.add("show");
+    } else {
+      elPkgSubtotal.textContent = "餐食 ¥" + fmtYuan(foodTotalJiao);
+      elPkgSubtotal.classList.add("show");
     }
-    elLedgerFoot.innerHTML = '<span>' + footParts.join(' · ') + '</span><b class="num">共 ¥' + fmtYuan(grandTotalJiao) + '</b>';
 
-    elToggleView.classList.remove("hidden");
-    setCalloutView("ledger");
-
-    const sumParts = ['菜 ¥' + fmtYuan(dishTotalJiao)];
-    if (riceTotalJiao > 0) sumParts.push('米 ¥' + fmtYuan(riceTotalJiao));
-    if (state.packMode && pkgTotalJiao > 0) sumParts.push('包 ¥' + fmtYuan(pkgTotalJiao));
-    const breakdownText = sumParts.join(" + ");
+    // 清晰两步心算拆解：餐食总价 + 包装总价
+    const sumParts = [];
+    if (riceTotalJiao > 0) {
+      sumParts.push("菜" + fmtYuan(dishTotalJiao) + "+米" + fmtYuan(riceTotalJiao) + "=" + fmtYuan(foodTotalJiao));
+    } else {
+      sumParts.push("菜 ¥" + fmtYuan(dishTotalJiao));
+    }
+    if (state.packMode && pkgTotalJiao > 0) {
+      sumParts.push("包 ¥" + fmtYuan(pkgTotalJiao));
+    }
+    const breakdownText = sumParts.join("  +  ");
 
     if (guessJiao === grandTotalJiao) {
       state.billStreak += 1;
