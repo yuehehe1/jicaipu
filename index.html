@@ -24,7 +24,7 @@
   --bg-card: linear-gradient(165deg, #17161C 0%, #101015 100%);
   --bg-surface: rgba(255, 255, 255, 0.032);
   --bg-surface-hover: rgba(228, 194, 114, 0.09);
-  --bg-nav: rgba(16, 16, 21, 0.88);
+  --bg-nav: rgba(16, 16, 21, 0.90);
   --border-gold: rgba(218, 179, 98, 0.24);
   --border-strong: rgba(232, 198, 120, 0.56);
   --gold: #E6C474;
@@ -58,7 +58,7 @@
   --bg-card: linear-gradient(165deg, #FFFDF9 0%, #FAF5EC 100%);
   --bg-surface: rgba(154, 110, 40, 0.055);
   --bg-surface-hover: rgba(154, 110, 40, 0.12);
-  --bg-nav: rgba(252, 248, 240, 0.90);
+  --bg-nav: rgba(252, 248, 240, 0.92);
   --border-gold: rgba(164, 122, 52, 0.28);
   --border-strong: rgba(156, 112, 38, 0.62);
   --gold: #9A6C24;
@@ -116,11 +116,11 @@ html, body {
 .app-wrap {
   max-width: 1080px;
   margin: 0 auto;
-  padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px calc(env(safe-area-inset-bottom, 0px) + 86px);
+  padding: calc(env(safe-area-inset-top, 0px) + 8px) 14px calc(env(safe-area-inset-bottom, 0px) + 72px);
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 /* 顶部栏 */
@@ -128,32 +128,33 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 6px 2px;
+  gap: 8px;
+  padding: 2px 2px;
+  flex-shrink: 0;
 }
 
 .brand-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
 }
 
 .brand-mark {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
   border: 1px solid var(--border-strong);
   background: var(--bg-card);
   display: grid;
   place-items: center;
   color: var(--gold);
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
 }
 
 .brand-title {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: 0.16em;
   color: var(--text-main);
@@ -161,31 +162,31 @@ html, body {
 }
 
 .brand-sub {
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--text-sub);
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
 }
 
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .icon-btn {
-  height: 36px;
-  min-width: 36px;
-  padding: 0 11px;
-  border-radius: 11px;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 10px;
+  border-radius: 10px;
   border: 1px solid var(--border-gold);
   background: var(--bg-surface);
   color: var(--gold);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   cursor: pointer;
   transition: transform 0.12s ease, background 0.18s ease, border-color 0.18s ease;
 }
@@ -193,25 +194,25 @@ html, body {
 .icon-btn:active { transform: scale(0.94); }
 .icon-btn:hover { background: var(--bg-surface-hover); border-color: var(--border-strong); }
 
-/* 宽屏顶部导航 / 窄屏底部浮岛导航 */
+/* 窄屏底部浮岛导航 / 内屏顶部导航 */
 .nav-bar {
   position: fixed;
   left: 50%;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 10px);
   transform: translateX(-50%);
   z-index: 50;
-  width: calc(100% - 28px);
+  width: calc(100% - 24px);
   max-width: 420px;
   background: var(--bg-nav);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-gold);
-  border-radius: 18px;
-  padding: 5px;
+  border-radius: 16px;
+  padding: 4px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 5px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  gap: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
 }
 
 .nav-tab {
@@ -219,16 +220,16 @@ html, body {
   border: none;
   background: transparent;
   color: var(--text-sub);
-  border-radius: 13px;
-  padding: 10px 6px;
-  font-size: 13px;
+  border-radius: 12px;
+  padding: 8px 4px;
+  font-size: 12.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   transition: all 0.18s ease;
 }
 
@@ -242,8 +243,8 @@ html, body {
 .panel {
   background: var(--bg-card);
   border: 1px solid var(--border-gold);
-  border-radius: 22px;
-  padding: 20px 18px;
+  border-radius: 20px;
+  padding: 16px 15px;
   box-shadow: var(--shadow-card);
   position: relative;
   overflow: hidden;
@@ -252,21 +253,20 @@ html, body {
 .panel::before {
   content: "";
   position: absolute;
-  inset: 7px;
+  inset: 6px;
   border: 1px solid var(--border-gold);
-  border-radius: 16px;
-  opacity: 0.45;
+  border-radius: 14px;
+  opacity: 0.42;
   pointer-events: none;
 }
 
 .panel > * { position: relative; z-index: 1; }
 
-/* 视图切换 */
 .view { display: none; }
-.view.active { display: block; animation: fadeIn 0.22s ease; }
+.view.active { display: block; animation: fadeIn 0.2s ease; }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
+  from { opacity: 0; transform: translateY(3px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
@@ -285,25 +285,25 @@ html, body {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .stat-pill {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
-  border-radius: 13px;
-  padding: 8px 10px;
+  border-radius: 12px;
+  padding: 7px 8px;
   text-align: center;
 }
 
 .stat-k {
   font-size: 11px;
   color: var(--text-sub);
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
 }
 
 .stat-v {
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--gold);
   margin-top: 2px;
@@ -315,7 +315,7 @@ html, body {
   flex-wrap: wrap;
   gap: 6px;
   justify-content: center;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .mini-pill {
@@ -324,7 +324,7 @@ html, body {
   background: var(--bg-surface);
   color: var(--text-sub);
   border-radius: 999px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -341,7 +341,7 @@ html, body {
 .dual-grid {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
 }
 
 /* ============ 模式一：单菜秒记 ============ */
@@ -350,7 +350,7 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 14px 8px 10px;
+  padding: 10px 6px 8px;
   text-align: center;
 }
 
@@ -358,7 +358,7 @@ html, body {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .seal {
@@ -377,14 +377,16 @@ html, body {
 .portion-badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px 12px;
+  justify-content: center;
+  padding: 3px 11px;
   border-radius: 999px;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   border: 1px solid var(--badge-full-bd);
   background: var(--badge-full-bg);
   color: var(--gold);
+  flex-shrink: 0;
 }
 
 .portion-badge.half {
@@ -395,7 +397,7 @@ html, body {
 
 .dish-name {
   margin: 0;
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 700;
   letter-spacing: 0.08em;
   line-height: 1.24;
@@ -403,16 +405,16 @@ html, body {
 }
 
 .gold-divider {
-  width: 56px;
+  width: 52px;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  margin: 14px auto 8px;
+  margin: 12px auto 6px;
 }
 
 .combo-banner {
-  min-height: 22px;
+  min-height: 20px;
   font-size: 12px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   color: var(--gold);
   font-weight: 600;
 }
@@ -420,7 +422,7 @@ html, body {
 .price-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 9px;
+  gap: 8px;
 }
 
 .price-btn {
@@ -428,16 +430,16 @@ html, body {
   border: 1px solid var(--border-gold);
   background: var(--bg-surface);
   color: var(--text-main);
-  border-radius: 14px;
-  padding: 14px 4px;
-  font-size: 20px;
+  border-radius: 13px;
+  padding: 13px 4px;
+  font-size: 19px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+  transition: transform 0.1s ease, border-color 0.16s ease, background 0.16s ease;
 }
 
 .price-btn small {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-sub);
   margin-left: 1px;
@@ -449,7 +451,7 @@ html, body {
   background: var(--ok-bg);
   border-color: var(--ok-bd);
   color: var(--ok-tx);
-  box-shadow: 0 0 18px rgba(69, 184, 122, 0.22);
+  box-shadow: 0 0 16px rgba(69, 184, 122, 0.22);
 }
 
 .price-btn.err {
@@ -459,11 +461,11 @@ html, body {
 }
 
 .tip-card {
-  margin-top: 14px;
+  margin-top: 12px;
   background: var(--bg-surface);
   border-left: 3px solid var(--gold);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 11px;
+  padding: 10px 12px;
   text-align: left;
   display: none;
 }
@@ -474,7 +476,7 @@ html, body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .tip-tag {
@@ -491,20 +493,20 @@ html, body {
 }
 
 .tip-body {
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--text-main);
 }
 
 .next-btn {
-  margin-top: 12px;
+  margin-top: 10px;
   width: 100%;
   appearance: none;
   border: 1px solid var(--border-strong);
   background: var(--badge-full-bg);
   color: var(--gold);
-  border-radius: 13px;
-  padding: 12px;
+  border-radius: 12px;
+  padding: 11px;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -515,103 +517,202 @@ html, body {
 .next-btn.show { display: block; }
 .next-btn:active { transform: scale(0.98); }
 
-/* ============ 模式二：实战算账 ============ */
+/* ============ 模式二：实战算账（一屏零滚动重塑） ============ */
+.bill-panel {
+  padding: 13px 13px 14px;
+}
+
+.bill-header-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bill-streak-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bill-seg {
+  display: inline-flex;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-gold);
+  border-radius: 999px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.bill-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--text-sub);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.bill-seg-btn.active {
+  background: var(--badge-full-bg);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--border-strong);
+}
+
 .receipt-box {
   background: var(--bg-surface);
   border: 1px dashed var(--border-strong);
-  border-radius: 16px;
-  padding: 16px 15px;
+  border-radius: 14px;
+  padding: 10px 10px;
 }
 
-.receipt-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-bottom: 10px;
-  margin-bottom: 10px;
-  border-bottom: 1px solid var(--border-gold);
-  font-size: 12px;
-  color: var(--gold);
-  letter-spacing: 0.16em;
-  font-weight: 700;
-}
-
+/* 2列紧凑点单网格：2/3/4道菜全在1~2行内完整呈现 */
 .order-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
 }
 
 .order-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 10px;
+  gap: 4px;
+  padding: 8px 8px;
   border-radius: 10px;
-  background: rgba(128, 128, 128, 0.05);
+  background: rgba(128, 128, 128, 0.065);
+  border: 1px solid rgba(218, 179, 98, 0.14);
+  min-width: 0;
+}
+
+.order-list.cnt-3 .order-row:last-child {
+  grid-column: span 2;
 }
 
 .order-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 5px;
+  min-width: 0;
+}
+
+.order-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1px solid var(--badge-full-bd);
+  background: var(--badge-full-bg);
+  color: var(--gold);
+}
+
+.order-tag.half {
+  border-color: var(--badge-half-bd);
+  background: var(--badge-half-bg);
+  color: var(--badge-half-tx);
 }
 
 .order-dish {
-  font-size: 17px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .order-price-reveal {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--gold);
+  flex-shrink: 0;
   opacity: 0;
   transition: opacity 0.2s ease;
 }
 
 .order-price-reveal.show { opacity: 1; }
 
+/* 合并总价显示与核价反馈为单条高定显示栏（不占额外纵高、不抖动） */
 .bill-display {
-  margin-top: 12px;
-  padding: 12px 14px;
-  border-radius: 14px;
+  margin-top: 9px;
+  padding: 9px 13px;
+  border-radius: 13px;
   border: 1.5px solid var(--border-strong);
   background: var(--bg-card);
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  min-height: 52px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.bill-display.state-ok {
+  border-color: var(--ok-bd);
+  background: var(--ok-bg);
+}
+
+.bill-display.state-err {
+  border-color: var(--err-bd);
+  background: var(--err-bg);
+}
+
+.bill-status-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
 .bill-label {
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--text-sub);
+  font-weight: 600;
 }
+
+.bill-sub-feedback {
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bill-display.state-ok .bill-label,
+.bill-display.state-ok .bill-sub-feedback { color: var(--ok-tx); }
+
+.bill-display.state-err .bill-label,
+.bill-display.state-err .bill-sub-feedback { color: var(--err-tx); }
 
 .bill-input-val {
-  font-size: 32px;
+  font-size: 28px;
   font-weight: 700;
   color: var(--gold);
-  min-height: 38px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
-.bill-result {
-  min-height: 24px;
-  margin-top: 10px;
-  text-align: center;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.bill-result.ok { color: var(--ok-tx); }
-.bill-result.err { color: var(--err-tx); }
-
+/* 4列 × 4行 POS 级精简核价键盘：整块仅 4 行，单手全按无需滚动 */
 .keypad {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(4, clamp(42px, 6.8dvh, 54px));
+  gap: 7px;
 }
 
 .key-btn {
@@ -619,29 +720,44 @@ html, body {
   border: 1px solid var(--border-gold);
   background: var(--bg-surface);
   color: var(--text-main);
-  border-radius: 14px;
-  padding: 15px 6px;
-  font-size: 21px;
+  border-radius: 12px;
+  padding: 0;
+  font-size: 20px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.1s ease, background 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.09s ease, background 0.14s ease, border-color 0.14s ease;
 }
 
 .key-btn:active { transform: scale(0.94); background: var(--bg-surface-hover); }
 
 .key-btn.action {
-  font-size: 14px;
+  font-size: 13px;
   color: var(--text-sub);
+  letter-spacing: 0.04em;
+}
+
+.key-btn.zero {
+  grid-column: span 2;
 }
 
 .key-btn.submit {
-  grid-column: span 3;
+  grid-row: span 2;
   background: var(--badge-full-bg);
   border-color: var(--border-strong);
   color: var(--gold);
   font-size: 15px;
-  letter-spacing: 0.18em;
-  padding: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  flex-direction: column;
+}
+
+.key-btn.submit.is-next {
+  background: var(--ok-bg);
+  border-color: var(--ok-bd);
+  color: var(--ok-tx);
 }
 
 /* ============ 模式三：价目图谱 ============ */
@@ -649,19 +765,19 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 
 .rules-banner {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
-  border-radius: 14px;
-  padding: 12px 14px;
-  margin-bottom: 16px;
+  border-radius: 13px;
+  padding: 11px 13px;
+  margin-bottom: 14px;
   font-size: 12.5px;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--text-sub);
 }
 
@@ -670,34 +786,34 @@ html, body {
 .atlas-columns {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 16px;
+  gap: 14px;
 }
 
 .camp-title {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 0 0 10px;
-  padding-bottom: 8px;
+  margin: 0 0 9px;
+  padding-bottom: 7px;
   border-bottom: 1px solid var(--border-gold);
   font-size: 15px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   color: var(--gold);
 }
 
 .tier-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-gold);
-  border-radius: 14px;
-  padding: 12px 13px;
-  margin-bottom: 10px;
+  border-radius: 13px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
 }
 
 .tier-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 9px;
+  margin-bottom: 8px;
 }
 
 .tier-anchor {
@@ -706,10 +822,10 @@ html, body {
 }
 
 .tier-price-tag {
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--gold);
-  padding: 3px 10px;
+  padding: 3px 9px;
   border-radius: 8px;
   border: 1px solid var(--border-gold);
   background: var(--bg-card);
@@ -744,14 +860,13 @@ html, body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 11px;
-  border-radius: 10px;
+  padding: 5.5px 10px;
+  border-radius: 9px;
   border: 1px solid var(--border-gold);
   background: var(--bg-card);
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--text-main);
-  cursor: pointer;
 }
 
 .dot {
@@ -765,38 +880,47 @@ html, body {
 .dot.weak   { background: var(--err-bd); opacity: 1; }
 
 /* ===================================================
-   iPhoneDuo 三态精准自适应
-   1) 外屏窄屏 <= 430px：单手大拇指紧凑排布
-   2) 分屏模式 431px - 700px：压缩纵高、紧凑适配
-   3) 内屏展开 >= 701px：顶部一体导航 + 私宴双栏工作台
+   iPhoneDuo 三态精准自适应（兼顾外屏短屏与分屏）
    =================================================== */
 
-/* 1. 外屏窄屏 */
+/* 超短高度保护（外屏 / 横向分屏） */
+@media (max-height: 700px) and (max-width: 700px) {
+  .app-wrap { gap: 7px; padding-top: calc(env(safe-area-inset-top, 0px) + 6px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 64px); }
+  .brand-sub { display: none; }
+  .bill-panel { padding: 10px 11px 11px; }
+  .bill-header-bar { margin-bottom: 7px; }
+  .receipt-box { padding: 8px; }
+  .order-list { gap: 6px; }
+  .order-row { padding: 6.5px 7px; }
+  .bill-display { margin-top: 7px; padding: 7px 11px; min-height: 46px; }
+  .bill-input-val { font-size: 24px; }
+  .dual-grid { gap: 9px; }
+  .keypad { grid-template-rows: repeat(4, clamp(38px, 6.2dvh, 48px)); gap: 6px; }
+  .key-btn { font-size: 18px; border-radius: 10px; }
+}
+
+/* 1. 外屏窄屏 <= 430px */
 @media (max-width: 430px) {
-  .app-wrap { padding-left: 12px; padding-right: 12px; gap: 10px; }
-  .panel { padding: 16px 14px; border-radius: 18px; }
-  .panel::before { inset: 5px; border-radius: 14px; }
-  .dish-name { font-size: 32px; }
-  .price-btn { padding: 12px 2px; font-size: 18px; border-radius: 12px; }
-  .key-btn { padding: 13px 4px; font-size: 19px; }
-  .stat-v { font-size: 16px; }
+  .app-wrap { padding-left: 10px; padding-right: 10px; }
+  .panel { border-radius: 17px; }
+  .panel::before { inset: 5px; border-radius: 13px; }
+  .dish-name { font-size: 31px; }
+  .price-btn { padding: 11px 2px; font-size: 18px; border-radius: 11px; }
+  .order-dish { font-size: 13.5px; }
 }
 
-/* 2. 分屏模式 */
+/* 2. 分屏模式 431px - 700px */
 @media (min-width: 431px) and (max-width: 700px) {
-  .app-wrap { max-width: 600px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); gap: 10px; }
-  .panel { padding: 16px 16px; }
-  .dish-stage { padding: 8px 6px; }
+  .app-wrap { max-width: 600px; }
   .dish-name { font-size: 33px; }
-  .price-btn { padding: 11px 4px; }
-  .key-btn { padding: 12px 4px; }
+  .order-dish { font-size: 15px; }
 }
 
-/* 3. 内屏展开 / 宽屏私宴双栏 */
+/* 3. 内屏展开 / 宽屏私宴双栏 >= 701px */
 @media (min-width: 701px) {
   .app-wrap {
-    padding: calc(env(safe-area-inset-top, 0px) + 20px) 28px calc(env(safe-area-inset-bottom, 0px) + 28px);
-    gap: 18px;
+    padding: calc(env(safe-area-inset-top, 0px) + 18px) 28px calc(env(safe-area-inset-bottom, 0px) + 26px);
+    gap: 16px;
   }
 
   .nav-bar {
@@ -809,25 +933,40 @@ html, body {
   }
 
   .panel {
-    padding: 28px 30px;
+    padding: 26px 28px;
     border-radius: 26px;
   }
 
   .dual-grid {
     display: grid;
-    grid-template-columns: 1fr 1.08fr;
-    gap: 30px;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 28px;
     align-items: center;
   }
 
   .dish-stage {
     border-right: 1px solid var(--border-gold);
-    padding: 28px 26px 28px 6px;
-    min-height: 290px;
+    padding: 26px 24px 26px 6px;
+    min-height: 280px;
   }
 
   .dish-name { font-size: 46px; }
-  .price-btn { padding: 17px 6px; font-size: 22px; }
+  .price-btn { padding: 16px 6px; font-size: 22px; }
+
+  /* 内屏下点单笺舒展为单列大字 */
+  .order-list {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .order-list.cnt-3 .order-row:last-child { grid-column: auto; }
+  .order-row { padding: 10px 12px; }
+  .order-dish { font-size: 17px; }
+  .order-price-reveal { font-size: 15px; }
+  .keypad {
+    grid-template-rows: repeat(4, 58px);
+    gap: 9px;
+  }
+  .key-btn { font-size: 22px; border-radius: 14px; }
   .atlas-columns { grid-template-columns: 1fr 1fr; gap: 20px; }
 }
 </style>
@@ -911,30 +1050,34 @@ html, body {
     </div>
   </section>
 
-  <!-- ================= 模式二：实战算账 ================= -->
+  <!-- ================= 模式二：实战算账（一屏零滚动） ================= -->
   <section class="view" id="view-bill">
-    <div class="panel">
-      <div class="pill-row" id="bill-count-pills">
-        <button class="mini-pill" data-cnt="2">2 菜快算</button>
-        <button class="mini-pill active" data-cnt="3">3 菜实战</button>
-        <button class="mini-pill" data-cnt="4">4 菜高阶</button>
+    <div class="panel bill-panel">
+      <div class="bill-header-bar">
+        <div class="bill-streak-pill">
+          <span>❖ 私宴点单</span>
+          <span class="num" style="opacity:0.78;">· 连击 <b id="bill-streak-num">0</b></span>
+        </div>
+        <div class="bill-seg" id="bill-count-pills">
+          <button class="bill-seg-btn" data-cnt="2">2菜</button>
+          <button class="bill-seg-btn active" data-cnt="3">3菜</button>
+          <button class="bill-seg-btn" data-cnt="4">4菜</button>
+        </div>
       </div>
 
       <div class="dual-grid">
         <div>
           <div class="receipt-box" id="receipt-box">
-            <div class="receipt-head">
-              <span>私 宴 点 单 笺</span>
-              <span class="num" id="bill-streak-tag">算准连击 0</span>
-            </div>
-            <div class="order-list" id="order-list"></div>
+            <div class="order-list cnt-3" id="order-list"></div>
           </div>
 
-          <div class="bill-display">
-            <span class="bill-label">报 出 总 价</span>
-            <span class="bill-input-val num" id="bill-val">¥ <span id="bill-digits">0</span></span>
+          <div class="bill-display" id="bill-display">
+            <div class="bill-status-wrap">
+              <span class="bill-label" id="bill-label">报 出 总 价</span>
+              <span class="bill-sub-feedback" id="bill-result"></span>
+            </div>
+            <span class="bill-input-val num">¥ <span id="bill-digits">0</span></span>
           </div>
-          <div class="bill-result" id="bill-result"></div>
         </div>
 
         <div>
@@ -942,16 +1085,20 @@ html, body {
             <button class="key-btn num" data-k="1">1</button>
             <button class="key-btn num" data-k="2">2</button>
             <button class="key-btn num" data-k="3">3</button>
+            <button class="key-btn action" data-k="back">⌫ 退格</button>
+
             <button class="key-btn num" data-k="4">4</button>
             <button class="key-btn num" data-k="5">5</button>
             <button class="key-btn num" data-k="6">6</button>
+            <button class="key-btn action" data-k="clear">清空</button>
+
             <button class="key-btn num" data-k="7">7</button>
             <button class="key-btn num" data-k="8">8</button>
             <button class="key-btn num" data-k="9">9</button>
-            <button class="key-btn action" data-k="clear">清空</button>
-            <button class="key-btn num" data-k="0">0</button>
-            <button class="key-btn action" data-k="back">⌫ 退格</button>
-            <button class="key-btn submit" id="bill-submit">确 认 核 价</button>
+            <button class="key-btn submit" id="bill-submit">确认<br>核价</button>
+
+            <button class="key-btn num zero" data-k="0">0</button>
+            <button class="key-btn action" data-k="reroll">换单</button>
           </div>
         </div>
       </div>
@@ -965,7 +1112,7 @@ html, body {
         <div style="font-size:15px;font-weight:700;letter-spacing:0.12em;color:var(--gold);" class="serif">
           全 场 25 菜 分 层 图 谱
         </div>
-        <div style="display:flex;gap:8px;">
+        <div style="display:flex;gap:7px;">
           <button class="icon-btn" id="btn-veil">✦ 遮盖价格（自测）</button>
           <button class="icon-btn" id="btn-reset-stats">重置进度</button>
         </div>
@@ -1026,16 +1173,13 @@ html, body {
     totalRight: 0,
     totalTry: 0,
     billStreak: 0,
-    weights: {}, // name -> { w: 2, ok: 0, err: 0 }
+    weights: {},
   };
 
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        state = Object.assign(state, parsed);
-      }
+      if (raw) state = Object.assign(state, JSON.parse(raw));
     } catch (e) {}
     MENU.forEach(d => {
       if (!state.weights[d.name]) state.weights[d.name] = { w: 2, ok: 0, err: 0 };
@@ -1046,7 +1190,6 @@ html, body {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
   }
 
-  // Web Audio 轻奢柔和合成音效
   let audioCtx = null;
   function playTone(type, combo = 0) {
     if (!state.sound) return;
@@ -1067,7 +1210,6 @@ html, body {
         o.connect(g); g.connect(audioCtx.destination);
         o.start(now); o.stop(now + 0.055);
       } else if (type === "ok") {
-        // 中国五声音阶渐进升调
         const pent = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
         const f = pent[Math.min(combo, pent.length - 1)];
         [f, f * 1.5].forEach((freq, i) => {
@@ -1095,7 +1237,6 @@ html, body {
     } catch (e) {}
   }
 
-  // 主题与音效按钮
   const btnTheme = document.getElementById("btn-theme");
   const btnSound = document.getElementById("btn-sound");
   const metaTheme = document.getElementById("meta-theme-color");
@@ -1124,12 +1265,12 @@ html, body {
     saveState();
   });
 
-  // 标签切换
   document.querySelectorAll(".nav-tab").forEach(tab => {
     tab.addEventListener("click", () => {
       const target = tab.dataset.tab;
       document.querySelectorAll(".nav-tab").forEach(t => t.classList.toggle("active", t === tab));
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + target));
+      window.scrollTo({ top: 0, behavior: "instant" });
       playTone("tap");
       if (target === "atlas") renderAtlas();
     });
@@ -1267,26 +1408,30 @@ html, body {
     });
   });
 
-  // ================= 模式二：实战算账 =================
+  // ================= 模式二：实战算账（一屏零滚动版） =================
   let billCount = 3;
   let curOrder = [];
   let billInput = "";
   let billRevealed = false;
 
   const elOrderList = document.getElementById("order-list");
+  const elBillDisplay = document.getElementById("bill-display");
+  const elBillLabel = document.getElementById("bill-label");
   const elBillDigits = document.getElementById("bill-digits");
   const elBillResult = document.getElementById("bill-result");
   const elBillSubmit = document.getElementById("bill-submit");
-  const elBillStreak = document.getElementById("bill-streak-tag");
+  const elBillStreakNum = document.getElementById("bill-streak-num");
 
   function generateOrder() {
     billInput = "";
     billRevealed = false;
     elBillDigits.textContent = "0";
+    elBillDisplay.className = "bill-display";
+    elBillLabel.textContent = "报 出 总 价";
     elBillResult.textContent = "";
-    elBillResult.className = "bill-result";
-    elBillSubmit.textContent = "确 认 核 价";
-    elBillStreak.textContent = `算准连击 ${state.billStreak}`;
+    elBillSubmit.innerHTML = "确认<br>核价";
+    elBillSubmit.classList.remove("is-next");
+    elBillStreakNum.textContent = state.billStreak;
 
     const shuffled = [...MENU].sort(() => Math.random() - 0.5).slice(0, billCount);
     curOrder = shuffled.map(d => {
@@ -1294,12 +1439,11 @@ html, body {
       return { dish: d, isHalf, price: isHalf ? d.half : d.full };
     });
 
+    elOrderList.className = "order-list cnt-" + billCount;
     elOrderList.innerHTML = curOrder.map(item => `
       <div class="order-row">
         <div class="order-left">
-          <span class="portion-badge ${item.isHalf ? "half" : ""}" style="padding:2px 8px;font-size:11px;">
-            ${item.isHalf ? "半份" : "整份"}
-          </span>
+          <span class="order-tag ${item.isHalf ? "half" : ""}">${item.isHalf ? "半" : "整"}</span>
           <span class="order-dish serif">${item.dish.name}</span>
         </div>
         <span class="order-price-reveal num">¥${item.price}</span>
@@ -1307,10 +1451,10 @@ html, body {
     `).join("");
   }
 
-  document.querySelectorAll("#bill-count-pills .mini-pill").forEach(p => {
+  document.querySelectorAll("#bill-count-pills .bill-seg-btn").forEach(p => {
     p.addEventListener("click", () => {
       billCount = Number(p.dataset.cnt);
-      document.querySelectorAll("#bill-count-pills .mini-pill").forEach(x => x.classList.toggle("active", x === p));
+      document.querySelectorAll("#bill-count-pills .bill-seg-btn").forEach(x => x.classList.toggle("active", x === p));
       playTone("tap");
       generateOrder();
     });
@@ -1319,8 +1463,13 @@ html, body {
   document.querySelectorAll("#bill-keypad .key-btn").forEach(btn => {
     if (btn.id === "bill-submit") return;
     btn.addEventListener("click", () => {
-      if (billRevealed) return;
       const k = btn.dataset.k;
+      if (k === "reroll") {
+        playTone("tap");
+        generateOrder();
+        return;
+      }
+      if (billRevealed) return;
       playTone("tap");
       if (k === "clear") billInput = "";
       else if (k === "back") billInput = billInput.slice(0, -1);
@@ -1343,18 +1492,21 @@ html, body {
     if (guess === total) {
       state.billStreak += 1;
       playTone("ok", state.billStreak);
-      elBillResult.textContent = `✦ 分毫不差！实收总价 ¥${total}`;
-      elBillResult.className = "bill-result ok";
+      elBillDisplay.className = "bill-display state-ok";
+      elBillLabel.textContent = "✦ 分毫不差";
+      elBillResult.textContent = `实收总价 ¥${total}`;
     } else {
       state.billStreak = 0;
       playTone("err");
       const diff = guess - total;
-      const diffTxt = diff > 0 ? `多算了 ${diff} 元` : `少算了 ${Math.abs(diff)} 元`;
-      elBillResult.textContent = `实收应为 ¥${total}（${diffTxt}）`;
-      elBillResult.className = "bill-result err";
+      const diffTxt = diff > 0 ? `多算 ${diff} 元` : `少算 ${Math.abs(diff)} 元`;
+      elBillDisplay.className = "bill-display state-err";
+      elBillLabel.textContent = `应为 ¥${total}`;
+      elBillResult.textContent = diffTxt;
     }
-    elBillStreak.textContent = `算准连击 ${state.billStreak}`;
-    elBillSubmit.textContent = "下一单 →";
+    elBillStreakNum.textContent = state.billStreak;
+    elBillSubmit.innerHTML = "下一单<br>→";
+    elBillSubmit.classList.add("is-next");
     saveState();
   });
 
@@ -1434,12 +1586,10 @@ html, body {
     playTone("tap");
   });
 
-  // 注册离线 Service Worker（部署到 HTTPS 后自动支持完全离线运行）
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 
-  // 初始化
   loadState();
   applyTheme();
   applySoundBtn();
